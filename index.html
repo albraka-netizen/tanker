@@ -2688,9 +2688,10 @@
         </div>
     </div>
 
-<style>
+
+    <style>
     /* ========================================================
-       تصميم الأقسام السحري: إبراز المنتجات بتراكب 3D وانتشار ذكي عند اللمس
+       تصميم الأقسام السحري: إبراز المنتجات بتراكب 3D وغيمة ناعمة جداً
        ======================================================== */
     #quick-categories-anchor.tanqar-dynamic-categories-island {
         position: relative;
@@ -2698,8 +2699,20 @@
         margin: 0;
         padding: 18px 14px 22px;
         background: linear-gradient(180deg, #f8fafc 0%, #ffffff 100%);
-        border-bottom: 1px solid #f1f5f9;
+        border: 0 !important;
+        border-top: 0 !important;
+        border-bottom: 0 !important;
+        box-shadow: none !important;
         overflow: hidden;
+    }
+
+    #quick-categories-anchor::before,
+    #quick-categories-anchor::after,
+    .tanqar-horizontal-scroll-stage::before,
+    .tanqar-horizontal-scroll-stage::after {
+        content: none !important;
+        display: none !important;
+        border: 0 !important;
     }
 
     .di-categories-header {
@@ -2709,46 +2722,80 @@
         gap: 10px;
         margin-bottom: 16px;
         padding: 0 4px;
+        border: 0 !important;
+        border-top: 0 !important;
+        box-shadow: none !important;
     }
 
     .di-island-pill-badge {
         display: inline-flex;
         align-items: center;
         gap: 8px;
+        border: 0 !important;
     }
 
     .di-header-status-group {
         display: inline-flex;
         align-items: center;
         gap: 6px;
+        border: 0 !important;
+        box-shadow: none !important;
+    }
+
+    .di-header-status-group > *::before,
+    .di-header-status-group > *::after {
+        content: none !important;
+        display: none !important;
+        border: 0 !important;
     }
 
     .di-live-status-caption {
+        display: none !important;
+    }
+
+    /* زر "اسحب" لتمرير السطر الأفقي للفئات */
+    .di-mobile-swipe-hint {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
         font-size: 11.5px;
-        font-weight: 700;
-        color: #475569;
-        background-color: #ffffff;
-        border: 1px solid #e2e8f0;
+        font-weight: 800;
+        color: #0f766e;
+        background: rgba(240, 253, 250, 0.94);
+        border: 1px solid rgba(15, 118, 110, 0.22);
         padding: 4px 12px;
         border-radius: 999px;
-        transition: all 0.25s ease;
+        opacity: 0.95;
+        cursor: pointer;
+        touch-action: manipulation;
+        user-select: none;
+        transform: translate3d(var(--swipe-shift-x, 0px), 0, 0) scale(var(--swipe-scale, 1));
+        transition:
+            opacity 0.08s linear,
+            transform 0.08s cubic-bezier(0.22, 1, 0.36, 1),
+            background-color 0.12s ease,
+            border-color 0.12s ease,
+            color 0.12s ease;
+        will-change: opacity, transform;
     }
 
-    .di-live-status-caption.status-pop {
-        background-color: #fff7ed;
-        color: #ea580c;
-        border-color: rgba(255, 106, 0, 0.35);
-        transform: scale(1.04);
+    .di-mobile-swipe-hint:active,
+    .di-mobile-swipe-hint.is-swiping {
+        opacity: 1;
+        color: #042f2e;
+        background: rgba(204, 251, 241, 0.98);
+        border-color: rgba(15, 118, 110, 0.45);
     }
 
-    .di-mobile-swipe-hint {
-        display: none;
+    .di-mobile-swipe-hint.is-end-reached {
+        opacity: 0.78;
     }
 
     /* غلاف السحب الأفقي والظل الذكي على الحواف */
     .tanqar-horizontal-scroll-stage {
         position: relative;
         width: 100%;
+        border: 0 !important;
     }
 
     .tanqar-edge-shadow {
@@ -2761,27 +2808,28 @@
         display: grid;
         grid-template-columns: repeat(5, minmax(0, 1fr));
         gap: 12px 10px;
+        border: 0 !important;
     }
 
-    /* غيمة التحديد السحرية المتوازنة */
+    /* غيمة ناعمة جداً ومتوازنة */
     .liquid-morph-aura {
         position: absolute;
         top: 0;
         left: 0;
         z-index: 1;
         pointer-events: none;
-        border-radius: 26px;
-        background: linear-gradient(180deg, rgba(255, 255, 255, 0.98) 0%, rgba(255, 247, 237, 0.92) 100%);
-        border: 1.5px solid rgba(255, 106, 0, 0.32);
+        border-radius: 30px;
+        background: radial-gradient(circle at 50% 35%, rgba(240, 253, 250, 0.95) 0%, rgba(255, 255, 255, 0.78) 70%, rgba(255, 255, 255, 0.55) 100%);
+        border: 1px solid rgba(15, 118, 110, 0.14);
         box-shadow:
-            0 12px 28px -6px rgba(255, 106, 0, 0.16),
-            0 4px 12px rgba(15, 23, 42, 0.04),
-            0 2px 6px rgba(255, 255, 255, 1) inset;
+            0 16px 34px -10px rgba(15, 118, 110, 0.12),
+            0 6px 18px rgba(15, 23, 42, 0.03),
+            0 2px 10px rgba(255, 255, 255, 0.95) inset;
         transition:
-            transform 0.42s cubic-bezier(0.22, 1, 0.36, 1),
-            width 0.38s cubic-bezier(0.22, 1, 0.36, 1),
-            height 0.38s cubic-bezier(0.22, 1, 0.36, 1),
-            opacity 0.25s ease;
+            transform 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+            width 0.58s cubic-bezier(0.22, 1, 0.36, 1),
+            height 0.58s cubic-bezier(0.22, 1, 0.36, 1),
+            opacity 0.38s ease;
         opacity: 0;
         will-change: transform, width, height;
     }
@@ -2791,8 +2839,10 @@
         position: relative;
         z-index: 2;
         padding: 10px 6px 9px;
-        border-radius: 26px;
+        border-radius: 30px;
         background: transparent;
+        border: 0 !important;
+        box-shadow: none !important;
         display: flex;
         flex-direction: column;
         align-items: center;
@@ -2801,12 +2851,20 @@
         cursor: pointer;
         user-select: none;
         touch-action: manipulation;
-        transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+        transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .liquid-cat-card::before,
+    .liquid-cat-card::after,
+    .liquid-cat-orb::before {
+        content: none !important;
+        display: none !important;
+        border: 0 !important;
     }
 
     .liquid-cat-card:active .liquid-cat-orb,
     .liquid-cat-card.touch-active .liquid-cat-orb {
-        transform: scale(0.95);
+        transform: scale(0.96);
     }
 
     .liquid-cat-orb {
@@ -2814,18 +2872,18 @@
         width: 92px;
         height: 92px;
         border-radius: 50%;
-        background: radial-gradient(circle at 50% 25%, #ffffff 20%, #f1f5f9 100%);
+        background: radial-gradient(circle at 50% 25%, #ffffff 25%, #f1f5f9 100%);
         border: 1.5px solid #e2e8f0;
         box-shadow:
-            0 8px 18px rgba(15, 23, 42, 0.06),
+            0 8px 18px rgba(15, 23, 42, 0.05),
             0 3px 8px rgba(255, 255, 255, 0.95) inset;
         overflow: hidden;
         flex-shrink: 0;
         transition:
-            transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
-            border-color 0.3s ease,
-            box-shadow 0.3s ease,
-            background 0.3s ease;
+            transform 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+            border-color 0.35s ease,
+            box-shadow 0.35s ease,
+            background 0.35s ease;
     }
 
     .liquid-cat-orb::after {
@@ -2835,17 +2893,17 @@
         left: 18%;
         right: 18%;
         height: 10px;
-        background: radial-gradient(ellipse at center, rgba(15, 23, 42, 0.14) 0%, transparent 75%);
+        background: radial-gradient(ellipse at center, rgba(15, 23, 42, 0.12) 0%, transparent 75%);
         border-radius: 50%;
         pointer-events: none;
         z-index: 1;
     }
 
     .liquid-cat-card.is-island-selected .liquid-cat-orb {
-        border-color: rgba(255, 106, 0, 0.8);
-        background: radial-gradient(circle at 50% 25%, #ffffff 25%, #ffedd5 100%);
+        border-color: rgba(15, 118, 110, 0.45);
+        background: radial-gradient(circle at 50% 25%, #ffffff 30%, #f0fdfa 100%);
         box-shadow:
-            0 10px 22px rgba(255, 106, 0, 0.18),
+            0 10px 22px rgba(15, 118, 110, 0.12),
             0 2px 8px rgba(255, 255, 255, 1) inset;
     }
 
@@ -2855,7 +2913,7 @@
         border-radius: 14px;
         background: #ffffff;
         border: 1.5px solid #ffffff;
-        box-shadow: 0 5px 12px rgba(15, 23, 42, 0.16);
+        box-shadow: 0 5px 12px rgba(15, 23, 42, 0.14);
         pointer-events: none;
         transition:
             transform 0.55s cubic-bezier(0.34, 1.56, 0.64, 1),
@@ -2893,7 +2951,7 @@
     .liquid-cat-card:hover .chem-molecule:nth-child(1),
     .liquid-cat-card.is-magic-burst .chem-molecule:nth-child(1) {
         transform: translate(-50%, -36%) scale(1.08);
-        box-shadow: 0 8px 18px rgba(255, 106, 0, 0.24);
+        box-shadow: 0 8px 18px rgba(15, 118, 110, 0.18);
     }
 
     .liquid-cat-card:hover .chem-molecule:nth-child(2),
@@ -2916,12 +2974,12 @@
     }
 
     .liquid-cat-card.is-island-selected .liquid-cat-name {
-        color: #ea580c;
+        color: #0f766e;
         font-weight: 900;
     }
 
     /* ========================================================
-       شريط أفقي مع ظل ذكي يلمّح بوجود فئات إضافية على الهواتف
+       شريط أفقي مع استجابة فورية لكلمة "اسحب" وانتقال هادئ مرن
        ======================================================== */
     @media (max-width: 680px) {
         #quick-categories-anchor.tanqar-dynamic-categories-island {
@@ -2935,34 +2993,8 @@
 
         .di-mobile-swipe-hint {
             display: inline-flex;
-            align-items: center;
-            gap: 4px;
-            font-size: 11px;
-            font-weight: 800;
-            color: #ea580c;
-            background: #fff7ed;
-            border: 1px solid rgba(255, 106, 0, 0.28);
-            padding: 3px 10px;
-            border-radius: 999px;
-            opacity: 0.96;
-            transform: translate3d(0, 0, 0);
-            transition:
-                opacity 0.22s cubic-bezier(0.22, 1, 0.36, 1),
-                transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
-                background-color 0.22s ease,
-                border-color 0.22s ease;
-            will-change: opacity, transform;
-            pointer-events: none;
         }
 
-        .di-mobile-swipe-hint.is-swiping {
-            opacity: 1;
-            transform: translate3d(-5px, 0, 0) scale(1.03);
-            background: #ffedd5;
-            border-color: rgba(255, 106, 0, 0.45);
-        }
-
-        /* ظل متدرج خفيف يخبر بوجود فئات أخرى في اتجاه السحب */
         .tanqar-edge-shadow {
             display: block;
             position: absolute;
@@ -2978,14 +3010,14 @@
 
         .tanqar-edge-shadow.shadow-left {
             left: 0;
-            background: linear-gradient(90deg, rgba(248, 250, 252, 0.92) 0%, rgba(255, 247, 237, 0.32) 45%, transparent 100%);
-            box-shadow: inset 8px 0 12px -8px rgba(15, 23, 42, 0.14);
+            background: linear-gradient(90deg, rgba(248, 250, 252, 0.9) 0%, rgba(240, 253, 250, 0.35) 50%, transparent 100%);
+            box-shadow: inset 8px 0 12px -8px rgba(15, 118, 110, 0.14);
         }
 
         .tanqar-edge-shadow.shadow-right {
             right: 0;
-            background: linear-gradient(270deg, rgba(248, 250, 252, 0.92) 0%, rgba(255, 247, 237, 0.32) 45%, transparent 100%);
-            box-shadow: inset -8px 0 12px -8px rgba(15, 23, 42, 0.14);
+            background: linear-gradient(270deg, rgba(248, 250, 252, 0.9) 0%, rgba(240, 253, 250, 0.35) 50%, transparent 100%);
+            box-shadow: inset -8px 0 12px -8px rgba(15, 118, 110, 0.14);
         }
 
         .tanqar-edge-shadow.is-visible {
@@ -3005,8 +3037,7 @@
             overflow-x: auto;
             overflow-y: hidden;
             -webkit-overflow-scrolling: touch;
-            scroll-snap-type: x proximity;
-            scroll-padding-inline: 12px;
+            scroll-snap-type: none;
             scrollbar-width: none;
             padding: 2px 14px 4px;
             touch-action: pan-x;
@@ -3020,18 +3051,17 @@
             flex: 0 0 96px;
             width: 96px;
             padding: 8px 4px 7px;
-            border-radius: 22px;
+            border-radius: 26px;
             gap: 6px;
-            scroll-snap-align: start;
         }
 
         .tanqar-liquid-grid.is-user-dragging .liquid-morph-aura {
             opacity: 0 !important;
-            transition: none !important;
+            transition: opacity 0.25s ease !important;
         }
 
         .liquid-morph-aura {
-            border-radius: 22px;
+            border-radius: 26px;
         }
 
         .liquid-cat-orb {
@@ -3066,8 +3096,7 @@
     <div class="di-categories-header">
         <div class="di-island-pill-badge"></div>
         <div class="di-header-status-group">
-            <span id="di-active-category-status" class="di-live-status-caption">المشروبات الباردة</span>
-            <span id="di-mobile-swipe-hint" class="di-mobile-swipe-hint" aria-hidden="true">اسحب ←</span>
+            <button type="button" id="di-mobile-swipe-hint" class="di-mobile-swipe-hint" aria-label="تمرير الفئات في السطر الأفقي">اسحب ←</button>
         </div>
     </div>
 
@@ -3079,7 +3108,7 @@
             <div class="liquid-morph-aura" id="liquid-morph-aura" aria-hidden="true"></div>
 
             <!-- 1. المشروبات الباردة -->
-            <div class="liquid-cat-card is-island-selected" data-island-anchor="cold-drinks-anchor" data-cat-key="cold_drinks" onclick="selectDynamicIslandCategory(this, 'cold-drinks-anchor', 'المشروبات الباردة', 'cold_drinks')">
+            <div class="liquid-cat-card is-island-selected" data-island-anchor="cold-drinks-anchor" data-cat-key="cold_drinks" onclick="selectDynamicIslandCategory(this, 'cold-drinks-anchor', 'cold_drinks')">
                 <div class="liquid-cat-orb">
                     <img class="chem-molecule" src="https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?w=180&auto=format&fit=crop&q=85" alt="" onerror="handleImgError(this)">
                     <img class="chem-molecule" src="https://images.unsplash.com/photo-1622483767028-3f66f32aef97?w=150&auto=format&fit=crop&q=85" alt="" onerror="handleImgError(this)">
@@ -3089,7 +3118,7 @@
             </div>
 
             <!-- 2. الألبان والأجبان -->
-            <div class="liquid-cat-card" data-island-anchor="dairy-anchor" data-cat-key="dairy" onclick="selectDynamicIslandCategory(this, 'dairy-anchor', 'الألبان والأجبان', 'dairy')">
+            <div class="liquid-cat-card" data-island-anchor="dairy-anchor" data-cat-key="dairy" onclick="selectDynamicIslandCategory(this, 'dairy-anchor', 'dairy')">
                 <div class="liquid-cat-orb">
                     <img class="chem-molecule" src="https://media.istockphoto.com/id/1031348326/photo/fresh-dairy-products.jpg?s=2048x2048&w=is&k=20&c=ndFC_KdrczKeopimbfCFafBPwszDTVIWILqc777YsxU=" alt="" onerror="handleImgError(this)">
                     <img class="chem-molecule" src="https://images.unsplash.com/photo-1486297678162-eb2a19b0a32d?w=150&auto=format&fit=crop&q=85" alt="" onerror="handleImgError(this)">
@@ -3099,7 +3128,7 @@
             </div>
 
             <!-- 3. المخبوزات -->
-            <div class="liquid-cat-card" data-island-anchor="bakery-anchor" data-cat-key="bakery" onclick="selectDynamicIslandCategory(this, 'bakery-anchor', 'المخبوزات', 'bakery')">
+            <div class="liquid-cat-card" data-island-anchor="bakery-anchor" data-cat-key="bakery" onclick="selectDynamicIslandCategory(this, 'bakery-anchor', 'bakery')">
                 <div class="liquid-cat-orb">
                     <img class="chem-molecule" src="https://images.unsplash.com/photo-1509440159596-0249088772ff?w=180&auto=format&fit=crop&q=85" alt="" onerror="handleImgError(this)">
                     <img class="chem-molecule" src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=150&auto=format&fit=crop&q=85" alt="" onerror="handleImgError(this)">
@@ -3109,7 +3138,7 @@
             </div>
 
             <!-- 4. قسم المجمدات -->
-            <div class="liquid-cat-card" data-island-anchor="frozen-anchor" data-cat-key="frozen" onclick="selectDynamicIslandCategory(this, 'frozen-anchor', 'قسم المجمدات', 'frozen')">
+            <div class="liquid-cat-card" data-island-anchor="frozen-anchor" data-cat-key="frozen" onclick="selectDynamicIslandCategory(this, 'frozen-anchor', 'frozen')">
                 <div class="liquid-cat-orb">
                     <img class="chem-molecule" src="https://images.unsplash.com/photo-1562967914-608f82629710?w=180&auto=format&fit=crop&q=85" alt="" onerror="handleImgError(this)">
                     <img class="chem-molecule" src="https://images.unsplash.com/photo-1563805042-7684c019e1cb?w=150&auto=format&fit=crop&q=85" alt="" onerror="handleImgError(this)">
@@ -3119,7 +3148,7 @@
             </div>
 
             <!-- 5. مواد التموين -->
-            <div class="liquid-cat-card" data-island-anchor="grocery-anchor" data-cat-key="grocery" onclick="selectDynamicIslandCategory(this, 'grocery-anchor', 'مواد التموين', 'grocery')">
+            <div class="liquid-cat-card" data-island-anchor="grocery-anchor" data-cat-key="grocery" onclick="selectDynamicIslandCategory(this, 'grocery-anchor', 'grocery')">
                 <div class="liquid-cat-orb">
                     <img class="chem-molecule" src="https://media.istockphoto.com/id/1284074785/photo/non-perishable-foods-coming-out-a-paper-bag-copy-space.jpg?s=2048x2048&w=is&k=20&c=oNRuym5KMRrfiHfNVoXVFbXN0CeY-XFYSOT0SaKeePY=" alt="" onerror="handleImgError(this)">
                     <img class="chem-molecule" src="https://images.unsplash.com/photo-1586201375761-83865001e31c?w=150&auto=format&fit=crop&q=85" alt="" onerror="handleImgError(this)">
@@ -3129,7 +3158,7 @@
             </div>
 
             <!-- 6. حلويات ومسليات -->
-            <div class="liquid-cat-card" data-island-anchor="sweets-anchor" data-cat-key="sweets" onclick="selectDynamicIslandCategory(this, 'sweets-anchor', 'حلويات ومسليات', 'sweets')">
+            <div class="liquid-cat-card" data-island-anchor="sweets-anchor" data-cat-key="sweets" onclick="selectDynamicIslandCategory(this, 'sweets-anchor', 'sweets')">
                 <div class="liquid-cat-orb">
                     <img class="chem-molecule" src="https://media.istockphoto.com/id/639434416/photo/bar-of-dark-chocolate-close-up-and-variety-of-candy.jpg?s=2048x2048&w=is&k=20&c=aBKWFKjDpMFHDSLzr_A0zlaILSjG-Xgaty-s8qWmMNY=" alt="" onerror="handleImgError(this)">
                     <img class="chem-molecule" src="https://images.unsplash.com/photo-1581798459219-318e76aecc7b?w=150&auto=format&fit=crop&q=85" alt="" onerror="handleImgError(this)">
@@ -3139,7 +3168,7 @@
             </div>
 
             <!-- 7. قسم الأطفال -->
-            <div class="liquid-cat-card" data-island-anchor="kids-anchor" data-cat-key="kids" onclick="selectDynamicIslandCategory(this, 'kids-anchor', 'قسم الأطفال', 'kids')">
+            <div class="liquid-cat-card" data-island-anchor="kids-anchor" data-cat-key="kids" onclick="selectDynamicIslandCategory(this, 'kids-anchor', 'kids')">
                 <div class="liquid-cat-orb">
                     <img class="chem-molecule" src="https://images.unsplash.com/photo-1515488042361-ee00e0ddd4e4?w=180&auto=format&fit=crop&q=85" alt="" onerror="handleImgError(this)">
                     <img class="chem-molecule" src="https://images.unsplash.com/photo-1596461404969-9ae70f2830c1?w=150&auto=format&fit=crop&q=85" alt="" onerror="handleImgError(this)">
@@ -3149,7 +3178,7 @@
             </div>
 
             <!-- 8. العناية والمنظفات -->
-            <div class="liquid-cat-card" data-island-anchor="homecare-anchor" data-cat-key="homecare" onclick="selectDynamicIslandCategory(this, 'homecare-anchor', 'العناية والمنظفات', 'homecare')">
+            <div class="liquid-cat-card" data-island-anchor="homecare-anchor" data-cat-key="homecare" onclick="selectDynamicIslandCategory(this, 'homecare-anchor', 'homecare')">
                 <div class="liquid-cat-orb">
                     <img class="chem-molecule" src="https://media.istockphoto.com/id/1434398256/photo/basket-full-of-cleaning-products-and-tools-on-kitchen-counter.jpg?s=2048x2048&w=is&k=20&c=TUPR8DI9ukdCMFqzDuhjZf5j33_JjalmJwXz7YYyyoA=" alt="" onerror="handleImgError(this)">
                     <img class="chem-molecule" src="https://images.unsplash.com/photo-1585421514738-01798e348b17?w=150&auto=format&fit=crop&q=85" alt="" onerror="handleImgError(this)">
@@ -3159,7 +3188,7 @@
             </div>
 
             <!-- 9. الشامبو والمعطرات -->
-            <div class="liquid-cat-card" data-island-anchor="personal-care-anchor" data-cat-key="personal_care" onclick="selectDynamicIslandCategory(this, 'personal-care-anchor', 'الشامبو والمعطرات', 'personal_care')">
+            <div class="liquid-cat-card" data-island-anchor="personal-care-anchor" data-cat-key="personal_care" onclick="selectDynamicIslandCategory(this, 'personal-care-anchor', 'personal_care')">
                 <div class="liquid-cat-orb">
                     <img class="chem-molecule" src="https://images.unsplash.com/photo-1556228578-0d85b1a4d571?w=180&auto=format&fit=crop&q=85" alt="" onerror="handleImgError(this)">
                     <img class="chem-molecule" src="https://images.unsplash.com/photo-1594035910387-fea47794261f?w=150&auto=format&fit=crop&q=85" alt="" onerror="handleImgError(this)">
@@ -3169,7 +3198,7 @@
             </div>
 
             <!-- 10. مستلزمات الشواء -->
-            <div class="liquid-cat-card bbq-nav-item" data-island-anchor="bbq-anchor" data-cat-key="bbq" onclick="selectDynamicIslandCategory(this, 'bbq-anchor', 'مستلزمات الشواء', 'bbq')">
+            <div class="liquid-cat-card bbq-nav-item" data-island-anchor="bbq-anchor" data-cat-key="bbq" onclick="selectDynamicIslandCategory(this, 'bbq-anchor', 'bbq')">
                 <div class="liquid-cat-orb">
                     <img class="chem-molecule" src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=180&auto=format&fit=crop&q=85" alt="" onerror="handleImgError(this)">
                     <img class="chem-molecule" src="https://images.unsplash.com/photo-1544025162-d76694265947?w=150&auto=format&fit=crop&q=85" alt="" onerror="handleImgError(this)">
@@ -3185,38 +3214,69 @@
     let cloudScrollTimer = null;
     let isMobileGridDragging = false;
     let mobileGridScrollTimer = null;
+    let swipeTouchStartX = 0;
+    let swipeRafId = null;
+    let pendingDragDeltaX = 0;
+    let swipeHorizontalRafId = null;
 
     function isMobileCategoriesViewport() {
         return window.innerWidth <= 680;
     }
 
-    function syncSwipeHintAndShadows() {
+    function getScrolledDistanceFromStart(grid) {
+        const scrollVal = grid.scrollLeft;
+        const isRtlNegative = getComputedStyle(grid).direction === 'rtl' && scrollVal < 0;
+        return isRtlNegative ? Math.abs(scrollVal) : scrollVal;
+    }
+
+    function updateSwipeWordResponse(grid, hint, hasMoreAhead, dragDeltaX = 0) {
+        if (!hint || !grid) return;
+
+        const maxScroll = Math.max(1, grid.scrollWidth - grid.clientWidth);
+        const scrolledFromStart = getScrolledDistanceFromStart(grid);
+        const progressRatio = Math.min(1, Math.max(0, scrolledFromStart / maxScroll));
+
+        const atEnd = maxScroll > 10 && !hasMoreAhead;
+        hint.textContent = atEnd ? '→ اسحب' : 'اسحب ←';
+        hint.classList.toggle('is-end-reached', atEnd);
+        hint.classList.toggle('is-swiping', isMobileGridDragging);
+
+        const scrollShift = atEnd ? (1 - progressRatio) * 6 : -progressRatio * 8;
+        const liveTouchShift = isMobileGridDragging ? Math.max(-14, Math.min(14, dragDeltaX * 0.22)) : 0;
+        const totalShift = scrollShift + liveTouchShift;
+        const scaleVal = isMobileGridDragging ? 1.06 : (1 + progressRatio * 0.03);
+
+        hint.style.setProperty('--swipe-shift-x', `${totalShift.toFixed(1)}px`);
+        hint.style.setProperty('--swipe-scale', scaleVal.toFixed(3));
+    }
+
+    function syncSwipeHintAndShadows(dragDeltaX = 0) {
         const hint = document.getElementById('di-mobile-swipe-hint');
         const grid = document.getElementById('tanqar-liquid-grid');
         const shadowLeft = document.getElementById('tanqar-shadow-left');
         const shadowRight = document.getElementById('tanqar-shadow-right');
+
         if (!grid) return;
 
         if (!isMobileCategoriesViewport()) {
-            if (hint) hint.classList.remove('is-swiping');
+            if (hint) {
+                hint.classList.remove('is-swiping', 'is-end-reached');
+                hint.style.removeProperty('--swipe-shift-x');
+                hint.style.removeProperty('--swipe-scale');
+            }
             if (shadowLeft) shadowLeft.classList.remove('is-visible', 'is-active-pull');
             if (shadowRight) shadowRight.classList.remove('is-visible', 'is-active-pull');
             return;
         }
 
-        if (hint) {
-            hint.classList.toggle('is-swiping', isMobileGridDragging);
-        }
-
         const maxScroll = Math.max(0, grid.scrollWidth - grid.clientWidth);
-        const scrollVal = grid.scrollLeft;
-        const isRtlNegative = getComputedStyle(grid).direction === 'rtl' && scrollVal < 0;
-
-        const scrolledFromStart = isRtlNegative ? Math.abs(scrollVal) : scrollVal;
+        const scrolledFromStart = getScrolledDistanceFromStart(grid);
         const remainingScroll = Math.max(0, maxScroll - scrolledFromStart);
 
         const hasMoreAhead = maxScroll > 10 && remainingScroll > 12;
         const hasMoreBehind = maxScroll > 10 && scrolledFromStart > 12;
+
+        updateSwipeWordResponse(grid, hint, hasMoreAhead, dragDeltaX);
 
         if (getComputedStyle(grid).direction === 'rtl') {
             if (shadowLeft) {
@@ -3239,9 +3299,104 @@
         }
     }
 
+    function setGridScrollLeftSmoothly(grid, nextLeft) {
+        grid.scrollLeft = nextLeft;
+        if (Math.abs(grid.scrollLeft - nextLeft) > 2 && typeof grid.scrollTo === 'function') {
+            grid.scrollTo({ left: nextLeft, behavior: 'auto' });
+        }
+    }
+
+    function glideHorizontalRowBy(stepPixels) {
+        const grid = document.getElementById('tanqar-liquid-grid');
+        if (!grid) return;
+
+        if (swipeHorizontalRafId !== null) {
+            cancelAnimationFrame(swipeHorizontalRafId);
+            swipeHorizontalRafId = null;
+        }
+
+        const startLeft = grid.scrollLeft;
+        const maxScroll = Math.max(0, grid.scrollWidth - grid.clientWidth);
+        const isRtl = getComputedStyle(grid).direction === 'rtl';
+        const isRtlNegative = isRtl && (startLeft < 0 || grid.scrollLeft < 0);
+
+        let targetLeft = startLeft + stepPixels;
+        if (isRtl) {
+            targetLeft = isRtlNegative
+                ? Math.max(-maxScroll, Math.min(0, startLeft - stepPixels))
+                : Math.max(0, Math.min(maxScroll, startLeft + stepPixels));
+        } else {
+            targetLeft = Math.max(0, Math.min(maxScroll, startLeft + stepPixels));
+        }
+
+        const duration = 440;
+        const startTime = performance.now();
+
+        function easeOutCubic(t) {
+            return 1 - Math.pow(1 - t, 3);
+        }
+
+        function step(now) {
+            const p = Math.min(1, (now - startTime) / duration);
+            const currentVal = startLeft + (targetLeft - startLeft) * easeOutCubic(p);
+            setGridScrollLeftSmoothly(grid, currentVal);
+            syncSwipeHintAndShadows(0);
+            if (p < 1) {
+                swipeHorizontalRafId = requestAnimationFrame(step);
+            } else {
+                swipeHorizontalRafId = null;
+                syncSwipeHintAndShadows(0);
+            }
+        }
+
+        swipeHorizontalRafId = requestAnimationFrame(step);
+    }
+
+    function triggerSwipeButtonStep() {
+        const grid = document.getElementById('tanqar-liquid-grid');
+        const hint = document.getElementById('di-mobile-swipe-hint');
+        const aura = document.getElementById('liquid-morph-aura');
+        if (!grid) return;
+
+        const maxScroll = Math.max(0, grid.scrollWidth - grid.clientWidth);
+        const scrolledFromStart = getScrolledDistanceFromStart(grid);
+        const hasMoreAhead = maxScroll > 10 && (maxScroll - scrolledFromStart) > 12;
+        const stepSize = Math.max(210, Math.min(340, (grid.clientWidth || 320) * 0.78));
+
+        isMobileGridDragging = true;
+        grid.classList.add('is-user-dragging');
+        if (aura) aura.style.opacity = '0';
+
+        if (hint) {
+            hint.classList.add('is-swiping');
+            hint.style.setProperty('--swipe-shift-x', hasMoreAhead ? '-10px' : '10px');
+            hint.style.setProperty('--swipe-scale', '1.06');
+        }
+
+        glideHorizontalRowBy(hasMoreAhead ? stepSize : -stepSize);
+
+        clearTimeout(mobileGridScrollTimer);
+        mobileGridScrollTimer = setTimeout(() => {
+            isMobileGridDragging = false;
+            grid.classList.remove('is-user-dragging');
+            if (hint) hint.classList.remove('is-swiping');
+            syncSwipeHintAndShadows(0);
+        }, 650);
+    }
+
+    window.triggerSwipeButtonStep = triggerSwipeButtonStep;
+
+    function scheduleImmediateSwipeUpdate(dragDeltaX) {
+        pendingDragDeltaX = dragDeltaX;
+        if (swipeRafId !== null) return;
+        swipeRafId = requestAnimationFrame(() => {
+            swipeRafId = null;
+            syncSwipeHintAndShadows(pendingDragDeltaX);
+        });
+    }
+
     function moveBalancedCloudToCard(cardEl, instant) {
         const aura = document.getElementById('liquid-morph-aura');
-        const grid = document.getElementById('tanqar-liquid-grid');
         if (!aura || !cardEl) return;
 
         if (isMobileGridDragging) {
@@ -3255,11 +3410,6 @@
         aura.style.height = cardEl.offsetHeight + 'px';
         aura.style.transform = `translate3d(${cardEl.offsetLeft}px, ${cardEl.offsetTop}px, 0)`;
         aura.style.opacity = '1';
-
-        if (grid && isMobileCategoriesViewport() && !instant) {
-            const targetLeft = cardEl.offsetLeft - 14;
-            grid.scrollTo({ left: Math.max(0, targetLeft), behavior: 'smooth' });
-        }
 
         if (instant) {
             requestAnimationFrame(() => { aura.style.transition = ''; });
@@ -3280,50 +3430,73 @@
     function initCategoryCloud() {
         const grid = document.getElementById('tanqar-liquid-grid');
         const aura = document.getElementById('liquid-morph-aura');
+        const hint = document.getElementById('di-mobile-swipe-hint');
         const selectedCard = document.querySelector('#quick-categories-anchor .liquid-cat-card.is-island-selected');
+
+        if (hint && !hint.dataset.swipeBtnBound) {
+            hint.dataset.swipeBtnBound = '1';
+            hint.addEventListener('click', (e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                triggerSwipeButtonStep();
+            });
+        }
 
         if (grid && !grid.dataset.mobileSwipeBound) {
             grid.dataset.mobileSwipeBound = '1';
 
-            grid.addEventListener('touchstart', () => {
+            grid.addEventListener('touchstart', (e) => {
                 if (!isMobileCategoriesViewport()) return;
+                swipeTouchStartX = e.touches && e.touches.length ? e.touches[0].clientX : 0;
                 isMobileGridDragging = true;
                 grid.classList.add('is-user-dragging');
                 if (aura) aura.style.opacity = '0';
-                syncSwipeHintAndShadows();
+                syncSwipeHintAndShadows(0);
+            }, { passive: true });
+
+            grid.addEventListener('touchmove', (e) => {
+                if (!isMobileCategoriesViewport()) return;
+                if (!isMobileGridDragging) {
+                    isMobileGridDragging = true;
+                    grid.classList.add('is-user-dragging');
+                }
+                const currentX = e.touches && e.touches.length ? e.touches[0].clientX : swipeTouchStartX;
+                const deltaX = currentX - swipeTouchStartX;
+                scheduleImmediateSwipeUpdate(deltaX);
             }, { passive: true });
 
             grid.addEventListener('scroll', () => {
                 if (!isMobileCategoriesViewport()) return;
-                isMobileGridDragging = true;
-                grid.classList.add('is-user-dragging');
+                if (!isMobileGridDragging) {
+                    isMobileGridDragging = true;
+                    grid.classList.add('is-user-dragging');
+                }
                 clearTimeout(mobileGridScrollTimer);
-                syncSwipeHintAndShadows();
+                scheduleImmediateSwipeUpdate(pendingDragDeltaX);
 
                 mobileGridScrollTimer = setTimeout(() => {
                     isMobileGridDragging = false;
+                    pendingDragDeltaX = 0;
                     grid.classList.remove('is-user-dragging');
-                    const active = document.querySelector('#quick-categories-anchor .liquid-cat-card.is-island-selected');
-                    if (active) moveBalancedCloudToCard(active, false);
-                    syncSwipeHintAndShadows();
-                }, 160);
+                    syncSwipeHintAndShadows(0);
+                }, 460);
             }, { passive: true });
 
             grid.addEventListener('touchend', () => {
                 if (!isMobileCategoriesViewport()) return;
+                swipeTouchStartX = 0;
                 clearTimeout(mobileGridScrollTimer);
                 mobileGridScrollTimer = setTimeout(() => {
                     isMobileGridDragging = false;
+                    pendingDragDeltaX = 0;
                     grid.classList.remove('is-user-dragging');
-                    const active = document.querySelector('#quick-categories-anchor .liquid-cat-card.is-island-selected');
-                    if (active) moveBalancedCloudToCard(active, false);
-                    syncSwipeHintAndShadows();
-                }, 180);
+                    syncSwipeHintAndShadows(0);
+                }, 500);
             }, { passive: true });
         }
 
         if (selectedCard) moveBalancedCloudToCard(selectedCard, true);
-        syncSwipeHintAndShadows();
+        syncSwipeHintAndShadows(0);
 
         document.querySelectorAll('#quick-categories-anchor .liquid-cat-card').forEach(card => {
             if (!card.dataset.burstBound) {
@@ -3340,8 +3513,9 @@
     }
     window.addEventListener('resize', initCategoryCloud);
 
-    window.selectDynamicIslandCategory = function(cardEl, anchorId, categoryLabel, explicitCatKey) {
+    window.selectDynamicIslandCategory = function(cardEl, anchorId, explicitCatKey) {
         isMobileGridDragging = false;
+        pendingDragDeltaX = 0;
         const grid = document.getElementById('tanqar-liquid-grid');
         if (grid) grid.classList.remove('is-user-dragging');
 
@@ -3354,14 +3528,7 @@
             triggerMagicBurst(cardEl);
         }
 
-        const statusCaption = document.getElementById('di-active-category-status');
-        if (statusCaption && categoryLabel) {
-            statusCaption.textContent = categoryLabel;
-            statusCaption.classList.add('status-pop');
-            setTimeout(() => statusCaption.classList.remove('status-pop'), 500);
-        }
-
-        syncSwipeHintAndShadows();
+        syncSwipeHintAndShadows(0);
 
         const catKey = explicitCatKey || (cardEl && cardEl.dataset.catKey);
         if (cloudScrollTimer) clearTimeout(cloudScrollTimer);
@@ -3374,9 +3541,11 @@
                 if (typeof setActiveDockPill === 'function') setActiveDockPill(anchorId);
                 if (typeof smoothScrollTo === 'function') smoothScrollTo(anchorId);
             }
-        }, 380);
+        }, 520);
     };
 </script>
+
+
 
         <!-- أقسام المنتجات الأساسية متلاصقة ككتلة واحدة -->
         <div id="core-categories-zone">
@@ -5266,6 +5435,26 @@
             transform 0.48s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
+    /* 3. إزالة أي خط غير مرغوب في الأقسام الرئيسية باليمين */
+    #top-categories-track .top-cat-slide-chip,
+    #top-categories-track .top-cat-slide-chip *,
+    #quick-categories-anchor .liquid-cat-card,
+    #quick-categories-anchor .liquid-cat-card *,
+    #core-categories-zone a,
+    #core-categories-zone button {
+        text-decoration: none !important;
+        border-inline-end: none !important;
+        border-right: none !important;
+    }
+
+    #top-categories-track .top-cat-slide-chip::before,
+    #top-categories-track .top-cat-slide-chip::after,
+    #quick-categories-anchor .liquid-cat-card::before,
+    #quick-categories-anchor .liquid-cat-card::after {
+        content: none !important;
+        display: none !important;
+    }
+
     @media (max-width: 768px) {
         .premium-product-card:hover,
         .premium-product-card.card-magic-morph {
@@ -5294,71 +5483,7 @@
 </style>
 
 <script>
-    (function initWiseProductMotionAndMemory() {
-        const MEMORY_KEY = 'tanqar_browse_memory_v1';
-        const CATEGORY_LABELS = {
-            cold_drinks: 'المشروبات الباردة',
-            dairy: 'الألبان والأجبان',
-            bakery: 'المخبوزات',
-            frozen: 'قسم المجمدات',
-            grocery: 'مواد التموين',
-            sweets: 'حلويات ومسليات',
-            kids: 'قسم الأطفال',
-            homecare: 'العناية والمنظفات',
-            personal_care: 'الشامبو والمعطرات',
-            bbq: 'مستلزمات الشواء'
-        };
-
-        function readBrowseMemory() {
-            try {
-                const raw = localStorage.getItem(MEMORY_KEY);
-                return raw ? JSON.parse(raw) : { lastCatKey: null, recentProductIds: [], updatedAt: 0 };
-            } catch (_) {
-                return { lastCatKey: null, recentProductIds: [], updatedAt: 0 };
-            }
-        }
-
-        function writeBrowseMemory(patch) {
-            try {
-                const current = readBrowseMemory();
-                const next = { ...current, ...patch, updatedAt: Date.now() };
-                localStorage.setItem(MEMORY_KEY, JSON.stringify(next));
-            } catch (_) {}
-        }
-
-        function trackRecentProduct(productId) {
-            if (!productId) return;
-            const mem = readBrowseMemory();
-            const list = Array.isArray(mem.recentProductIds) ? mem.recentProductIds.filter(id => id !== productId) : [];
-            list.unshift(productId);
-            writeBrowseMemory({ recentProductIds: list.slice(0, 6) });
-        }
-
-        function restoreLastVisitedCategoryHint() {
-            const mem = readBrowseMemory();
-            const isFresh = mem.updatedAt && (Date.now() - mem.updatedAt < 24 * 60 * 60 * 1000);
-            if (!isFresh || !mem.lastCatKey || !CATEGORY_LABELS[mem.lastCatKey]) return;
-
-            const anchorId = `${mem.lastCatKey.replace(/_/g, '-')}-anchor`;
-            const targetCard = document.querySelector(`#quick-categories-anchor .liquid-cat-card[data-cat-key="${mem.lastCatKey}"]`);
-
-            if (targetCard) {
-                document.querySelectorAll('#quick-categories-anchor .liquid-cat-card').forEach(c => c.classList.remove('is-island-selected'));
-                targetCard.classList.add('is-island-selected');
-                if (typeof moveBalancedCloudToCard === 'function') moveBalancedCloudToCard(targetCard, true);
-            }
-
-            if (typeof setActiveTopSliderChip === 'function') setActiveTopSliderChip(anchorId);
-            if (typeof setActiveDockPill === 'function') setActiveDockPill(anchorId);
-
-            const statusCaption = document.getElementById('di-active-category-status');
-            if (statusCaption) {
-                statusCaption.textContent = `آخر زيارة: ${CATEGORY_LABELS[mem.lastCatKey]}`;
-            }
-
-           
-        }
-
+    (function initWiseProductMotion() {
         const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         const conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
         const isMobileDevice = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent || '');
@@ -5371,7 +5496,6 @@
         let lastScrollY = window.scrollY || 0;
         let lastScrollTime = performance.now();
         let scrollVelocity = 0;
-        let activeCategorySaveTimer = null;
 
         window.addEventListener('scroll', () => {
             const now = performance.now();
@@ -5382,17 +5506,6 @@
             lastScrollTime = now;
 
             releaseMorphCard(50);
-
-            clearTimeout(activeCategorySaveTimer);
-            activeCategorySaveTimer = setTimeout(() => {
-                const activeChip = document.querySelector('#top-categories-track .top-cat-slide-chip.is-active');
-                if (activeChip && activeChip.dataset.topCat) {
-                    const catKey = activeChip.dataset.topCat.replace('-anchor', '').replace(/-/g, '_');
-                    if (CATEGORY_LABELS[catKey]) {
-                        writeBrowseMemory({ lastCatKey: catKey });
-                    }
-                }
-            }, 600);
         }, { passive: true });
 
         function markImageVisible(img, instant = false) {
@@ -5506,9 +5619,6 @@
         document.addEventListener('pointerdown', (e) => {
             touchStartY = e.clientY || 0;
             const card = e.target.closest('.premium-product-card');
-            if (card && card.dataset.productId) {
-                trackRecentProduct(Number(card.dataset.productId));
-            }
 
             if (e.target.closest('.circle-add-btn, .card-qty-morph, .card-qty-step-btn')) {
                 releaseMorphCard(0);
@@ -5535,12 +5645,6 @@
 
         document.addEventListener('pointerup', () => releaseMorphCard(480), { passive: true });
         document.addEventListener('pointercancel', () => releaseMorphCard(0), { passive: true });
-
-        if (document.readyState === 'loading') {
-            document.addEventListener('DOMContentLoaded', restoreLastVisitedCategoryHint);
-        } else {
-            restoreLastVisitedCategoryHint();
-        }
     })();
 </script>
 <style>
@@ -6226,11 +6330,7 @@
             if (typeof setActiveTopSliderChip === 'function') setActiveTopSliderChip(anchorId);
             if (typeof setActiveDockPill === 'function') setActiveDockPill(anchorId);
 
-            const statusCaption = document.getElementById('di-active-category-status');
-            if (statusCaption) {
-                statusCaption.textContent = `آخر زيارة: ${CATEGORY_LABELS[mem.lastCatKey]}`;
-            }
-
+         
          
         }
 
