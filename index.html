@@ -3905,10 +3905,31 @@
             setTimeout(() => { if (loader && loader.parentNode) loader.remove(); }, 360);
         }
 
+        function handleImgError(imgElement) {
+            if (!imgElement || imgElement.dataset.hasFailed) {
+                imgElement.src = FALLBACK_IMG;
+                return;
+            }
+            imgElement.dataset.hasFailed = "true";
+            let originalSrc = imgElement.getAttribute('src') || '';
+            if (originalSrc.startsWith('images/')) {
+                imgElement.src = './' + originalSrc;
+                return;
+            }
+            if (originalSrc.endsWith('.jpg')) {
+                imgElement.src = originalSrc.replace('.jpg', '.png');
+            } else if (originalSrc.endsWith('.png')) {
+                imgElement.src = originalSrc.replace('.png', '.webp');
+            } else if (originalSrc.endsWith('.webp')) {
+                imgElement.src = originalSrc.replace('.webp', '.jpg');
+            } else {
+                imgElement.src = FALLBACK_IMG;
+            }
+        }
 
         const storeProductsDatabase = {
              cold_drinks: [
-                 {"id":1000,"name":"شوكو","price":22,"sub":"aaa","img":"./mages/w24.png","available":true},
+                 {"id":1000,"name":"شوكو","price":7,"sub":"aaa","img":"./images/w24.png","available":true},
  {"id":1001,"name":"شوكو","price":7,"sub":"aaa","img":"images/w25.png","available":true},
  {"id":1002,"name":"شوكو كيس","price":7,"sub":"aaa","img":"images/w26.png","available":true},
  {"id":1003,"name":"برو","price":7,"sub":"aaa","img":"images/w27.png","available":true},
