@@ -2665,7 +2665,7 @@
                 <button type="button" id="slider-next-btn" class="slider-side-arrow" aria-label="الشريحة التالية">‹</button>
             </div>
 
-            <div id="slider-dots-bar" class="slider-dots-bar" aria-label="مؤشر الشرائح"></div>
+  
         </section>
 
         <!-- البحث السريع مدمج مباشرة -->
@@ -5183,6 +5183,366 @@
         
     </script>
 
+
+
+
+
+
+<style>
+    /* 1. الظهور الانسيابي الفاخر لصور المنتجات */
+    .product-img-frame img {
+        opacity: 0;
+        transform: translate3d(0, 14px, 0) scale(0.96);
+        transition:
+            opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+            transform 0.72s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .product-img-frame img.is-revealing {
+        will-change: opacity, transform;
+    }
+
+    .product-img-frame img.product-img-revealed {
+        opacity: 1;
+        transform: translate3d(0, 0, 0) scale(1);
+        will-change: auto;
+    }
+
+    /* ظهور فوري عند التمرير السريع أو تفضيل تقليل الحركة */
+    .product-img-frame img.product-img-instant,
+    html[data-smart-lite="1"] .product-img-frame img {
+        opacity: 1 !important;
+        transform: translate3d(0, 0, 0) scale(1) !important;
+        transition: opacity 0.18s ease !important;
+        will-change: auto !important;
+    }
+
+    /* 2. حركة فاخرة ومتعددة الطبقات للبطاقة والدائرة والصورة */
+    .premium-product-card {
+        position: relative;
+        transform-origin: center center;
+        -webkit-tap-highlight-color: transparent;
+        touch-action: manipulation;
+        transition:
+            transform 0.44s cubic-bezier(0.16, 1, 0.3, 1),
+            box-shadow 0.44s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .product-img-frame {
+        margin-left: auto;
+        margin-right: auto;
+        transition:
+            border-radius 0.48s cubic-bezier(0.16, 1, 0.3, 1),
+            transform 0.46s cubic-bezier(0.16, 1, 0.3, 1),
+            box-shadow 0.46s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .premium-product-card:hover,
+    .premium-product-card.card-magic-morph {
+        transform: translate3d(0, -2px, 0) scale(1.015);
+        box-shadow:
+            0 18px 34px rgba(15, 23, 42, 0.09),
+            0 2px 6px rgba(15, 23, 42, 0.04),
+            inset 0 1px 0 rgba(255, 255, 255, 0.7);
+        z-index: 6;
+        will-change: transform;
+    }
+
+    .premium-product-card:hover .product-img-frame,
+    .premium-product-card.card-magic-morph .product-img-frame {
+        border-radius: 50%;
+        transform: translate3d(0, -1px, 0) scale(0.98);
+        box-shadow:
+            0 10px 22px rgba(15, 23, 42, 0.08),
+            inset 0 1px 0 rgba(255, 255, 255, 0.9);
+        will-change: transform, border-radius;
+    }
+
+    .premium-product-card:hover .product-img-frame img.product-img-revealed,
+    .premium-product-card.card-magic-morph .product-img-frame img.product-img-revealed {
+        transform: translate3d(0, -1px, 0) scale(1.07);
+        transition:
+            opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+            transform 0.48s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    @media (max-width: 768px) {
+        .premium-product-card:hover,
+        .premium-product-card.card-magic-morph {
+            transform: translate3d(0, -1.5px, 0) scale(1.012);
+            box-shadow:
+                0 12px 24px rgba(15, 23, 42, 0.08),
+                inset 0 1px 0 rgba(255, 255, 255, 0.65);
+        }
+
+        .premium-product-card:hover .product-img-frame img.product-img-revealed,
+        .premium-product-card.card-magic-morph .product-img-frame img.product-img-revealed {
+            transform: translate3d(0, -1px, 0) scale(1.06);
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .product-img-frame img,
+        .premium-product-card,
+        .product-img-frame {
+            transition: none !important;
+            opacity: 1 !important;
+            transform: none !important;
+            will-change: auto !important;
+        }
+    }
+</style>
+
+<script>
+    (function initWiseProductMotionAndMemory() {
+        const MEMORY_KEY = 'tanqar_browse_memory_v1';
+        const CATEGORY_LABELS = {
+            cold_drinks: 'المشروبات الباردة',
+            dairy: 'الألبان والأجبان',
+            bakery: 'المخبوزات',
+            frozen: 'قسم المجمدات',
+            grocery: 'مواد التموين',
+            sweets: 'حلويات ومسليات',
+            kids: 'قسم الأطفال',
+            homecare: 'العناية والمنظفات',
+            personal_care: 'الشامبو والمعطرات',
+            bbq: 'مستلزمات الشواء'
+        };
+
+        function readBrowseMemory() {
+            try {
+                const raw = localStorage.getItem(MEMORY_KEY);
+                return raw ? JSON.parse(raw) : { lastCatKey: null, recentProductIds: [], updatedAt: 0 };
+            } catch (_) {
+                return { lastCatKey: null, recentProductIds: [], updatedAt: 0 };
+            }
+        }
+
+        function writeBrowseMemory(patch) {
+            try {
+                const current = readBrowseMemory();
+                const next = { ...current, ...patch, updatedAt: Date.now() };
+                localStorage.setItem(MEMORY_KEY, JSON.stringify(next));
+            } catch (_) {}
+        }
+
+        function trackRecentProduct(productId) {
+            if (!productId) return;
+            const mem = readBrowseMemory();
+            const list = Array.isArray(mem.recentProductIds) ? mem.recentProductIds.filter(id => id !== productId) : [];
+            list.unshift(productId);
+            writeBrowseMemory({ recentProductIds: list.slice(0, 6) });
+        }
+
+        function restoreLastVisitedCategoryHint() {
+            const mem = readBrowseMemory();
+            const isFresh = mem.updatedAt && (Date.now() - mem.updatedAt < 24 * 60 * 60 * 1000);
+            if (!isFresh || !mem.lastCatKey || !CATEGORY_LABELS[mem.lastCatKey]) return;
+
+            const anchorId = `${mem.lastCatKey.replace(/_/g, '-')}-anchor`;
+            const targetCard = document.querySelector(`#quick-categories-anchor .liquid-cat-card[data-cat-key="${mem.lastCatKey}"]`);
+
+            if (targetCard) {
+                document.querySelectorAll('#quick-categories-anchor .liquid-cat-card').forEach(c => c.classList.remove('is-island-selected'));
+                targetCard.classList.add('is-island-selected');
+                if (typeof moveBalancedCloudToCard === 'function') moveBalancedCloudToCard(targetCard, true);
+            }
+
+            if (typeof setActiveTopSliderChip === 'function') setActiveTopSliderChip(anchorId);
+            if (typeof setActiveDockPill === 'function') setActiveDockPill(anchorId);
+
+            const statusCaption = document.getElementById('di-active-category-status');
+            if (statusCaption) {
+                statusCaption.textContent = `آخر زيارة: ${CATEGORY_LABELS[mem.lastCatKey]}`;
+            }
+
+           
+        }
+
+        const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+        const isMobileDevice = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent || '');
+        const lowResourceMode = Boolean(
+            prefersReducedMotion ||
+            (conn && conn.saveData) ||
+            (typeof navigator.deviceMemory === 'number' && navigator.deviceMemory <= 2)
+        );
+
+        let lastScrollY = window.scrollY || 0;
+        let lastScrollTime = performance.now();
+        let scrollVelocity = 0;
+        let activeCategorySaveTimer = null;
+
+        window.addEventListener('scroll', () => {
+            const now = performance.now();
+            const dy = Math.abs((window.scrollY || 0) - lastScrollY);
+            const dt = Math.max(1, now - lastScrollTime);
+            scrollVelocity = dy / dt;
+            lastScrollY = window.scrollY || 0;
+            lastScrollTime = now;
+
+            releaseMorphCard(50);
+
+            clearTimeout(activeCategorySaveTimer);
+            activeCategorySaveTimer = setTimeout(() => {
+                const activeChip = document.querySelector('#top-categories-track .top-cat-slide-chip.is-active');
+                if (activeChip && activeChip.dataset.topCat) {
+                    const catKey = activeChip.dataset.topCat.replace('-anchor', '').replace(/-/g, '_');
+                    if (CATEGORY_LABELS[catKey]) {
+                        writeBrowseMemory({ lastCatKey: catKey });
+                    }
+                }
+            }, 600);
+        }, { passive: true });
+
+        function markImageVisible(img, instant = false) {
+            if (!img || !img.isConnected) return;
+            img.classList.remove('is-revealing');
+            img.classList.add('product-img-revealed');
+            if (instant) img.classList.add('product-img-instant');
+        }
+
+        if (lowResourceMode || !('IntersectionObserver' in window)) {
+            document.documentElement.setAttribute('data-smart-lite', '1');
+            document.querySelectorAll('.product-img-frame img').forEach((img) => markImageVisible(img, true));
+        } else {
+            let staggerStep = 0;
+            const fastThreshold = isMobileDevice ? 1.25 : 1.65;
+
+            const imgObserver = new IntersectionObserver((entries) => {
+                const isFastScrolling = scrollVelocity > fastThreshold;
+
+                entries.forEach((entry) => {
+                    if (!entry.isIntersecting) return;
+
+                    const img = entry.target;
+                    imgObserver.unobserve(img);
+
+                    if (isFastScrolling) {
+                        markImageVisible(img, true);
+                        return;
+                    }
+
+                    const maxStagger = isMobileDevice ? 150 : 200;
+                    const stepGap = isMobileDevice ? 40 : 55;
+                    const delay = Math.min(staggerStep * stepGap, maxStagger);
+                    staggerStep += 1;
+                    setTimeout(() => {
+                        staggerStep = Math.max(0, staggerStep - 1);
+                    }, 250);
+
+                    const revealNow = () => {
+                        img.classList.add('is-revealing');
+                        setTimeout(() => {
+                            markImageVisible(img, false);
+                        }, delay);
+                    };
+
+                    if (img.complete && img.naturalWidth > 0) {
+                        requestAnimationFrame(revealNow);
+                    } else {
+                        const onDone = () => requestAnimationFrame(revealNow);
+                        img.addEventListener('load', onDone, { once: true });
+                        img.addEventListener('error', onDone, { once: true });
+                    }
+                });
+            }, {
+                root: null,
+                rootMargin: '50px 0px -10px 0px',
+                threshold: 0.06
+            });
+
+            function bindProductImages() {
+                document.querySelectorAll('.product-img-frame img:not([data-reveal-init])').forEach((img) => {
+                    img.dataset.revealInit = '1';
+                    imgObserver.observe(img);
+
+                    setTimeout(() => {
+                        if (!img.classList.contains('product-img-revealed')) {
+                            markImageVisible(img, true);
+                            imgObserver.unobserve(img);
+                        }
+                    }, 1800);
+                });
+            }
+
+            const categoriesRoot = document.getElementById('core-categories-zone') || document.body;
+            let bindRaf = null;
+            const domWatcher = new MutationObserver(() => {
+                if (bindRaf) return;
+                bindRaf = requestAnimationFrame(() => {
+                    bindRaf = null;
+                    bindProductImages();
+                });
+            });
+            domWatcher.observe(categoriesRoot, { childList: true, subtree: true });
+
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', () => setTimeout(bindProductImages, 35));
+            } else {
+                setTimeout(bindProductImages, 35);
+            }
+        }
+
+        let activeMorphCard = null;
+        let morphReleaseTimer = null;
+        let touchStartY = 0;
+
+        function releaseMorphCard(delay = 440) {
+            clearTimeout(morphReleaseTimer);
+            const target = activeMorphCard;
+            if (!target) return;
+            if (delay <= 0) {
+                target.classList.remove('card-magic-morph');
+                if (activeMorphCard === target) activeMorphCard = null;
+                return;
+            }
+            morphReleaseTimer = setTimeout(() => {
+                target.classList.remove('card-magic-morph');
+                if (activeMorphCard === target) activeMorphCard = null;
+            }, delay);
+        }
+
+        document.addEventListener('pointerdown', (e) => {
+            touchStartY = e.clientY || 0;
+            const card = e.target.closest('.premium-product-card');
+            if (card && card.dataset.productId) {
+                trackRecentProduct(Number(card.dataset.productId));
+            }
+
+            if (e.target.closest('.circle-add-btn, .card-qty-morph, .card-qty-step-btn')) {
+                releaseMorphCard(0);
+                return;
+            }
+
+            if (activeMorphCard && activeMorphCard !== card) {
+                activeMorphCard.classList.remove('card-magic-morph');
+            }
+            if (!card) return;
+
+            clearTimeout(morphReleaseTimer);
+            activeMorphCard = card;
+            card.classList.add('card-magic-morph');
+        }, { passive: true });
+
+        document.addEventListener('touchmove', (e) => {
+            if (!activeMorphCard || !e.touches || !e.touches.length) return;
+            const dy = Math.abs(e.touches[0].clientY - touchStartY);
+            if (dy > 8) {
+                releaseMorphCard(0);
+            }
+        }, { passive: true });
+
+        document.addEventListener('pointerup', () => releaseMorphCard(480), { passive: true });
+        document.addEventListener('pointercancel', () => releaseMorphCard(0), { passive: true });
+
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', restoreLastVisitedCategoryHint);
+        } else {
+            restoreLastVisitedCategoryHint();
+        }
+    })();
+</script>
 <style>
     /* ========================================================
        شاشة تحميل فخمة وخفيفة على الهواتف - دكانة طنقر
@@ -6022,5 +6382,12 @@
     })();
 </script>
     
+
+
+
+
+
+
+
 </body>
 </html>
