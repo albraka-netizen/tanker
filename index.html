@@ -868,19 +868,33 @@
     transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.25s ease;
 }
 
+/* حجم الصورة على الشاشات الكبيرة */
+.slider-product-stage {
+    width: 165px;
+    height: 165px;
+}
+
 .slider-product-thumb-box {
-    position: relative;
-    width: 132px;
-    height: 132px;
-    border-radius: 24px;
-    background: radial-gradient(circle at 30% 25%, #ffffff 0%, #f1f5f9 100%);
-    padding: 12px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border: 1.5px solid rgba(255, 255, 255, 0.85);
-    box-shadow: 0 18px 32px rgba(2, 6, 23, 0.35), inset 0 -6px 14px rgba(15, 23, 42, 0.06);
-    z-index: 2;
+    width: 148px;
+    height: 148px;
+    padding: 6px;
+}
+
+/* وضوح الصورة داخل الصندوق */
+#slider-product-thumb {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* حجم الصورة على الهواتف (النسخة الأخيرة في الملف هي التي تطبق) */
+@media (max-width: 768px) {
+    .slider-product-thumb-box {
+        width: 112px;
+        height: 112px;
+        padding: 5px;
+        border-radius: 18px;
+    }
 }
 
 .slider-product-thumb-box img {
@@ -2489,19 +2503,7 @@
         </div>
     </div>
 
-    <!-- القائمة العائمة السفلية -->
-    <nav id="tanqar-core-floating-dock" aria-label="تنقل سريع بين الفئات الأساسية">
-        <button type="button" class="core-dock-pill is-active" data-dock-target="cold-drinks-anchor" onclick="jumpToCoreCategory('cold-drinks-anchor')">المشروبات الباردة</button>
-        <button type="button" class="core-dock-pill" data-dock-target="dairy-anchor" onclick="jumpToCoreCategory('dairy-anchor')">الألبان والأجبان</button>
-        <button type="button" class="core-dock-pill" data-dock-target="bakery-anchor" onclick="jumpToCoreCategory('bakery-anchor')">المخبوزات</button>
-        <button type="button" class="core-dock-pill" data-dock-target="frozen-anchor" onclick="jumpToCoreCategory('frozen-anchor')">المجمدات</button>
-        <button type="button" class="core-dock-pill" data-dock-target="grocery-anchor" onclick="jumpToCoreCategory('grocery-anchor')">مواد التموين</button>
-        <button type="button" class="core-dock-pill" data-dock-target="sweets-anchor" onclick="jumpToCoreCategory('sweets-anchor')">حلويات ومسليات</button>
-        <button type="button" class="core-dock-pill" data-dock-target="kids-anchor" onclick="jumpToCoreCategory('kids-anchor')">قسم الأطفال</button>
-        <button type="button" class="core-dock-pill" data-dock-target="homecare-anchor" onclick="jumpToCoreCategory('homecare-anchor')">العناية والمنظفات</button>
-        <button type="button" class="core-dock-pill" data-dock-target="personal-care-anchor" onclick="jumpToCoreCategory('personal-care-anchor')">الشامبو والمعطرات</button>
-        <button type="button" class="core-dock-pill bbq-nav-item" data-dock-target="bbq-anchor" onclick="jumpToCoreCategory('bbq-anchor')">مستلزمات الشواء</button>
-    </nav>
+  
 
     <!-- القائمة الجانبية الرئيسية -->
     <div id="albarakaMenuBackdrop" class="side-menu-backdrop" onclick="toggleAlbarakaMenu(false)"></div>
@@ -2623,8 +2625,7 @@
             <button type="button" class="continue-shopping-btn" onclick="toggleCartMenu(false)">متابعة التسوق</button>
         </div>
     </aside>
-
-    <!-- الكتلة العلوية المتصلة: السلايدر + البحث -->
+  <!-- الكتلة العلوية المتصلة: السلايدر + البحث -->
     <div id="promo-slider-anchor"></div>
     <div class="app-top-unified-hub">
         <section id="smart-hero-slider-wrapper" class="magic-slider-wrapper" aria-label="عروض دكانة طنقر الذكية">
@@ -2665,7 +2666,7 @@
                 <button type="button" id="slider-next-btn" class="slider-side-arrow" aria-label="الشريحة التالية">‹</button>
             </div>
 
-  
+            <div id="slider-dots-bar" class="slider-dots-bar" aria-label="مؤشر الشرائح"></div>
         </section>
 
         <!-- البحث السريع مدمج مباشرة -->
@@ -5173,47 +5174,42 @@
                 setTimeout(() => {
                     if (badgePill) badgePill.textContent = slide.badge || 'عروض دكانة طنقر';
                     if (counterTag) counterTag.textContent = `${currentSlideIndex + 1} / ${slides.length}`;
-                    titleEl.textContent = slide.title || '';
-                    subEl.textContent = slide.sub || '';
+                    titleEl.textContent = slide.title;
+                    subEl.textContent = slide.sub;
 
                     if (slide.type === 'product' && slide.product) {
-                        layoutBox?.classList.remove('is-general-slide');
-                        if (thumbBox) {
-                            thumbBox.style.display = 'flex';
-                            if (thumbImg) {
-                                thumbImg.dataset.hasFailed = "";
-                                thumbImg.src = slide.product.img || FALLBACK_IMG;
-                                thumbImg.alt = slide.product.name;
-                            }
+                        const prod = slide.product;
+                        layoutBox.classList.remove('is-general-slide');
+                        thumbBox.style.display = 'flex';
+                        thumbImg.src = prod.img || FALLBACK_IMG;
+                        thumbImg.alt = prod.name;
+
+                        if (slide.savingsText) {
+                            savingsBadge.textContent = slide.savingsText;
+                            savingsBadge.style.display = 'inline-block';
+                        } else {
+                            savingsBadge.style.display = 'none';
                         }
-                        if (savingsBadge) {
-                            savingsBadge.textContent = slide.savingsText || 'عرض مميز';
-                            savingsBadge.style.display = 'block';
-                        }
-                        if (actionsBox) actionsBox.style.display = 'flex';
-                        if (priceChip) {
-                            const hasOld = typeof slide.product.oldPrice === 'number' && slide.product.oldPrice > slide.product.price;
-                            priceChip.innerHTML = hasOld
-                                ? `<del>${slide.product.oldPrice.toFixed(2)} ₪</del>${slide.product.price.toFixed(2)} ₪`
-                                : `${slide.product.price.toFixed(2)} ₪`;
-                        }
-                        if (quickAddBtn) {
-                            quickAddBtn.onclick = (e) => {
-                                e.stopPropagation();
-                                animateAndAddProduct(e, slide.product.id, slide.product.name, slide.product.price);
-                            };
-                        }
+
+                        actionsBox.style.display = 'flex';
+                        const oldPriceHTML = (typeof prod.oldPrice === 'number' && prod.oldPrice > prod.price)
+                            ? `<del>${prod.oldPrice.toFixed(2)} ₪</del>`
+                            : '';
+                        priceChip.innerHTML = `${oldPriceHTML}${prod.price.toFixed(2)} ₪`;
+
+                        quickAddBtn.onclick = (e) => {
+                            animateAndAddProduct(e, prod.id, prod.name, prod.price);
+                        };
+
                         if (goCategoryBtn) {
-                            goCategoryBtn.onclick = (e) => {
-                                e.stopPropagation();
-                                goToProductInCategory(slide.catKey, slide.product.id);
+                            goCategoryBtn.onclick = () => {
+                                goToProductInCategory(slide.catKey, prod.id);
                             };
                         }
                     } else {
-                        layoutBox?.classList.add('is-general-slide');
-                        if (thumbBox) thumbBox.style.display = 'none';
-                        if (savingsBadge) savingsBadge.style.display = 'none';
-                        if (actionsBox) actionsBox.style.display = 'none';
+                        layoutBox.classList.add('is-general-slide');
+                        thumbBox.style.display = 'none';
+                        actionsBox.style.display = 'none';
                     }
 
                     if (dotsBar) {
@@ -5222,62 +5218,59 @@
                         });
                     }
 
-                    slideElapsed = 0;
-                    if (progressFill) progressFill.style.width = '0%';
                     cardContainer.classList.remove('slide-switching');
-                }, animate ? 90 : 0);
+                }, animate ? 130 : 0);
             }
 
-            function goToSlide(index) {
-                if (!slides.length) return;
-                currentSlideIndex = (index + slides.length) % slides.length;
+            function goToSlide(targetIndex) {
+                currentSlideIndex = (targetIndex + slides.length) % slides.length;
+                slideElapsed = 0;
+                if (progressFill) progressFill.style.width = '0%';
                 renderCurrentSlide(true);
             }
 
-            prevBtn?.addEventListener('click', () => goToSlide(currentSlideIndex - 1));
-            nextBtn?.addEventListener('click', () => goToSlide(currentSlideIndex + 1));
+            if (prevBtn) prevBtn.addEventListener('click', () => goToSlide(currentSlideIndex - 1));
+            if (nextBtn) nextBtn.addEventListener('click', () => goToSlide(currentSlideIndex + 1));
 
             if (sliderWrapper) {
+                sliderWrapper.addEventListener('mouseenter', () => { isPaused = true; });
+                sliderWrapper.addEventListener('mouseleave', () => { isPaused = false; lastFrameTime = performance.now(); });
+
                 let touchStartX = 0;
-                let touchStartY = 0;
                 sliderWrapper.addEventListener('touchstart', (e) => {
                     touchStartX = e.changedTouches[0].clientX;
-                    touchStartY = e.changedTouches[0].clientY;
                     isPaused = true;
                 }, { passive: true });
                 sliderWrapper.addEventListener('touchend', (e) => {
-                    const dx = e.changedTouches[0].clientX - touchStartX;
-                    const dy = e.changedTouches[0].clientY - touchStartY;
-                    if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) {
-                        if (dx > 0) goToSlide(currentSlideIndex - 1);
-                        else goToSlide(currentSlideIndex + 1);
-                    }
+                    const diff = e.changedTouches[0].clientX - touchStartX;
                     isPaused = false;
+                    lastFrameTime = performance.now();
+                    if (Math.abs(diff) > 45) {
+                        goToSlide(diff > 0 ? currentSlideIndex - 1 : currentSlideIndex + 1);
+                    }
                 }, { passive: true });
+            }
+
+            function tickSliderProgress(now) {
+                const dt = now - lastFrameTime;
+                lastFrameTime = now;
+
+                if (!isPaused && !document.hidden) {
+                    slideElapsed += dt;
+                    const pct = Math.min(100, (slideElapsed / SLIDE_DURATION) * 100);
+                    if (progressFill) progressFill.style.width = `${pct}%`;
+
+                    if (slideElapsed >= SLIDE_DURATION) {
+                        goToSlide(currentSlideIndex + 1);
+                    }
+                }
+                requestAnimationFrame(tickSliderProgress);
             }
 
             rebuildDots();
             renderCurrentSlide(false);
-
-            function tickSlider(now) {
-                const dt = now - lastFrameTime;
-                lastFrameTime = now;
-
-                if (!isPaused && !document.hidden && slides.length > 1) {
-                    slideElapsed += dt;
-                    const pct = Math.min(100, (slideElapsed / SLIDE_DURATION) * 100);
-                    if (progressFill) progressFill.style.width = `${pct.toFixed(1)}%`;
-
-                    if (slideElapsed >= SLIDE_DURATION) {
-                        currentSlideIndex = (currentSlideIndex + 1) % slides.length;
-                        renderCurrentSlide(true);
-                    }
-                }
-                requestAnimationFrame(tickSlider);
-            }
-            requestAnimationFrame(tickSlider);
+            requestAnimationFrame(tickSliderProgress);
         })();
-
         function updateStoreOpenStatusBadge() {
             const pill = document.getElementById('store-open-status-pill');
             const textEl = document.getElementById('store-open-status-text');
@@ -6039,11 +6032,7 @@
         transform: scaleX(1.022);
     }
 
-    /* 1. صندوق المنتج والصورة والملصق */
-    #slider-product-thumb-box {
-        flex-shrink: 0;
-    }
-
+  
     /* 2. جانب النصوص والعنوان */
     #slider-offer-layout:not(.is-general-slide) .slider-offer-details {
         min-width: 0;
@@ -6270,6 +6259,11 @@
             transform: none !important;
         }
     }
+
+
+
+
+    
 </style>
 
 <script>
@@ -6482,6 +6476,10 @@
     })();
 </script>
     
+
+
+
+
 
 
 
