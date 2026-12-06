@@ -4443,14 +4443,20 @@ const storeProductsDatabase = {
             }
         }
 
+       // مفتاح التحكم بالإشعار التلقائي عند دخول الموقع:
+        // false = مطفأ (لا يظهر تلقائياً) | true = شغال (يظهر بعد ثانيتين ونصف)
+        const ENABLE_AUTO_POPUP_NOTIF = false;
+
         window.addEventListener('DOMContentLoaded', () => {
             renderIosNotificationsList();
-            setTimeout(() => {
-                const sheetOpen = document.getElementById('ios-notif-center-sheet')?.classList.contains('open');
-                if (!sheetOpen && storeNotificationsFeed[0]) {
-                    showFloatingIosNotification(storeNotificationsFeed[0]);
-                }
-            }, 2600);
+            if (ENABLE_AUTO_POPUP_NOTIF) {
+                setTimeout(() => {
+                    const sheetOpen = document.getElementById('ios-notif-center-sheet')?.classList.contains('open');
+                    if (!sheetOpen && storeNotificationsFeed[0]) {
+                        showFloatingIosNotification(storeNotificationsFeed[0]);
+                    }
+                }, 2600);
+            }
         });
 
         window.pushTanqarNotification = function({ tag, title, desc, img, catKey, productId }) {
@@ -6132,8 +6138,21 @@ const storeProductsDatabase = {
             whatsappMessage += `━━━━━━━━━━━━━━━━━━`;
         }
 
-        const storeWhatsAppNumber = "972504681288";
+       const storeWhatsAppNumber = "972504681288";
         const whatsappURL = `https://wa.me/${storeWhatsAppNumber}?text=${encodeURIComponent(whatsappMessage)}`;
+
+        // 1. تصفير السلة فوراً وحفظ علامة تأكيد الإرسال
+        userCartList = [];
+        window.userCartList = [];
+        try {
+            localStorage.removeItem('tanqar_supermarket_cart_v1');
+            localStorage.setItem('tanqar_order_just_sent', '1');
+        } catch (e) {}
+
+        // 2. تحديث واجهة السلة والعدادات وأزرار المنتجات فوراً
+        if (typeof refreshCartInterface === 'function') {
+            refreshCartInterface();
+        }
 
         modalElement.remove();
         window.location.href = whatsappURL;
@@ -6142,20 +6161,6 @@ const storeProductsDatabase = {
         const BBQ_VISIBILITY_STORAGE_KEY = 'tanqar_bbq_visible_v1';
 
 
-         // 5. تصفير السلة عند مغادرة الصفحة
-        function clearCartOnLeave() {
-            if (document.visibilityState === 'hidden') {
-                window.userCartList = [];
-                if (typeof saveCartToLocalStorage === 'function') saveCartToLocalStorage();
-                if (typeof refreshCartInterface === 'function') refreshCartInterface();
-                document.removeEventListener('visibilitychange', clearCartOnLeave);
-            }
-        }
-
-        document.addEventListener('visibilitychange', clearCartOnLeave);
-        setTimeout(() => {
-            document.removeEventListener('visibilitychange', clearCartOnLeave);
-        }, 10000);
 
 
         
