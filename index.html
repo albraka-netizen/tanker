@@ -3947,6 +3947,77 @@
                 imgElement.src = FALLBACK_IMG;
             }
         }
+// رابط جدول Google Sheets لإضافة المنتجات الجديدة فوق المنتجات الحالية
+const GOOGLE_SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/1vXkMEz7iqrQXaRPlLfoOIhfJ7wJyK2PxZ0s5jDd3G6Y/export?format=csv";
+
+function parseCSVLine(line) {
+    const result = [];
+    let current = '';
+    let inQuotes = false;
+    for (let i = 0; i < line.length; i++) {
+        const char = line[i];
+        if (char === '"') {
+            inQuotes = !inQuotes;
+        } else if (char === ',' && !inQuotes) {
+            result.push(current.trim());
+            current = '';
+        } else {
+            current += char;
+        }
+    }
+    result.push(current.trim());
+    return result.map(val => val.replace(/^"|"$/g, '').trim());
+}
+
+async function appendProductsFromGoogleSheet() {
+    try {
+        const response = await fetch(`${GOOGLE_SHEET_CSV_URL}&t=${Date.now()}`);
+        if (!response.ok) return;
+
+        const csvText = await response.text();
+        const lines = csvText.split(/\r?\n/).slice(1); // تجاهل صف العناوين
+
+        lines.forEach(line => {
+            if (!line.trim()) return;
+            const [id, category, sub, name, price, img, available, offerLabel, featured, oldPrice] = parseCSVLine(line);
+
+            const cleanCategory = (category || '').toLowerCase().trim();
+            if (!storeProductsDatabase[cleanCategory] || !name) return;
+
+            const numericId = Number(id) || (Date.now() + Math.floor(Math.random() * 10000));
+            const productObj = {
+                id: numericId,
+                name: name,
+                price: parseFloat(price) || 0,
+                sub: (sub || 'all').trim(),
+                img: img || FALLBACK_IMG,
+                available: (available || 'TRUE').toUpperCase() !== 'FALSE',
+                offerLabel: offerLabel || '',
+                featured: (featured || 'FALSE').toUpperCase() === 'TRUE',
+                oldPrice: oldPrice ? parseFloat(oldPrice) : null
+            };
+
+            // إذا كان نفس رقم الـ id موجوداً مسبقاً يتم تحديثه، وإلا يتم إضافته للقسم
+            const existingIndex = storeProductsDatabase[cleanCategory].findIndex(p => p.id === numericId);
+            if (existingIndex !== -1) {
+                storeProductsDatabase[cleanCategory][existingIndex] = productObj;
+            } else {
+                storeProductsDatabase[cleanCategory].push(productObj);
+            }
+        });
+
+        // تحديث الواجهة والسلة والسلايدر بالمنتجات المدمجة
+        initializeAllShowcases();
+        refreshCartInterface();
+        if (typeof window.refreshSmartHeroSlider === 'function') {
+            window.refreshSmartHeroSlider();
+        }
+    } catch (error) {
+        console.warn("تعذر جلب المنتجات الإضافية من الجدول:", error);
+    }
+}
+
+
 
 const storeProductsDatabase = {
     // هذا قسم المشروبات الباردة
