@@ -3947,9 +3947,7 @@
                 imgElement.src = FALLBACK_IMG;
             }
         }
-// رابط جدول Google Sheets لإضافة المنتجات الجديدة فوق المنتجات الحالية
-const GOOGLE_SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/1vXkMEz7iqrQXaRPlLfoOIhfJ7wJyK2PxZ0s5jDd3G6Y/export?format=csv";
-
+const GOOGLE_SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQGv4AdNvSwKl0mzpIyH3jwq7NJqkEqK5ylyr8bRVCk9R517pizTauwZDax3KfQLm66mpIA_bU43y_A/pub?gid=0&single=true&output=csv";
 function parseCSVLine(line) {
     const result = [];
     let current = '';
@@ -4055,23 +4053,23 @@ const storeProductsDatabase = {
 
     // هذا قسم الألبان والأجبان واليوغورت والبرلة
     dairy: [
-        { id: 201, name: "جبنة بيضاء بنسبة 9% دهون", price: 7.00, sub: "white_cheese", img: "https://noyhasade.b-cdn.net/wp-content/uploads/2026/03/7290000047942_600.jpg", available: true, featured: true, offerLabel: "عرض خاص • طازج يوميًا", oldPrice: 9.00 },
+        { id: 201, name: "جبنة بيضاء بنسبة 9% دهون", price: 7.00, sub: "b", img: "https://noyhasade.b-cdn.net/wp-content/uploads/2026/03/7290000047942_600.jpg", available: true, featured: true, offerLabel: "عرض خاص • طازج يوميًا", oldPrice: 9.00 },
         { id: 202, name: "حليب مدعم بنسبة 3% دهون", price: 9.00, sub: "yogurt", img: "https://noyhasade.b-cdn.net/wp-content/uploads/2020/09/7290107932080-600-fix.jpg", available: true },
-        { id: 203, name: "تيسع خوز مع حبه/קוטג", price: 7.00, sub: "white_cheese", img: "./w1.jpg", available: true },
-        { id: 204, name: "كوتج زتون/ קוטג זית", price: 7.00, sub: "white_cheese", img: "./w2.WEBP", available: true },
-        { id: 205, name: "קוטג / كوتج", price: 7.00, sub: "white_cheese", img: "./w3.webp", available: true },
-        { id: 206, name: "لبنه %5 / גבינה לבנה", price: 7.00, sub: "white_cheese", img: "./w4.png", available: true },
-        { id: 207, name: "קרם גבינת שמנת /شمينة طبيعية", price: 7.00, sub: "white_cheese", img: "./w5.webp", available: true },
-        { id: 208, name: "גבינה מותכת / جبنة العزابي", price: 4.00, sub: "white_cheese", img: "./w6.jpg", available: true },
-        { id: 209, name: "גבינה זיתים ירוקים / جبنة 200גרם", price: 8.00, sub: "white_cheese", img: "./w7.webp", available: true },
-        { id: 210, name: "גבינה לבנה / جبنة بيضاء تيسع خوز بدون حبه", price: 7.00, sub: "white_cheese", img: "./w8.webp", available: true },
-        { id: 211, name: "גבנת שמנת / شمينت جبنه طبيعية دسم%25", price: 7.00, sub: "white_cheese", img: "./w9.jpg", available: true },
-        { id: 212, name: "جبنه / SKY Cheese", price: 7.00, sub: "white_cheese", img: "./w10.webp", available: true },
-        { id: 213, name: "شمينت عاديه%15دسم", price: 3.00, sub: "white_cheese", img: "./w12.jpg", available: true },
-        { id: 214, name: "كريمة كعك %32 دسم / שמנת מתוקה 250מ'ל", price: 5.00, sub: "white_cheese", img: "./w13.jpg", available: true },
-        { id: 215, name: "كريمة للطبخ %15 دسم / שמנת מתוקה 250מ'ל", price: 5.00, sub: "white_cheese", img: "./w14.jpg", available: true },
-        { id: 216, name: "شمينت %27 دسم", price: 5.00, sub: "white_cheese", img: "./w15.jpg", available: true },
-        { id: 217, name: "אשל תנובה לבן %4.5 שומן", price: 4.00, sub: "white_cheese", img: "./w16.jpg", available: true },
+        { id: 203, name: "تيسع خوز مع حبه/קוטג", price: 7.00, sub: "b", img: "./w1.jpg", available: true },
+        { id: 204, name: "كوتج زتون/ קוטג זית", price: 7.00, sub: "b", img: "./w2.WEBP", available: true },
+        { id: 205, name: "קוטג / كوتج", price: 7.00, sub: "b", img: "./w3.webp", available: true },
+        { id: 206, name: "لبنه %5 / גבינה לבנה", price: 7.00, sub: "b", img: "./w4.png", available: true },
+        { id: 207, name: "קרם גבינת שמנת /شمينة طبيعية", price: 7.00, sub: "b", img: "./w5.webp", available: true },
+        { id: 208, name: "גבינה מותכת / جبنة العزابي", price: 4.00, sub: "b", img: "./w6.jpg", available: true },
+        { id: 209, name: "גבינה זיתים ירוקים / جبنة 200גרם", price: 8.00, sub: "b", img: "./w7.webp", available: true },
+        { id: 210, name: "גבינה לבנה / جبنة بيضاء تيسع خوز بدون حبه", price: 7.00, sub: "b", img: "./w8.webp", available: true },
+        { id: 211, name: "גבנת שמנת / شمينت جبنه طبيعية دسم%25", price: 7.00, sub: "b", img: "./w9.jpg", available: true },
+        { id: 212, name: "جبنه / SKY Cheese", price: 7.00, sub: "b", img: "./w10.webp", available: true },
+        { id: 213, name: "شمينت عاديه%15دسم", price: 3.00, sub: "b", img: "./w12.jpg", available: true },
+        { id: 214, name: "كريمة كعك %32 دسم / שמנת מתוקה 250מ'ל", price: 5.00, sub: "b", img: "./w13.jpg", available: true },
+        { id: 215, name: "كريمة للطبخ %15 دسم / שמנת מתוקה 250מ'ל", price: 5.00, sub: "b", img: "./w14.jpg", available: true },
+        { id: 216, name: "شمينت %27 دسم", price: 5.00, sub: "b", img: "./w15.jpg", available: true },
+        { id: 217, name: "אשל תנובה לבן %4.5 שומן", price: 4.00, sub: "b", img: "./w16.jpg", available: true },
         { id: 218, name: "حليب شتراوس 2لتر/ חלב מועשר 2לטר", price: 7.00, sub: "yogurt", img: "./w17.png", available: true },
         { id: 219, name: "حليب شتراوس 1 لتر 1%دسم / חלב מועשר 1 לטר %1 שומן", price: 7.00, sub: "yogurt", img: "./w18.webp", available: true },
         { id: 220, name: "حليب شتراوس 1 لتر 3%دسم / חלב מועשר 1 לטר 3% שומן", price: 7.00, sub: "yogurt", img: "./w19.png", available: true },
@@ -6821,12 +6819,14 @@ const storeProductsDatabase = {
             }
         }
 
-        window.addEventListener('DOMContentLoaded', () => {
-            loadCartFromLocalStorage();
-            initializeAllShowcases();
-            refreshCartInterface();
-            updateLiveStoreHoursStatus();
-        });
+   window.addEventListener('DOMContentLoaded', () => {
+    loadCartFromLocalStorage();
+    initializeAllShowcases();
+    refreshCartInterface();
+    updateLiveStoreHoursStatus();
+    appendProductsFromGoogleSheet();
+});
+
     </script>
 </body>
 </html>
