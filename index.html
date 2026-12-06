@@ -3947,102 +3947,10 @@
                 imgElement.src = FALLBACK_IMG;
             }
         }
+</script>
+    <script src="./products.js"></script>
+    <script>
 
-        const storeProductsDatabase = {
-            cold_drinks: [
-                { id: 184, name: "كولا كبيرة", price: 10.00, sub: "aaa", img: "./O.jpg", available: true, featured: true, offerLabel: "الأكثر طلبًا • مشروبات" },
-                { id: 185, name: "فانتا برتقال", price: 7.00, sub: "aaa", img: "./f.jpg", available: true },
-                { id: 187, name: "فانتا توت", price: 7.00, sub: "aaa", img: "./f1.jpg", available: true },
-                { id: 188, name: "فانتا توت", price: 7.00, sub: "aaa", img: "./f2.jpg", available: true },
-                { id: 189, name: "سبرايت", price: 7.00, sub: "aaa", img: "./s.jpg", available: true },
-                { id: 194, name: "مشروب شويبس عنب", price: 7.00, sub: "aaa", img: "./w84.webp", available: true },
-                { id: 175, name: "عصير بارد", price: 7.00, sub: "ddd", img: "./w70.png", available: true },
-                { id: 176, name: "مشروب الطاقة", price: 7.00, sub: "soda", img: "./w71.jpg", available: true },
-                { id: 177, name: "مشروب حمضيات", price: 7.00, sub: "soda", img: "./w72.webp", available: true },
-                { id: 178, name: "صودا", price: 25.00, sub: "soda", img: "./w73.jpg", available: true },
-                { id: 180, name: "بوضة", price: 25.00, sub: "ddd", img: "./q.jpg", available: true },
-                { id: 181, name: "مانجوم", price: 20.00, sub: "ddd", img: "./q1.jpg", available: true },
-                { id: 182, name: "بوضة شوكلاطة", price: 25.00, sub: "ddd", img: "./q2.jpg", available: true }
-            ],
-            dairy: [
-                { id: 101, name: "جبنة بيضاء بنسبة 9% دهون", price: 7.00, sub: "white_cheese", img: "https://noyhasade.b-cdn.net/wp-content/uploads/2026/03/7290000047942_600.jpg", available: true, featured: true, offerLabel: "عرض خاص • طازج يوميًا", oldPrice: 9.00 },
-                { id: 102, name: "حليب مدعم بنسبة 3% دهون", price: 9.00, sub: "yogurt", img: "https://noyhasade.b-cdn.net/wp-content/uploads/2020/09/7290107932080-600-fix.jpg", available: true },
-                { id: 107, name: "تيسع خوز مع حبه/קוטג", price: 7.00, sub: "white_cheese", img: "./w1.jpg", available: true },
-                { id: 108, name: "كوتج زتون/ קוטג זית", price: 7.00, sub: "white_cheese", img: "./w2.WEBP", available: true },
-                { id: 109, name: "קוטג / كوتج", price: 7.00, sub: "white_cheese", img: "./w3.webp", available: true },
-                { id: 110, name: "لبنه %5 / גבינה לבנה", price: 7.00, sub: "white_cheese", img: "./w4.png", available: true },
-                { id: 111, name: "קרם גבינת שמנת /شمينة طبيعية", price: 7.00, sub: "white_cheese", img: "./w5.webp", available: true },
-                { id: 112, name: "גבינה מותכת / جبنة العزابي", price: 4.00, sub: "white_cheese", img: "./w6.jpg", available: true },
-                { id: 113, name: "גבינה זיתים ירוקים / جبنة 200גרם", price: 8.00, sub: "white_cheese", img: "./w7.webp", available: true },
-                { id: 114, name: "גבינה לבנה / جبنة بيضاء تيسع خوز بدون حبه", price: 7.00, sub: "white_cheese", img: "./w8.webp", available: true },
-                { id: 115, name: "גבנת שמנת / شمينت جبنه طبيعية دسم%25", price: 7.00, sub: "white_cheese", img: "./w9.jpg", available: true },
-                { id: 116, name: "جبنه / SKY Cheese", price: 7.00, sub: "white_cheese", img: "./w10.webp", available: true },
-                { id: 117, name: "شمينت عاديه%15دسم", price: 3.00, sub: "white_cheese", img: "./w12.jpg", available: true },
-                { id: 118, name: "كريمة كعك %32 دسم / שמנת מתוקה 250מ'ל", price: 5.00, sub: "white_cheese", img: "./w13.jpg", available: true },
-                { id: 119, name: "كريمة للطبخ %15 دسم / שמנת מתוקה 250מ'ל", price: 5.00, sub: "white_cheese", img: "./w14.jpg", available: true },
-                { id: 120, name: "شمينت %27 دسم", price: 5.00, sub: "white_cheese", img: "./w15.jpg", available: true },
-                { id: 121, name: "אשל תנובה לבן %4.5 שומן", price: 4.00, sub: "white_cheese", img: "./w16.jpg", available: true },
-                { id: 122, name: "حليب شتراوس 2لتر/ חלב מועשר 2לטר", price: 7.00, sub: "yogurt", img: "./w17.png", available: true },
-                { id: 123, name: "حليب شتراوس 1 لتر 1%دسم / חלב מועשר 1 לטר %1 שומן", price: 7.00, sub: "yogurt", img: "./w18.webp", available: true },
-                { id: 124, name: "حليب شتراوس 1 لتر 3%دسم / חלב מועשר 1 לטר 3% שומן", price: 7.00, sub: "yogurt", img: "./w19.png", available: true },
-                { id: 125, name: "נטול לקטוז חלב %2שומן 1לטר", price: 7.00, sub: "yogurt", img: "./w20.jpg", available: true },
-                { id: 126, name: "חלב טרה 2% שומן حليب", price: 7.00, sub: "yogurt", img: "./w21.webp", available: true },
-                { id: 127, name: "حليب %4 دسم", price: 7.00, sub: "yogurt", img: "./w22.jpg", available: true },
-                { id: 128, name: "حليب طازا %3 دسم", price: 7.00, sub: "yogurt", img: "./w23.jpg", available: true },
-                { id: 129, name: "شوكه 1 لتر /שוקו", price: 10.00, sub: "yogurt", img: "./w24.png", available: true },
-                { id: 130, name: "שוקו /شوكه صغيره", price: 5.00, sub: "yogurt", img: "./w25.png", available: true },
-                { id: 131, name: "شوكو صغيره%1.5 دسم", price: 3.00, sub: "yogurt", img: "./w26.png", available: true },
-                { id: 132, name: "PRO / مشروب القهوة مع بروتين", price: 8.00, sub: "yogurt", img: "./w27.png", available: true },
-                { id: 133, name: "GO /مشروب قهوة مثلج", price: 8.00, sub: "yogurt", img: "./w28.jpg", available: true },
-                { id: 134, name: "حمص صغير", price: 5.00, sub: "white_cheese", img: "./w29.webp", available: true },
-                { id: 135, name: "דני /برلة صفراء", price: 3.00, sub: "yogurt", img: "./w30.jpg", available: true },
-                { id: 136, name: "برلة سوداء /דני", price: 3.00, sub: "yogurt", img: "./w31.jpg", available: true },
-                { id: 137, name: "حلوه مغطاة بشكلاته %4.5 دهون / דנןנה", price: 5.00, sub: "yogurt", img: "./w32.jpg", available: true },
-                { id: 138, name: "برلة زبادي بنكهة الفراوله %3 دهون", price: 3.00, sub: "yogurt", img: "./w33.png", available: true },
-                { id: 139, name: "برلة مع شكولاته الراس", price: 7.00, sub: "yogurt", img: "./w34.webp", available: true },
-                { id: 140, name: "برله بدون شكلاتة الراس", price: 5.00, sub: "yogurt", img: "./w35.jpg", available: true },
-                { id: 141, name: "גמאדים / قماديم اطفال", price: 3.00, sub: "yogurt", img: "./w36.png", available: true },
-                { id: 142, name: "yaplait / مشروب الفراولة", price: 5.00, sub: "yogurt", img: "./w37.jpg", available: true },
-                { id: 143, name: "مشروب زبادي דנונה", price: 7.00, sub: "yogurt", img: "./w38.jpg", available: true }
-            ],
-            grocery: [
-                { id: 1001, name: "ارز بحبة طويلة", price: 12, sub: "r1", img: "./r.jpg", available: true, featured: true, offerLabel: "عرض التوفير • تموين", oldPrice: 16.00 },
-                { id: 1005, name: "معكرونة", price: 10, sub: "r1", img: "./g4.jpg", available: true },
-                { id: 1006, name: "مراق بطعم الدجاج", price: 15, sub: "r1", img: "./g5.jpg", available: true }
-            ],
-            bakery: [],
-            sweets: [
-                { id: 1003, name: "كعك", price: 12, sub: "s3", img: "./k2.jpg", available: true },
-                { id: 1004, name: "شوكلاطة حليب ممتازة", price: 10, sub: "s3", img: "./k3.jpg", available: true }
-            ],
-            kids: [
-                { id: 1000, name: "غسول لملابس الاطفال", price: 20, sub: "w3", img: "./h1.jpg", available: true },
-                { id: 1013, name: "معطر للملابس", price: 17, sub: "w3", img: "./z1.jpg", available: true },
-                { id: 1014, name: "غسول لملابس الاطفال", price: 17, sub: "w3", img: "./z2.jpg", available: true }
-            ],
-            homecare: [
-                { id: 10201, name: "ورق سوفت", price: 20, sub: "z3", img: "./h2.jpg", available: true },
-                { id: 10202, name: "كففوت حجم وسط", price: 20, sub: "z3", img: "./h3.jpg", available: true },
-                { id: 10203, name: "اكياس", price: 20, sub: "z3", img: "./h4.jpg", available: true },
-                { id: 10204, name: "منظف للارضيات", price: 20, sub: "z2", img: "./h5.jpg", available: true },
-                { id: 10205, name: "كلور ومعقم", price: 20, sub: "z2", img: "./h6.jpg", available: true },
-                { id: 10206, name: "كلور معقم برائحة الليمون", price: 20, sub: "z2", img: "./h7.jpg", available: true },
-                { id: 10207, name: "معطر للارضيات", price: 20, sub: "z2", img: "./h8.jpg", available: true },
-                { id: 10208, name: "معطر للارضيات بالافندر", price: 20, sub: "z2", img: "./h9.jpg", available: true },
-                { id: 10209, name: "ملمع لشابيك", price: 20, sub: "z2", img: "./h10.jpg", available: true },
-                { id: 10210, name: "غسول للجلي", price: 20, sub: "z2", img: "./h11.jpg", available: true }
-            ],
-            frozen: [
-                { id: 10022, name: "اصابع شنيستيل", price: 30, sub: "1", img: "./fr.jpg", available: true },
-                { id: 1025, name: "شنيستيل", price: 30, sub: "1", img: "./fr1.jpg", available: true },
-                { id: 10024, name: "شنيستيل دجاج", price: 30, sub: "1", img: "./fr2.jpg", available: true }
-            ],
-            personal_care: [
-                { id: 1011, name: "شامبو", price: 12, sub: "q5", img: "./sc.jpg", available: true },
-                { id: 1012, name: "صابون لايدي", price: 7, sub: "q5", img: "./sc1.jpg", available: true }
-            ],
-            bbq: []
-        };
 
         /* ========================================================
            نظام الإشعارات الفائق الجمال والنعومة (iOS & Instagram Style)
