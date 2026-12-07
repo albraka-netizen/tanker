@@ -3482,7 +3482,7 @@
                             <img class="chem-molecule" src="https://images.unsplash.com/photo-1594035910387-fea47794261f?w=220&auto=format&fit=crop&q=85" alt="" onerror="handleImgError(this)">
                             <img class="chem-molecule" src="https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?w=220&auto=format&fit=crop&q=85" alt="" onerror="handleImgError(this)">
                         </div>
-                        <span class="liquid-cat-name">الشامبو</span>
+                        <span class="liquid-cat-name">الشامبو والصابون </span>
                     </div>
 
                     <!-- 10. مستلزمات الشواء -->
@@ -3497,6 +3497,8 @@
                 </div>
             </div>
         </section>
+
+    </main>
 
         <div class="main-container">
             <!-- أقسام المنتجات الأساسية متلاصقة ككتلة واحدة -->
@@ -3513,6 +3515,8 @@
                     <div class="subcategory-filters">
                         <button type="button" class="filter-btn active" onclick="filterCategoryProducts(this, 'cold_drinks', 'all')">الكل</button>
                         <button type="button" class="filter-btn" onclick="filterCategoryProducts(this, 'cold_drinks', 'aaa')">الغازية</button>
+                                                <button type="button" class="filter-btn" onclick="filterCategoryProducts(this, 'cold_drinks', 'a')">الطاقة</button>
+                                        
                         <button type="button" class="filter-btn" onclick="filterCategoryProducts(this, 'cold_drinks', 'bbb')">العصائر</button>
                         <button type="button" class="filter-btn" onclick="filterCategoryProducts(this, 'cold_drinks', 'ccc')">المياه</button>
                         <button type="button" class="filter-btn" onclick="filterCategoryProducts(this, 'cold_drinks', 'ddd')">المثلجات</button>
@@ -3531,11 +3535,12 @@
                     </div>
                     <div class="subcategory-filters">
                         <button type="button" class="filter-btn active" onclick="filterCategoryProducts(this, 'dairy', 'all')">الكل</button>
-                        <button type="button" class="filter-btn" onclick="filterCategoryProducts(this, 'dairy', 'a')">الحليب</button>
-                        <button type="button" class="filter-btn" onclick="filterCategoryProducts(this, 'dairy', 'b')">الأجبان</button>
-                        <button type="button" class="filter-btn" onclick="filterCategoryProducts(this, 'dairy', 'c')">الزبدة والقشطة</button>
-                        <button type="button" class="filter-btn" onclick="filterCategoryProducts(this, 'dairy', 'd')">يوغورت</button>
-                        <button type="button" class="filter-btn" onclick="filterCategoryProducts(this, 'dairy', 'e')">شوكو وبرلة</button>
+                        <button type="button" class="filter-btn" onclick="filterCategoryProducts(this, 'dairy', 'a')">الحليب ومشتقاته</button>
+                        <button type="button" class="filter-btn" onclick="filterCategoryProducts(this, 'dairy', 'ab')">زبادي واليوغورت</button>
+                     <button type="button" class="filter-btn" onclick="filterCategoryProducts(this, 'dairy', 'zq')">   زبدة وقشطة</button>
+                        <button type="button" class="filter-btn" onclick="filterCategoryProducts(this, 'dairy', 'b')">  الاجبان والبيض</button>
+                        <button type="button" class="filter-btn" onclick="filterCategoryProducts(this, 'dairy', 'e')">شوكو برله</button>
+                                                <button type="button" class="filter-btn" onclick="filterCategoryProducts(this, 'dairy', 'fa')"> السلطات والحمص </button>
                     </div>
                     <div class="products-showcase" id="container-dairy"></div>
                 </section>
@@ -3595,12 +3600,15 @@
                     </div>
                     <div class="subcategory-filters">
                         <button type="button" class="filter-btn active" onclick="filterCategoryProducts(this, 'grocery', 'all')">الكل</button>
+                        <button type="button" class="filter-btn" onclick="filterCategoryProducts(this, 'grocery', 'r0')">أساسيات المطبخ</button>
                         <button type="button" class="filter-btn" onclick="filterCategoryProducts(this, 'grocery', 'r1')">الحبوب</button>
+                        
                         <button type="button" class="filter-btn" onclick="filterCategoryProducts(this, 'grocery', 'r2')">المعلبات</button>
                         <button type="button" class="filter-btn" onclick="filterCategoryProducts(this, 'grocery', 'r3')">الشاي والقهوة</button>
                         <button type="button" class="filter-btn" onclick="filterCategoryProducts(this, 'grocery', 'r4')">الزيوت</button>
                         <button type="button" class="filter-btn" onclick="filterCategoryProducts(this, 'grocery', 'r5')">بهارات</button>
-                        <button type="button" class="filter-btn" onclick="filterCategoryProducts(this, 'grocery', 'r6')">لوازم المطبخ</button>
+                        <button type="button" class="filter-btn" onclick="filterCategoryProducts(this, 'grocery', 'r11')">للكيك</button>
+                        <button type="button" class="filter-btn" onclick="filterCategoryProducts(this, 'grocery', 'r6')"> أكياس وورق للمطبخ</button>
                     </div>
                     <div class="products-showcase" id="container-grocery"></div>
                 </section>
@@ -3622,9 +3630,11 @@
                     <div class="subcategory-filters">
                         <button type="button" class="filter-btn active" onclick="filterCategoryProducts(this, 'sweets', 'all')">الكل</button>
                         <button type="button" class="filter-btn" onclick="filterCategoryProducts(this, 'sweets', 's1')">شيبس</button>
-                        <button type="button" class="filter-btn" onclick="filterCategoryProducts(this, 'sweets', 's2')">شوكولاتة</button>
+                         <button type="button" class="filter-btn" onclick="filterCategoryProducts(this, 'sweets', 's0')">بمبا </button>
+                        <button type="button" class="filter-btn" onclick="filterCategoryProducts(this, 'sweets', 's2')">شوكولاتة وحلاوة</button>
                         <button type="button" class="filter-btn" onclick="filterCategoryProducts(this, 'sweets', 's3')">بسكويت وكعك</button>
                         <button type="button" class="filter-btn" onclick="filterCategoryProducts(this, 'sweets', 's4')">مكسرات</button>
+                         <button type="button" class="filter-btn" onclick="filterCategoryProducts(this, 'sweets', 's11')">حلوى منوعة</button>
                     </div>
                     <div class="products-showcase" id="container-sweets"></div>
                 </section>
@@ -3668,9 +3678,16 @@
                     </div>
                     <div class="subcategory-filters">
                         <button type="button" class="filter-btn active" onclick="filterCategoryProducts(this, 'homecare', 'all')">الكل</button>
-                        <button type="button" class="filter-btn" onclick="filterCategoryProducts(this, 'homecare', 'z1')">الملابس</button>
-                        <button type="button" class="filter-btn" onclick="filterCategoryProducts(this, 'homecare', 'z2')">المطهرات</button>
-                        <button type="button" class="filter-btn" onclick="filterCategoryProducts(this, 'homecare', 'z3')">الورقيات</button>
+                        <button type="button" class="filter-btn" onclick="filterCategoryProducts(this, 'homecare', 'z1')">غسيل للملابس</button>
+                                                <button type="button" class="filter-btn" onclick="filterCategoryProducts(this, 'homecare', 'z11')"> مطري/مركخ للملابس</button>
+                        <button type="button" class="filter-btn" onclick="filterCategoryProducts(this, 'homecare', 'z2')">المطهرات للارضيات</button>
+                                                <button type="button" class="filter-btn" onclick="filterCategoryProducts(this, 'homecare', 'z22')"> سائل جلي</button>
+                                            <button type="button" class="filter-btn" onclick="filterCategoryProducts(this, 'homecare', 'z222')">مزيل البقع والدهون </button>
+                        <button type="button" class="filter-btn" onclick="filterCategoryProducts(this, 'homecare', 'z3')">الورقيات والمناديل</button>
+                                 <button type="button" class="filter-btn" onclick="filterCategoryProducts(this, 'homecare', 'z0')">المعطرات</button>
+                                 <button type="button" class="filter-btn" onclick="filterCategoryProducts(this, 'homecare', 'z33')">مبيد الحشرات  </button>
+                                          <button type="button" class="filter-btn" onclick="filterCategoryProducts(this, 'homecare', 'z333')">أدوات التنظيف الاساسية</button>
+
                     </div>
                     <div class="products-showcase" id="container-homecare"></div>
                 </section>
@@ -3690,11 +3707,13 @@
                     </div>
                     <div class="subcategory-filters">
                         <button type="button" class="filter-btn active" onclick="filterCategoryProducts(this, 'personal_care', 'all')">الكل</button>
-                        <button type="button" class="filter-btn" onclick="filterCategoryProducts(this, 'personal_care', 'q1')">الشامبو</button>
-                        <button type="button" class="filter-btn" onclick="filterCategoryProducts(this, 'personal_care', 'q2')">الأسنان</button>
-                        <button type="button" class="filter-btn" onclick="filterCategoryProducts(this, 'personal_care', 'q3')">مزيل العرق</button>
+                        <button type="button" class="filter-btn" onclick="filterCategoryProducts(this, 'personal_care', 'q1')">الشامبو </button>
+                           <button type="button" class="filter-btn" onclick="filterCategoryProducts(this, 'personal_care', 'q5')">المركيخ</button>
+                        <button type="button" class="filter-btn" onclick="filterCategoryProducts(this, 'personal_care', 'q1')">صابون للايدي </button>
+                        <button type="button" class="filter-btn" onclick="filterCategoryProducts(this, 'personal_care', 'q2')" >   معجون وفرشاة </button>
+                        <button type="button" class="filter-btn" onclick="filterCategoryProducts(this, 'personal_care', 'q3')">مزيل ومعطرات </button>
                         <button type="button" class="filter-btn" onclick="filterCategoryProducts(this, 'personal_care', 'q4')">الحلاقة</button>
-                        <button type="button" class="filter-btn" onclick="filterCategoryProducts(this, 'personal_care', 'q5')">العطور</button>
+                     
                     </div>
                     <div class="products-showcase" id="container-personal_care"></div>
                 </section>
@@ -3735,8 +3754,6 @@
                 </section>
             </div>
         </div>
-    </main>
-
     <!-- الجزيرة الديناميكية السفلية الخماسية الفخمة:
          Waze • البحث • السلة الذهبية البارزة • اتصال • الدوام -->
     <nav id="tanqar-bottom-dynamic-island" aria-label="شريط التنقل الذكي">
@@ -3754,7 +3771,7 @@
                             </span>
                             <div>
                                 <div class="bdi-panel-title">دكانة طنقر • اللقية</div>
-                                <div class="bdi-panel-sub">ملاحة مباشرة عبر Waze</div>
+                                <div class="bdi-panel-sub">  نصل  Waze عبر ال</div>
                             </div>
                         </div>
                         <button type="button" class="bdi-close-pill" aria-label="إغلاق" onclick="toggleBottomIslandPanel(null)">✕</button>
@@ -4020,178 +4037,178 @@ async function appendProductsFromGoogleSheet() {
 const storeProductsDatabase = {
     // هذا قسم المشروبات الباردة
     cold_drinks: [
-        { id: 101, name: "كولا كبيرة", price: 10.00, sub: "aaa", img: "./O.jpg", available: true, featured: true, offerLabel: "الأكثر طلبًا • مشروبات باردة" },
-        { id: 102, name: "فانتا برتقال", price: 7.00, sub: "aaa", img: "./f.jpg", available: true },
-        { id: 103, name: "فانتا توت", price: 7.00, sub: "aaa", img: "./f1.jpg", available: true },
-        { id: 104, name: "فانتا توت", price: 7.00, sub: "aaa", img: "./f2.jpg", available: true },
-        { id: 105, name: "سبرايت", price: 7.00, sub: "aaa", img: "./s.jpg", available: true },
-        { id: 106, name: "مشروب شويبس عنب", price: 7.00, sub: "aaa", img: "./w84.webp", available: true },
-        { id: 107, name: "عصير بارد", price: 7.00, sub: "ddd", img: "./w70.png", available: true },
-        { id: 108, name: "مشروب الطاقة", price: 7.00, sub: "soda", img: "./w71.jpg", available: true },
-        { id: 109, name: "مشروب حمضيات", price: 7.00, sub: "soda", img: "./w72.webp", available: true },
-        { id: 110, name: "صودا", price: 25.00, sub: "soda", img: "./w73.jpg", available: true },
-        { id: 111, name: "بوضه", price: 25.00, sub: "ddd", img: "./q.jpg", available: true },
-        { id: 112, name: "مانجوم", price: 20.00, sub: "ddd", img: "./q1.jpg", available: true },
-        { id: 113, name: "بوضة بالحليب", price: 10.00, sub: "ddd", img: "./drddبوضة.png", available: true },
-        { id: 114, name: "بلو داي", price: 5.00, sub: "aaa", img: "./w68.jpg", available: true },
-        { id: 115, name: "اكس ال", price: 5.00, sub: "aaa", img: "./w69.png", available: true },
-        { id: 116, name: "شوكلاطة بثلاث انواع", price: 20.00, sub: "ddd", img: "./w71.jpg", available: true },
-        { id: 117, name: "بوضة بحجم كبير", price: 20.00, sub: "ddd", img: "./w72.webp", available: true },
-        { id: 118, name: "منجوم", price: 10.00, sub: "ddd", img: "./w73.jpg", available: true },
-        { id: 119, name: "مانجوم شوكلاطة", price: 10.00, sub: "ddd", img: "./w74.jpg", available: true },
-        { id: 120, name: "بوضة", price: 10.00, sub: "ddd", img: "./w75.jpg", available: true },
-        { id: 121, name: "w76", price: 10.00, sub: "ddd", img: "./w76.png", available: true },
-        { id: 122, name: "w77", price: 10.00, sub: "ddd", img: "./w77.jpg", available: true },
-        { id: 123, name: "w78", price: 10.00, sub: "ddd", img: "./w78.png", available: true },
-        { id: 124, name: "سبرايت", price: 5.00, sub: "aaa", img: "./w81.png", available: true },
-        { id: 125, name: "شويبس توت", price: 5.00, sub: "aaa", img: "./w82.png", available: true },
-        { id: 126, name: "شويبس ليمون", price: 5.00, sub: "aaa", img: "./w83.png", available: true },
-        { id: 127, name: "شويبس عنب", price: 5.00, sub: "aaa", img: "./w84.webp", available: true },
-        { id: 128, name: "w266", price: 20.00, sub: "bbb", img: "./w266.jpg", available: true },
-        { id: 129, name: "بوضة شوكلاطة", price: 25.00, sub: "ddd", img: "./q2.jpg", available: true }
+        { id: 101, name: "كولا كبيرة", price: 10.00, sub: "aaa", brand: "كوكا كولا", img: "./O.jpg", available: true, featured: true, offerLabel: "الأكثر طلبًا • مشروبات باردة" },
+        { id: 102, name: "فانتا برتقال", price: 7.00, sub: "aaa", brand: "كوكا كولا", img: "./f.jpg", available: true },
+        { id: 103, name: "فانتا توت", price: 7.00, sub: "aaa", brand: "كوكا كولا", img: "./f1.jpg", available: true },
+        { id: 104, name: "فانتا توت", price: 7.00, sub: "aaa", brand: "كوكا كولا", img: "./f2.jpg", available: true },
+        { id: 105, name: "سبرايت", price: 7.00, sub: "aaa", brand: "كوكا كولا", img: "./s.jpg", available: true },
+        { id: 106, name: "مشروب شويبس عنب", price: 7.00, sub: "aaa", brand: "شويبس", img: "./w84.webp", available: true },
+        { id: 107, name: "عصير بارد", price: 7.00, sub: "ddd", brand: "", img: "./w70.png", available: true },
+        { id: 108, name: "مشروب الطاقة", price: 7.00, sub: "soda", brand: "", img: "./w71.jpg", available: true },
+        { id: 109, name: "مشروب حمضيات", price: 7.00, sub: "soda", brand: "", img: "./w72.webp", available: true },
+        { id: 110, name: "صودا", price: 25.00, sub: "soda", brand: "شويبس", img: "./w73.jpg", available: true },
+        { id: 111, name: "بوضه", price: 25.00, sub: "ddd", brand: "", img: "./q.jpg", available: true },
+        { id: 112, name: "مانجوم", price: 20.00, sub: "ddd", brand: "شتراوس", img: "./q1.jpg", available: true },
+        { id: 113, name: "بوضة بالحليب", price: 10.00, sub: "ddd", brand: "", img: "./drddبوضة.png", available: true },
+        { id: 114, name: "بلو داي", price: 5.00, sub: "aaa", brand: "BLU", img: "./w68.jpg", available: true },
+        { id: 115, name: "اكس ال", price: 5.00, sub: "aaa", brand: "XL", img: "./w69.png", available: true },
+        { id: 116, name: "شوكلاطة بثلاث انواع", price: 20.00, sub: "ddd", brand: "", img: "./w71.jpg", available: true },
+        { id: 117, name: "بوضة بحجم كبير", price: 20.00, sub: "ddd", brand: "", img: "./w72.webp", available: true },
+        { id: 118, name: "منجوم", price: 10.00, sub: "ddd", brand: "شتراوس", img: "./w73.jpg", available: true },
+        { id: 119, name: "مانجوم شوكلاطة", price: 10.00, sub: "ddd", brand: "شتراوس", img: "./w74.jpg", available: true },
+        { id: 120, name: "بوضة", price: 10.00, sub: "ddd", brand: "", img: "./w75.jpg", available: true },
+        { id: 121, name: "w76", price: 10.00, sub: "ddd", brand: "", img: "./w76.png", available: true },
+        { id: 122, name: "w77", price: 10.00, sub: "ddd", brand: "", img: "./w77.jpg", available: true },
+        { id: 123, name: "w78", price: 10.00, sub: "ddd", brand: "", img: "./w78.png", available: true },
+        { id: 124, name: "سبرايت", price: 5.00, sub: "aaa", brand: "كوكا كولا", img: "./w81.png", available: true },
+        { id: 125, name: "شويبس توت", price: 5.00, sub: "aaa", brand: "شويبس", img: "./w82.png", available: true },
+        { id: 126, name: "شويبس ليمون", price: 5.00, sub: "aaa", brand: "شويبس", img: "./w83.png", available: true },
+        { id: 127, name: "شويبس عنب", price: 5.00, sub: "aaa", brand: "شويبس", img: "./w84.webp", available: true },
+        { id: 128, name: "w266", price: 20.00, sub: "bbb", brand: "", img: "./w266.jpg", available: true },
+        { id: 129, name: "بوضة شوكلاطة", price: 25.00, sub: "ddd", brand: "", img: "./q2.jpg", available: true }
     ],
 
     // هذا قسم الألبان والأجبان واليوغورت والبرلة
     dairy: [
-        { id: 201, name: "جبنة بيضاء بنسبة 9% دهون", price: 7.00, sub: "b", img: "https://noyhasade.b-cdn.net/wp-content/uploads/2026/03/7290000047942_600.jpg", available: true, featured: true, offerLabel: "عرض خاص • طازج يوميًا", oldPrice: 9.00 },
-        { id: 202, name: "حليب مدعم بنسبة 3% دهون", price: 9.00, sub: "yogurt", img: "https://noyhasade.b-cdn.net/wp-content/uploads/2020/09/7290107932080-600-fix.jpg", available: true },
-        { id: 203, name: "تيسع خوز مع حبه/קוטג", price: 7.00, sub: "b", img: "./w1.jpg", available: true },
-        { id: 204, name: "كوتج زتون/ קוטג זית", price: 7.00, sub: "b", img: "./w2.WEBP", available: true },
-        { id: 205, name: "קוטג / كوتج", price: 7.00, sub: "b", img: "./w3.webp", available: true },
-        { id: 206, name: "لبنه %5 / גבינה לבנה", price: 7.00, sub: "b", img: "./w4.png", available: true },
-        { id: 207, name: "קרם גבינת שמנת /شمينة طبيعية", price: 7.00, sub: "b", img: "./w5.webp", available: true },
-        { id: 208, name: "גבינה מותכת / جبنة العزابي", price: 4.00, sub: "b", img: "./w6.jpg", available: true },
-        { id: 209, name: "גבינה זיתים ירוקים / جبنة 200גרם", price: 8.00, sub: "b", img: "./w7.webp", available: true },
-        { id: 210, name: "גבינה לבנה / جبنة بيضاء تيسع خوز بدون حبه", price: 7.00, sub: "b", img: "./w8.webp", available: true },
-        { id: 211, name: "גבנת שמנת / شمينت جبنه طبيعية دسم%25", price: 7.00, sub: "b", img: "./w9.jpg", available: true },
-        { id: 212, name: "جبنه / SKY Cheese", price: 7.00, sub: "b", img: "./w10.webp", available: true },
-        { id: 213, name: "شمينت عاديه%15دسم", price: 3.00, sub: "b", img: "./w12.jpg", available: true },
-        { id: 214, name: "كريمة كعك %32 دسم / שמנת מתוקה 250מ'ל", price: 5.00, sub: "b", img: "./w13.jpg", available: true },
-        { id: 215, name: "كريمة للطبخ %15 دسم / שמנת מתוקה 250מ'ל", price: 5.00, sub: "b", img: "./w14.jpg", available: true },
-        { id: 216, name: "شمينت %27 دسم", price: 5.00, sub: "b", img: "./w15.jpg", available: true },
-        { id: 217, name: "אשל תנובה לבן %4.5 שומן", price: 4.00, sub: "b", img: "./w16.jpg", available: true },
-        { id: 218, name: "حليب شتراوس 2لتر/ חלב מועשר 2לטר", price: 7.00, sub: "yogurt", img: "./w17.png", available: true },
-        { id: 219, name: "حليب شتراوس 1 لتر 1%دسم / חלב מועשר 1 לטר %1 שומן", price: 7.00, sub: "yogurt", img: "./w18.webp", available: true },
-        { id: 220, name: "حليب شتراوس 1 لتر 3%دسم / חלב מועשר 1 לטר 3% שומן", price: 7.00, sub: "yogurt", img: "./w19.png", available: true },
-        { id: 221, name: "נטול לקטוז חלב %2שומן 1לטר", price: 7.00, sub: "yogurt", img: "./w20.jpg", available: true },
-        { id: 222, name: "חלב טרה 2% שומן حليب", price: 7.00, sub: "yogurt", img: "./w21.webp", available: true },
-        { id: 223, name: "حليب %4 دسم", price: 7.00, sub: "yogurt", img: "./w22.jpg", available: true },
-        { id: 224, name: "حليب طازا %3 دسم", price: 7.00, sub: "yogurt", img: "./w23.jpg", available: true },
-        { id: 225, name: "شوكه 1 لتر /שוקו", price: 10.00, sub: "yogurt", img: "./w24.png", available: true },
-        { id: 226, name: "שוקו /شوكه صغيره", price: 5.00, sub: "yogurt", img: "./w25.png", available: true },
-        { id: 227, name: "شوكو صغيره%1.5 دسم", price: 3.00, sub: "yogurt", img: "./w26.png", available: true },
-        { id: 228, name: "PRO / مشروب القهوة مع بروتين", price: 8.00, sub: "yogurt", img: "./w27.png", available: true },
-        { id: 229, name: "GO /مشروب قهوة مثلج", price: 8.00, sub: "yogurt", img: "./w28.jpg", available: true },
-        { id: 230, name: "حمص صغير", price: 5.00, sub: "white_cheese", img: "./w29.webp", available: true },
-        { id: 231, name: "דני /برلة صفراء", price: 3.00, sub: "yogurt", img: "./w30.jpg", available: true },
-        { id: 232, name: "برلة سوداء /דני", price: 3.00, sub: "yogurt", img: "./w31.jpg", available: true },
-        { id: 233, name: "حلوه مغطاة بشكلاته %4.5 دهون / דנןנה", price: 5.00, sub: "yogurt", img: "./w32.jpg", available: true },
-        { id: 234, name: "برلة زبادي بنكهة الفراوله %3 دهون", price: 3.00, sub: "yogurt", img: "./w33.png", available: true },
-        { id: 235, name: "برلة مع شكولاته الراس", price: 7.00, sub: "yogurt", img: "./w34.webp", available: true },
-        { id: 236, name: "برله بدون شكلاتة الراس", price: 5.00, sub: "yogurt", img: "./w35.jpg", available: true },
-        { id: 237, name: "גמאדים / قماديم اطفال", price: 3.00, sub: "yogurt", img: "./w36.png", available: true },
-        { id: 238, name: "yaplait / مشروب الفراولة", price: 5.00, sub: "yogurt", img: "./w37.jpg", available: true },
-        { id: 239, name: "ايشل", price: 5.00, sub: "c", img: "./w16.jpg", available: true },
-        { id: 240, name: "w17", price: 5.00, sub: "c", img: "./w17.png", available: true },
-        { id: 241, name: "w18", price: 5.00, sub: "c", img: "./w18.webp", available: true },
-        { id: 242, name: "w19 (1)", price: 5.00, sub: "c", img: "./w19 (1).png", available: true },
-        { id: 243, name: "شوكو", price: 5.00, sub: "e", img: "./w26.png", available: true },
-        { id: 244, name: "شوكو برو", price: 10.00, sub: "e", img: "./w27.png", available: true },
-        { id: 245, name: "شوكو جو", price: 10.00, sub: "e", img: "./w28.png", available: true },
-        { id: 246, name: "حمص شتراوس", price: 10.00, sub: "c", img: "./w29.webp", available: true },
-        { id: 247, name: "داني", price: 3.00, sub: "e", img: "./w30.png", available: true },
-        { id: 248, name: "داني شوكلاطة", price: 3.00, sub: "e", img: "./w31.png", available: true },
-        { id: 249, name: "يوغورت مع حبيبات", price: 3.00, sub: "d", img: "./w32.jpg", available: true },
-        { id: 250, name: "يوغورت بطعم التوت", price: 3.00, sub: "d", img: "./w33.png", available: true },
-        { id: 251, name: "ميلكي مع حبيبات الشوكلاطة", price: 5.00, sub: "e", img: "./w34.webp", available: true },
-        { id: 252, name: "ميلكي بالكريمة", price: 5.00, sub: "e", img: "./w35.png", available: true },
-        { id: 253, name: "قمدييم", price: 15.00, sub: "e", img: "./w36.png", available: true },
-        { id: 254, name: "يوغورت بطعم التوت", price: 5.00, sub: "d", img: "./w37.png", available: true },
-        { id: 255, name: "يوغورت بالاناناس", price: 5.00, sub: "d", img: "./w38.png", available: true },
-        { id: 256, name: "حمص كبير", price: 5.00, sub: "c", img: "./w39.png", available: true },
-        { id: 257, name: "حمص צבר", price: 10.00, sub: "c", img: "./w40.png", available: true },
-        { id: 258, name: "حمص وسط", price: 10.00, sub: "c", img: "./w41.png", available: true },
-        { id: 259, name: "حمص وسط", price: 10.00, sub: "c", img: "./w42.png", available: true },
-        { id: 260, name: "حمص", price: 10.00, sub: "c", img: "./w43.png", available: true },
-        { id: 261, name: "حمص", price: 10.00, sub: "c", img: "./w44.png", available: true },
-        { id: 262, name: "حمص بالشطة", price: 10.00, sub: "c", img: "./w45.png", available: true },
-        { id: 263, name: "جبنة شرائح", price: 15.00, sub: "b", img: "./w47.png", available: true },
-        { id: 264, name: "جبنة شرائح", price: 15.00, sub: "b", img: "./w48.png", available: true },
-        { id: 265, name: "جبنة مثلثات", price: 20.00, sub: "b", img: "./w49.png", available: true },
-        { id: 266, name: "جبنة صفراء", price: 20.00, sub: "b", img: "./w50.png", available: true },
-        { id: 267, name: "كيس حيلب", price: 5.00, sub: "a", img: "./w51.png", available: true },
-        { id: 268, name: "ربيون صغير", price: 7.00, sub: "a", img: "./w52.png", available: true },
-        { id: 269, name: "زبدة", price: 5.00, sub: "c", img: "./w53.png", available: true },
-        { id: 270, name: "يوغورت وسط", price: 17.00, sub: "d", img: "./w55.png", available: true },
-        { id: 271, name: "يوغورت كبير", price: 20.00, sub: "d", img: "./w56.png", available: true },
-        { id: 272, name: "شمينت دسمة", price: 5.00, sub: "b", img: "./w57.png", available: true },
-        { id: 273, name: "شمينت تنوفه", price: 5.00, sub: "b", img: "./w58.jpg", available: true },
-        { id: 274, name: "شمينت عربية", price: 5.00, sub: "b", img: "./w59.jpg", available: true },
-        { id: 275, name: "بريلي توت", price: 10.00, sub: "e", img: "./w60.jpg", available: true },
-        { id: 276, name: "يوغورت بالخوخ", price: 5.00, sub: "d", img: "./w61.jpg", available: true },
-        { id: 277, name: "لبن اب", price: 5.00, sub: "b", img: "./w62.webp", available: true },
-        { id: 278, name: "كروف احمر", price: 10.00, sub: "c", img: "./w63.png", available: true },
-        { id: 279, name: "كروف احمر صغير", price: 5.00, sub: "c", img: "./w64.jpg", available: true },
-        { id: 280, name: "سلطة", price: 10.00, sub: "c", img: "./w65.jpg", available: true },
-        { id: 281, name: "جبنة مثلثات", price: 10.00, sub: "b", img: "./w66.png", available: true },
-        { id: 282, name: "يوغورت بالكرات", price: 5.00, sub: "d", img: "./w67.webp", available: true },
-        { id: 283, name: "بيض", price: 20.00, sub: "b", img: "./w171.jpg", available: true },
-        { id: 284, name: "مشروب زبادي דנונה", price: 7.00, sub: "yogurt", img: "./w38.jpg", available: true }
+        { id: 201, name: "جبنة بيضاء بنسبة 9% دهون", price: 7.00, sub: "b", brand: "تنوفا", img: "https://noyhasade.b-cdn.net/wp-content/uploads/2026/03/7290000047942_600.jpg", available: true, featured: true, offerLabel: "عرض خاص • طازج يوميًا", oldPrice: 9.00 },
+        { id: 202, name: "حليب مدعم بنسبة 3% دهون", price: 9.00, sub: "yogurt", brand: "تنوفا", img: "https://noyhasade.b-cdn.net/wp-content/uploads/2020/09/7290107932080-600-fix.jpg", available: true },
+        { id: 203, name: "تيسع خوز مع حبه/קוטג", price: 7.00, sub: "b", brand: "كوتج", img: "./w1.jpg", available: true },
+       
+        { id: 205, name: "קוטג / كوتج", price: 7.00, sub: "b", brand: "كوتج", img: "./w3.webp", available: true },
+        { id: 206, name: "لبنه %5 / גבינה לבנה", price: 7.00, sub: "b", brand: "تنوفا", img: "./w4.png", available: true },
+        { id: 207, name: "קרם גבינת שמנת /شمينة طبيعية", price: 7.00, sub: "b", brand: "تنوفا", img: "./w5.webp", available: true },
+        { id: 208, name: "גבינה מותכת / جبنة العزابي", price: 4.00, sub: "b", brand: "", img: "./w6.jpg", available: true },
+        { id: 209, name: "גבינה זיתים ירוקים / جبنة 200גרם", price: 8.00, sub: "b", brand: "تنوفا", img: "./w7.webp", available: true },
+        { id: 210, name: "גבינה לבנה / جبنة بيضاء تيسع خوز بدون حبه", price: 7.00, sub: "b", brand: "تنوفا", img: "./w8.webp", available: true },
+        { id: 211, name: "גבנת שמנת / شمينت جبنه طبيعية دسم%25", price: 7.00, sub: "b", brand: "تنوفا", img: "./w9.jpg", available: true },
+        { id: 212, name: "جبنه / SKY Cheese", price: 7.00, sub: "b", brand: "", img: "./w10.webp", available: true },
+        { id: 213, name: "شمينت عاديه%15دسم", price: 3.00, sub: "b", brand: "تنوفا", img: "./w12.jpg", available: true },
+        { id: 214, name: "كريمة كعك %32 دسم / שמנת מתוקה 250מ'ל", price: 5.00, sub: "b", brand: "تنوفا", img: "./w13.jpg", available: true },
+        { id: 215, name: "كريمة للطبخ %15 دسم / שמנת מתוקה 250מ'ל", price: 5.00, sub: "b", brand: "تنوفا", img: "./w14.jpg", available: true },
+        { id: 216, name: "شمينت %27 دسم", price: 5.00, sub: "b", brand: "تنوفا", img: "./w15.jpg", available: true },
+        { id: 217, name: "אשל תנובה לבן %4.5 שומן", price: 4.00, sub: "b", brand: "تنوفا", img: "./w16.jpg", available: true },
+        { id: 218, name: "حليب شتراوس 2لتر/ חלב מועשר 2לטר", price: 7.00, sub: "yogurt", brand: "شتراوس", img: "./w17.png", available: true },
+        { id: 219, name: "حليب شتراوس 1 لتر 1%دسم / חלב מועשר 1 לטר %1 שומן", price: 7.00, sub: "yogurt", brand: "شتراوس", img: "./w18.webp", available: true },
+        { id: 220, name: "حليب شتراوس 1 لتر 3%دسم / חלב מועשר 1 לטר 3% שומן", price: 7.00, sub: "yogurt", brand: "شتراوس", img: "./w19.png", available: true },
+        { id: 221, name: "נטול לקטוז חלב %2שומן 1לטר", price: 7.00, sub: "yogurt", brand: "تنوفا", img: "./w20.jpg", available: true },
+        { id: 222, name: "חלב טרה 2% שומן حليب", price: 7.00, sub: "yogurt", brand: "طرة", img: "./w21.webp", available: true },
+        { id: 223, name: "حليب %4 دسم", price: 7.00, sub: "yogurt", brand: "تنوفا", img: "./w22.jpg", available: true },
+        { id: 224, name: "حليب طازا %3 دسم", price: 7.00, sub: "yogurt", brand: "تنوفا", img: "./w23.jpg", available: true },
+        { id: 225, name: "شوكه 1 لتر /שוקו", price: 10.00, sub: "yogurt", brand: "يوتفاتا", img: "./w24.png", available: true },
+        { id: 226, name: "שוקו /شوكه صغيره", price: 5.00, sub: "yogurt", brand: "يوتفاتا", img: "./w25.png", available: true },
+        { id: 227, name: "شوكو صغيره%1.5 دسم", price: 3.00, sub: "yogurt", brand: "يوتفاتا", img: "./w26.png", available: true },
+        { id: 228, name: "PRO / مشروب القهوة مع بروتين", price: 8.00, sub: "yogurt", brand: "يوتفاتا", img: "./w27.png", available: true },
+        { id: 229, name: "GO /مشروب قهوة مثلج", price: 8.00, sub: "yogurt", brand: "تنوفا", img: "./w28.jpg", available: true },
+        { id: 230, name: "حمص صغير", price: 5.00, sub: "white_cheese", brand: "احلا", img: "./w29.webp", available: true },
+        { id: 231, name: "דני /برلة صفراء", price: 3.00, sub: "yogurt", brand: "داني", img: "./w30.jpg", available: true },
+        { id: 232, name: "برلة سوداء /דני", price: 3.00, sub: "yogurt", brand: "داني", img: "./w31.jpg", available: true },
+        { id: 233, name: "حلوه مغطاة بشكلاته %4.5 دهون / דנןנה", price: 5.00, sub: "yogurt", brand: "دانون", img: "./w32.jpg", available: true },
+        { id: 234, name: "برلة زبادي بنكهة الفراوله %3 دهون", price: 3.00, sub: "yogurt", brand: "دانون", img: "./w33.png", available: true },
+        { id: 235, name: "برلة مع شكولاته الراس", price: 7.00, sub: "yogurt", brand: "ميلكي", img: "./w34.webp", available: true },
+        { id: 236, name: "برله بدون شكلاتة الراس", price: 5.00, sub: "yogurt", brand: "ميلكي", img: "./w35.jpg", available: true },
+        { id: 237, name: "גמאדים / قماديم اطفال", price: 3.00, sub: "yogurt", brand: "شتراوس", img: "./w36.png", available: true },
+        { id: 238, name: "yaplait / مشروب الفراولة", price: 5.00, sub: "yogurt", brand: "تنوفا", img: "./w37.jpg", available: true },
+        { id: 239, name: "ايشل", price: 5.00, sub: "c", brand: "تنوفا", img: "./w16.jpg", available: true },
+        { id: 240, name: "w17", price: 5.00, sub: "c", brand: "", img: "./w17.png", available: true },
+        { id: 241, name: "w18", price: 5.00, sub: "c", brand: "", img: "./w18.webp", available: true },
+        { id: 242, name: "w19 (1)", price: 5.00, sub: "c", brand: "", img: "./w19 (1).png", available: true },
+        { id: 243, name: "شوكو", price: 5.00, sub: "e", brand: "يوتفاتا", img: "./w26.png", available: true },
+        { id: 244, name: "شوكو برو", price: 10.00, sub: "e", brand: "يوتفاتا", img: "./w27.png", available: true },
+        { id: 245, name: "شوكو جو", price: 10.00, sub: "e", brand: "تنوفا", img: "./w28.png", available: true },
+        { id: 246, name: "حمص شتراوس", price: 10.00, sub: "c", brand: "شتراوس", img: "./w29.webp", available: true },
+        { id: 247, name: "داني", price: 3.00, sub: "e", brand: "داني", img: "./w30.png", available: true },
+        { id: 248, name: "داني شوكلاطة", price: 3.00, sub: "e", brand: "داني", img: "./w31.png", available: true },
+        { id: 249, name: "يوغورت مع حبيبات", price: 3.00, sub: "d", brand: "دانون", img: "./w32.jpg", available: true },
+        { id: 250, name: "يوغورت بطعم التوت", price: 3.00, sub: "d", brand: "دانون", img: "./w33.png", available: true },
+        { id: 251, name: "ميلكي مع حبيبات الشوكلاطة", price: 5.00, sub: "e", brand: "ميلكي", img: "./w34.webp", available: true },
+        { id: 252, name: "ميلكي بالكريمة", price: 5.00, sub: "e", brand: "ميلكي", img: "./w35.png", available: true },
+        { id: 253, name: "قمدييم", price: 15.00, sub: "e", brand: "شتراوس", img: "./w36.png", available: true },
+        { id: 254, name: "يوغورت بطعم التوت", price: 5.00, sub: "d", brand: "دانون", img: "./w37.png", available: true },
+        { id: 255, name: "يوغورت بالاناناس", price: 5.00, sub: "d", brand: "دانون", img: "./w38.png", available: true },
+        { id: 256, name: "حمص كبير", price: 5.00, sub: "c", brand: "احلا", img: "./w39.png", available: true },
+        { id: 257, name: "حمص צבר", price: 10.00, sub: "c", brand: "تسافار", img: "./w40.png", available: true },
+        { id: 258, name: "حمص وسط", price: 10.00, sub: "c", brand: "تسافار", img: "./w41.png", available: true },
+        { id: 259, name: "حمص وسط", price: 10.00, sub: "c", brand: "تسافار", img: "./w42.png", available: true },
+        { id: 260, name: "حمص", price: 10.00, sub: "c", brand: "احلا", img: "./w43.png", available: true },
+        { id: 261, name: "حمص", price: 10.00, sub: "c", brand: "احلا", img: "./w44.png", available: true },
+        { id: 262, name: "حمص بالشطة", price: 10.00, sub: "c", brand: "احلا", img: "./w45.png", available: true },
+        { id: 263, name: "جبنة شرائح", price: 15.00, sub: "b", brand: "تنوفا", img: "./w47.png", available: true },
+        { id: 264, name: "جبنة شرائح", price: 15.00, sub: "b", brand: "تنوفا", img: "./w48.png", available: true },
+        { id: 265, name: "جبنة مثلثات", price: 20.00, sub: "b", brand: "", img: "./w49.png", available: true },
+        { id: 266, name: "جبنة صفراء", price: 20.00, sub: "b", brand: "تنوفا", img: "./w50.png", available: true },
+        { id: 267, name: "كيس حيلب", price: 5.00, sub: "a", brand: "تنوفا", img: "./w51.png", available: true },
+        { id: 268, name: "ربيون صغير", price: 7.00, sub: "a", brand: "تنوفا", img: "./w52.png", available: true },
+        { id: 269, name: "زبدة", price: 5.00, sub: "c", brand: "لورباك", img: "./w53.png", available: true },
+        { id: 270, name: "يوغورت وسط", price: 17.00, sub: "d", brand: "دانون", img: "./w55.png", available: true },
+        { id: 271, name: "يوغورت كبير", price: 20.00, sub: "d", brand: "دانون", img: "./w56.png", available: true },
+        { id: 272, name: "شمينت دسمة", price: 5.00, sub: "b", brand: "تنوفا", img: "./w57.png", available: true },
+        { id: 273, name: "شمينت تنوفه", price: 5.00, sub: "b", brand: "تنوفا", img: "./w58.jpg", available: true },
+        { id: 274, name: "شمينت عربية", price: 5.00, sub: "b", brand: "", img: "./w59.jpg", available: true },
+        { id: 275, name: "بريلي توت", price: 10.00, sub: "e", brand: "تنوفا", img: "./w60.jpg", available: true },
+        { id: 276, name: "يوغورت بالخوخ", price: 5.00, sub: "d", brand: "مولر", img: "./w61.jpg", available: true },
+        { id: 277, name: "لبن اب", price: 5.00, sub: "b", brand: "تنوفا", img: "./w62.webp", available: true },
+        { id: 278, name: "كروف احمر", price: 10.00, sub: "c", brand: "تسافار", img: "./w63.png", available: true },
+        { id: 279, name: "كروف احمر صغير", price: 5.00, sub: "c", brand: "تسافار", img: "./w64.jpg", available: true },
+        { id: 280, name: "سلطة", price: 10.00, sub: "c", brand: "تسافار", img: "./w65.jpg", available: true },
+        { id: 281, name: "جبنة مثلثات", price: 10.00, sub: "b", brand: "", img: "./w66.png", available: true },
+        { id: 282, name: "يوغورت بالكرات", price: 5.00, sub: "d", brand: "مولر", img: "./w67.webp", available: true },
+        { id: 283, name: "بيض", price: 20.00, sub: "b", brand: "", img: "./w171.jpg", available: true },
+        { id: 284, name: "مشروب زبادي דנונה", price: 7.00, sub: "yogurt", brand: "دانون", img: "./w38.jpg", available: true }
     ],
 
     // هذا قسم النواشف ومواد التموين
     grocery: [
-        { id: 301, name: "ارز بحبة طويلة", price: 12.00, sub: "r1", img: "./r.jpg", available: true, featured: true, offerLabel: "عرض التوفير العائلي • تموين", oldPrice: 52.00 },
-        { id: 302, name: "معكرونة", price: 10.00, sub: "r1", img: "./g4.jpg", available: true },
-        { id: 303, name: "فلفل", price: 5.00, sub: "r2", img: "./w139.webp", available: true },
-        { id: 304, name: "عدس", price: 10.00, sub: "r1", img: "./w140.png", available: true },
-        { id: 305, name: "مراق", price: 15.00, sub: "r1", img: "./w141.webp", available: true },
-        { id: 306, name: "صحون بلاستيك صغيرة", price: 15.00, sub: "r6", img: "./w144.jpg", available: true },
-        { id: 307, name: "مربى حلواني لايت", price: 15.00, sub: "r2", img: "./w145.jpg", available: true },
-        { id: 308, name: "مربى حلواني لايت", price: 15.00, sub: "r2", img: "./w146.jpg", available: true },
-        { id: 309, name: "سنيوره", price: 7.00, sub: "r2", img: "./w147.jpg", available: true },
-        { id: 310, name: "w148", price: 7.00, sub: "r6", img: "./w148.jpg", available: true },
-        { id: 311, name: "تونه", price: 5.00, sub: "r2", img: "./w150.jpg", available: true },
-        { id: 312, name: "سلطة تونه", price: 5.00, sub: "r2", img: "./w151.jpg", available: true },
-        { id: 313, name: "معالق بلاستيك", price: 15.00, sub: "r6", img: "./w153.png", available: true },
-        { id: 314, name: "نايلون", price: 15.00, sub: "r6", img: "./w154.jpg", available: true },
-        { id: 315, name: "مربى", price: 10.00, sub: "r2", img: "./w155.png", available: true },
-        { id: 316, name: "زيت شامل", price: 15.00, sub: "r4", img: "./w157.jpg", available: true },
-        { id: 317, name: "معالق بلاستيك", price: 15.00, sub: "r6", img: "./w163.jpg", available: true },
-        { id: 318, name: "كاسات بلاستيك", price: 5.00, sub: "r6", img: "./w164.jpg", available: true },
-        { id: 319, name: "ش", price: 5.00, sub: "r6", img: "./w165.jpg", available: true },
-        { id: 320, name: "القمح سميد", price: 5.00, sub: "r1", img: "./w168.jpg", available: true },
-        { id: 321, name: "شعرية", price: 5.00, sub: "r1", img: "./w169.jpg", available: true },
-        { id: 322, name: "شطة", price: 15.00, sub: "r2", img: "./w170.png", available: true },
-        { id: 323, name: "w172", price: 5.00, sub: "r2", img: "./w172.jpg", available: true },
-        { id: 324, name: "ملح", price: 5.00, sub: "r1", img: "./w178.jpg", available: true },
-        { id: 325, name: "ورقيات للمطبخ", price: 20.00, sub: "r6", img: "./w181.jpg", available: true },
-        { id: 326, name: "زيتون خالي من الحبوب", price: 10.00, sub: "r2", img: "./w182.jpg", available: true },
-        { id: 327, name: "نوتيلا", price: 15.00, sub: "r2", img: "./w183.jpg", available: true },
-        { id: 328, name: "شرائح زيتون", price: 10.00, sub: "r2", img: "./w184.jpg", available: true },
-        { id: 329, name: "شعرية", price: 10.00, sub: "r1", img: "./w186.jpg", available: true },
-        { id: 330, name: "كاسات كرتون", price: 10.00, sub: "r6", img: "./w187.png", available: true },
-        { id: 331, name: "طحينة أصلية", price: 15.00, sub: "r2", img: "./w190.png", available: true },
-        { id: 332, name: "حلاوة", price: 15.00, sub: "r2", img: "./w191.png", available: true },
-        { id: 333, name: "حلاوة", price: 15.00, sub: "r2", img: "./w193.png", available: true },
-        { id: 334, name: "ليبتون", price: 15.00, sub: "r4", img: "./w194.jpg", available: true },
-        { id: 335, name: "تونة", price: 5.00, sub: "r2", img: "./w197.png", available: true },
-        { id: 336, name: "w198", price: 10.00, sub: "r6", img: "./w198.png", available: true },
-        { id: 337, name: "ارز مهراني", price: 35.00, sub: "r1", img: "./w200.webp", available: true },
-        { id: 338, name: "w221", price: 10.00, sub: "r1", img: "./w221.png", available: true },
-        { id: 339, name: "زيتون", price: 7.00, sub: "r2", img: "./w222.png", available: true },
-        { id: 340, name: "معكرونة طويلة", price: 5.00, sub: "r1", img: "./w229.png", available: true },
-        { id: 341, name: "فشار", price: 10.00, sub: "r1", img: "./w231.png", available: true },
-        { id: 342, name: "ارز", price: 35.00, sub: "r1", img: "./w237.png", available: true },
-        { id: 343, name: "w247", price: 15.00, sub: "r6", img: "./w247.jpg", available: true },
-        { id: 344, name: "نيار كيسف", price: 15.00, sub: "r6", img: "./w249.jpg", available: true },
-        { id: 345, name: "تونة قطع", price: 20.00, sub: "r2", img: "./w255.jpg", available: true },
-        { id: 346, name: "w256", price: 20.00, sub: "r2", img: "./w256.jpg", available: true },
-        { id: 347, name: "w257", price: 20.00, sub: "r2", img: "./w257.jpg", available: true },
-        { id: 348, name: "w260", price: 20.00, sub: "r5", img: "./w260.jpg", available: true },
-        { id: 349, name: "w270", price: 10.00, sub: "r1", img: "./w270.jpg", available: true },
-        { id: 350, name: "w272", price: 10.00, sub: "r2", img: "./w272.jpg", available: true },
-        { id: 351, name: "مراق بطعم الدجاج", price: 15.00, sub: "r1", img: "./g5.jpg", available: true }
+        { id: 301, name: "ارز بحبة طويلة", price: 12.00, sub: "r1", brand: "سوقط", img: "./r.jpg", available: true, featured: true, offerLabel: "عرض التوفير العائلي • تموين", oldPrice: 52.00 },
+        { id: 302, name: "معكرونة", price: 10.00, sub: "r1", brand: "أوسم", img: "./g4.jpg", available: true },
+        { id: 303, name: "فلفل", price: 5.00, sub: "r2", brand: "", img: "./w139.webp", available: true },
+        { id: 304, name: "عدس", price: 10.00, sub: "r1", brand: "سوقط", img: "./w140.png", available: true },
+        { id: 305, name: "مراق", price: 15.00, sub: "r1", brand: "أوسم", img: "./w141.webp", available: true },
+        { id: 306, name: "صحون بلاستيك صغيرة", price: 15.00, sub: "r6", brand: "ساني", img: "./w144.jpg", available: true },
+        { id: 307, name: "مربى حلواني لايت", price: 15.00, sub: "r2", brand: "", img: "./w145.jpg", available: true },
+        { id: 308, name: "مربى حلواني لايت", price: 15.00, sub: "r2", brand: "", img: "./w146.jpg", available: true },
+        { id: 309, name: "سنيوره", price: 7.00, sub: "r2", brand: "", img: "./w147.jpg", available: true },
+        { id: 310, name: "w148", price: 7.00, sub: "r6", brand: "", img: "./w148.jpg", available: true },
+        { id: 311, name: "تونه", price: 5.00, sub: "r2", brand: "ستاركيست", img: "./w150.jpg", available: true },
+        { id: 312, name: "سلطة تونه", price: 5.00, sub: "r2", brand: "ستاركيست", img: "./w151.jpg", available: true },
+        { id: 313, name: "معالق بلاستيك", price: 15.00, sub: "r6", brand: "ساني", img: "./w153.png", available: true },
+        { id: 314, name: "نايلون", price: 15.00, sub: "r6", brand: "نيكول", img: "./w154.jpg", available: true },
+        { id: 315, name: "مربى", price: 10.00, sub: "r2", brand: "", img: "./w155.png", available: true },
+        { id: 316, name: "زيت شامل", price: 15.00, sub: "r4", brand: "عيتس هزايت", img: "./w157.jpg", available: true },
+        { id: 317, name: "معالق بلاستيك", price: 15.00, sub: "r6", brand: "ساني", img: "./w163.jpg", available: true },
+        { id: 318, name: "كاسات بلاستيك", price: 5.00, sub: "r6", brand: "ساني", img: "./w164.jpg", available: true },
+        { id: 319, name: "ش", price: 5.00, sub: "r6", brand: "", img: "./w165.jpg", available: true },
+        { id: 320, name: "القمح سميد", price: 5.00, sub: "r1", brand: "سوقط", img: "./w168.jpg", available: true },
+        { id: 321, name: "شعرية", price: 5.00, sub: "r1", brand: "أوسم", img: "./w169.jpg", available: true },
+        { id: 322, name: "شطة", price: 15.00, sub: "r2", brand: "", img: "./w170.png", available: true },
+        { id: 323, name: "w172", price: 5.00, sub: "r2", brand: "", img: "./w172.jpg", available: true },
+        { id: 324, name: "ملح", price: 5.00, sub: "r1", brand: "سوقط", img: "./w178.jpg", available: true },
+        { id: 325, name: "ورقيات للمطبخ", price: 20.00, sub: "r6", brand: "نيكول", img: "./w181.jpg", available: true },
+        { id: 326, name: "زيتون خالي من الحبوب", price: 10.00, sub: "r2", brand: "بيت هشيطا", img: "./w182.jpg", available: true },
+        { id: 327, name: "نوتيلا", price: 15.00, sub: "r2", brand: "", img: "./w183.jpg", available: true },
+        { id: 328, name: "شرائح زيتون", price: 10.00, sub: "r2", brand: "بيت هشيطا", img: "./w184.jpg", available: true },
+        { id: 329, name: "شعرية", price: 10.00, sub: "r1", brand: "أوسم", img: "./w186.jpg", available: true },
+        { id: 330, name: "كاسات كرتون", price: 10.00, sub: "r6", brand: "ساني", img: "./w187.png", available: true },
+        { id: 331, name: "طحينة أصلية", price: 15.00, sub: "r2", brand: "", img: "./w190.png", available: true },
+        { id: 332, name: "حلاوة", price: 15.00, sub: "r2", brand: "", img: "./w191.png", available: true },
+        { id: 333, name: "حلاوة", price: 15.00, sub: "r2", brand: "", img: "./w193.png", available: true },
+        { id: 334, name: "ليبتون", price: 15.00, sub: "r4", brand: "", img: "./w194.jpg", available: true },
+        { id: 335, name: "تونة", price: 5.00, sub: "r2", brand: "ستاركيست", img: "./w197.png", available: true },
+        { id: 336, name: "w198", price: 10.00, sub: "r6", brand: "", img: "./w198.png", available: true },
+        { id: 337, name: "ارز مهراني", price: 35.00, sub: "r1", brand: "سوقط", img: "./w200.webp", available: true },
+        { id: 338, name: "w221", price: 10.00, sub: "r1", brand: "", img: "./w221.png", available: true },
+        { id: 339, name: "زيتون", price: 7.00, sub: "r2", brand: "بيت هشيطا", img: "./w222.png", available: true },
+        { id: 340, name: "معكرونة طويلة", price: 5.00, sub: "r1", brand: "باريلا", img: "./w229.png", available: true },
+        { id: 341, name: "فشار", price: 10.00, sub: "r1", brand: "سوقط", img: "./w231.png", available: true },
+        { id: 342, name: "ارز", price: 35.00, sub: "r1", brand: "سوقط", img: "./w237.png", available: true },
+        { id: 343, name: "w247", price: 15.00, sub: "r6", brand: "", img: "./w247.jpg", available: true },
+        { id: 344, name: "نيار كيسف", price: 15.00, sub: "r6", brand: "نيكول", img: "./w249.jpg", available: true },
+        { id: 345, name: "تونة قطع", price: 20.00, sub: "r2", brand: "ستاركيست", img: "./w255.jpg", available: true },
+        { id: 346, name: "w256", price: 20.00, sub: "r2", brand: "", img: "./w256.jpg", available: true },
+        { id: 347, name: "w257", price: 20.00, sub: "r2", brand: "", img: "./w257.jpg", available: true },
+        { id: 348, name: "w260", price: 20.00, sub: "r5", brand: "", img: "./w260.jpg", available: true },
+        { id: 349, name: "w270", price: 10.00, sub: "r1", brand: "", img: "./w270.jpg", available: true },
+        { id: 350, name: "w272", price: 10.00, sub: "r2", brand: "", img: "./w272.jpg", available: true },
+        { id: 351, name: "مراق بطعم الدجاج", price: 15.00, sub: "r1", brand: "أوسم", img: "./g5.jpg", available: true }
     ],
 
     // هذا قسم الخبز
@@ -4199,165 +4216,165 @@ const storeProductsDatabase = {
 
     // هذا قسم الحلويات والمقرمشات
     sweets: [
-        { id: 501, name: "كعك", price: 12.00, sub: "s3", img: "./k2.jpg", available: true },
-        { id: 502, name: "شوكلاطة حليب ممتازة", price: 10.00, sub: "s3", img: "./k3.jpg", available: true },
-        { id: 503, name: "تشيبس", price: 5.00, sub: "s1", img: "./w85.png", available: true },
-        { id: 504, name: "بيقله", price: 5.00, sub: "s3", img: "./w86.png", available: true },
-        { id: 505, name: "برينجلس", price: 7.00, sub: "s1", img: "./w87.png", available: true },
-        { id: 506, name: "بيسلي", price: 10.00, sub: "s1", img: "./w88.png", available: true },
-        { id: 507, name: "بيسلي", price: 5.00, sub: "s1", img: "./w89.png", available: true },
-        { id: 508, name: "بمبا", price: 5.00, sub: "s1", img: "./w90.png", available: true },
-        { id: 509, name: "تيبس", price: 5.00, sub: "s1", img: "./w91.png", available: true },
-        { id: 510, name: "افروفو", price: 5.00, sub: "s1", img: "./w92.png", available: true },
-        { id: 511, name: "تشيبس", price: 5.00, sub: "s1", img: "./w93.png", available: true },
-        { id: 512, name: "دوريتس", price: 5.00, sub: "s1", img: "./w94.png", available: true },
-        { id: 513, name: "بيجله", price: 10.00, sub: "s1", img: "./w95.png", available: true },
-        { id: 514, name: "بيجله", price: 10.00, sub: "./w96.png", sub: "s1", available: true },
-        { id: 515, name: "مكسرات البجيله بطعم", price: 10.00, sub: "s1", img: "./w97.png", available: true },
-        { id: 516, name: "كعك", price: 10.00, sub: "s1", img: "./w98.png", available: true },
-        { id: 517, name: "بيجله", price: 10.00, sub: "s1", img: "./w99.png", available: true },
-        { id: 518, name: "شوش", price: 5.00, sub: "s1", img: "./w100.png", available: true },
-        { id: 519, name: "بمبا محشو بالشوكلاطة", price: 5.00, sub: "s1", img: "./w101.png", available: true },
-        { id: 520, name: "بسكويت اريو", price: 5.00, sub: "s3", img: "./w102.png", available: true },
-        { id: 521, name: "بيسلي", price: 5.00, sub: "s1", img: "./w103.png", available: true },
-        { id: 522, name: "بمبا بطعم التوت", price: 5.00, sub: "s1", img: "./w104.png", available: true },
-        { id: 523, name: "קראנצ", price: 5.00, sub: "s1", img: "./w105.png", available: true },
-        { id: 524, name: "כגען", price: 5.00, sub: "s1", img: "./w106.png", available: true },
-        { id: 525, name: "بينيو", price: 5.00, sub: "s3", img: "./w107.png", available: true },
-        { id: 526, name: "جليك كرات", price: 5.00, sub: "s3", img: "./w108.png", available: true },
-        { id: 527, name: "جليك بالبسكويت", price: 7.00, sub: "s3", img: "./w109.png", available: true },
-        { id: 528, name: "كليك ابيض وبني", price: 7.00, sub: "s3", img: "./w110.png", available: true },
-        { id: 529, name: "جليك بالكورنفليكس", price: 7.00, sub: "s3", img: "./w111.png", available: true },
-        { id: 530, name: "كليك دوائر", price: 7.00, sub: "s3", img: "./w112.png", available: true },
-        { id: 531, name: "شوكلاطة كليك", price: 7.00, sub: "s3", img: "./w113.png", available: true },
-        { id: 532, name: "شوكلاطة كليك", price: 7.00, sub: "s3", img: "./w114.png", available: true },
-        { id: 533, name: "شوكلاطة كليك", price: 7.00, sub: "s3", img: "./w115.png", available: true },
-        { id: 534, name: "عود كليك", price: 5.00, sub: "s3", img: "./w116.png", available: true },
-        { id: 535, name: "بفله", price: 5.00, sub: "s3", img: "./w117.png", available: true },
-        { id: 536, name: "كعك بالتوت", price: 10.00, sub: "s3", img: "./w118.png", available: true },
-        { id: 537, name: "حلاوة", price: 10.00, sub: "s2", img: "./w152.png", available: true },
-        { id: 538, name: "بسكويت كبير بيتي بار", price: 20.00, sub: "s3", img: "./w162.jpg", available: true },
-        { id: 539, name: "كعك", price: 10.00, sub: "s3", img: "./w166.jpg", available: true },
-        { id: 540, name: "كعك", price: 15.00, sub: "s3", img: "./w189.jpg", available: true },
-        { id: 541, name: "بون بون", price: 20.00, sub: "s2", img: "./w208.jpg", available: true },
-        { id: 542, name: "كعك", price: 15.00, sub: "s3", img: "./w209.jpg", available: true },
-        { id: 543, name: "كعك", price: 15.00, sub: "s3", img: "./w210.jpg", available: true },
-        { id: 544, name: "كعك", price: 15.00, sub: "s3", img: "./w211.jpg", available: true },
-        { id: 545, name: "كعك", price: 15.00, sub: "s3", img: "./w212.jpg", available: true },
-        { id: 546, name: "كعك", price: 15.00, sub: "s3", img: "./w213.jpg", available: true },
-        { id: 547, name: "كعك", price: 15.00, sub: "s3", img: "./w214.jpg", available: true },
-        { id: 548, name: "كعك", price: 5.00, sub: "s3", img: "./w215.jpg", available: true },
-        { id: 549, name: "كعك", price: 5.00, sub: "s3", img: "./w216.jpg", available: true },
-        { id: 550, name: "كعك", price: 5.00, sub: "s3", img: "./w217.jpg", available: true },
-        { id: 551, name: "بسكويت بشرطتين", price: 12.00, sub: "s3", img: "./w228.jpg", available: true },
-        { id: 552, name: "بفله", price: 5.00, sub: "s3", img: "./w230.jpg", available: true },
-        { id: 553, name: "بفله", price: 10.00, sub: "s2", img: "./w232.jpg", available: true },
-        { id: 554, name: "w234", price: 15.00, sub: "s1", img: "./w234.jpg", available: true },
-        { id: 555, name: "w264", price: 20.00, sub: "s3", img: "./w264.jpg", available: true },
-        { id: 556, name: "w265", price: 20.00, sub: "s2", img: "./w265.jpg", available: true },
-        { id: 557, name: "w267", price: 20.00, sub: "s2", img: "./w267.jpg", available: true },
-        { id: 558, name: "w268", price: 20.00, sub: "s2", img: "./w268.jpg", available: true },
-        { id: 559, name: "w273", price: 10.00, sub: "s1", img: "./w273.webp", available: true },
-        { id: 560, name: "w274", price: 10.00, sub: "s3", img: "./w274.jpg", available: true }
+        { id: 501, name: "كعك", price: 12.00, sub: "s3", brand: "", img: "./k2.jpg", available: true },
+        { id: 502, name: "شوكلاطة حليب ممتازة", price: 10.00, sub: "s3", brand: "ميلكا", img: "./k3.jpg", available: true },
+        { id: 503, name: "تشيبس", price: 5.00, sub: "s1", brand: "تبوتشيبس", img: "./w85.png", available: true },
+        { id: 504, name: "بيقله", price: 5.00, sub: "s3", brand: "أوسم", img: "./w86.png", available: true },
+        { id: 505, name: "برينجلس", price: 7.00, sub: "s1", brand: "برينجلز", img: "./w87.png", available: true },
+        { id: 506, name: "بيسلي", price: 10.00, sub: "s1", brand: "بيسلي", img: "./w88.png", available: true },
+        { id: 507, name: "بيسلي", price: 5.00, sub: "s1", brand: "بيسلي", img: "./w89.png", available: true },
+        { id: 508, name: "بمبا", price: 5.00, sub: "s1", brand: "بمبا", img: "./w90.png", available: true },
+        { id: 509, name: "تيبس", price: 5.00, sub: "s1", brand: "تبوتشيبس", img: "./w91.png", available: true },
+        { id: 510, name: "افروفو", price: 5.00, sub: "s1", brand: "بيسلي", img: "./w92.png", available: true },
+        { id: 511, name: "تشيبس", price: 5.00, sub: "s1", brand: "تبوتشيبس", img: "./w93.png", available: true },
+        { id: 512, name: "دوريتس", price: 5.00, sub: "s1", brand: "دوريتوس", img: "./w94.png", available: true },
+        { id: 513, name: "بيجله", price: 10.00, sub: "s1", brand: "أوسم", img: "./w95.png", available: true },
+        { id: 514, name: "بيجله", price: 10.00, sub: "./w96.png", sub: "s1", brand: "أوسم", available: true },
+        { id: 515, name: "مكسرات البجيله بطعم", price: 10.00, sub: "s1", brand: "أوسم", img: "./w97.png", available: true },
+        { id: 516, name: "كعك", price: 10.00, sub: "s1", brand: "", img: "./w98.png", available: true },
+        { id: 517, name: "بيجله", price: 10.00, sub: "s1", brand: "أوسم", img: "./w99.png", available: true },
+        { id: 518, name: "شوش", price: 5.00, sub: "s1", brand: "بمبا", img: "./w100.png", available: true },
+        { id: 519, name: "بمبا محشو بالشوكلاطة", price: 5.00, sub: "s1", brand: "بمبا", img: "./w101.png", available: true },
+        { id: 520, name: "بسكويت اريو", price: 5.00, sub: "s3", brand: "اوريو", img: "./w102.png", available: true },
+        { id: 521, name: "بيسلي", price: 5.00, sub: "s1", brand: "بيسلي", img: "./w103.png", available: true },
+        { id: 522, name: "بمبا بطعم التوت", price: 5.00, sub: "s1", brand: "بمبا", img: "./w104.png", available: true },
+        { id: 523, name: "קראנצ", price: 5.00, sub: "s1", brand: "", img: "./w105.png", available: true },
+        { id: 524, name: "כגען", price: 5.00, sub: "s1", brand: "", img: "./w106.png", available: true },
+        { id: 525, name: "بينيو", price: 5.00, sub: "s3", brand: "كندر", img: "./w107.png", available: true },
+        { id: 526, name: "جليك كرات", price: 5.00, sub: "s3", brand: "كليك", img: "./w108.png", available: true },
+        { id: 527, name: "جليك بالبسكويت", price: 7.00, sub: "s3", brand: "كليك", img: "./w109.png", available: true },
+        { id: 528, name: "كليك ابيض وبني", price: 7.00, sub: "s3", brand: "كليك", img: "./w110.png", available: true },
+        { id: 529, name: "جليك بالكورنفليكس", price: 7.00, sub: "s3", brand: "كليك", img: "./w111.png", available: true },
+        { id: 530, name: "كليك دوائر", price: 7.00, sub: "s3", brand: "كليك", img: "./w112.png", available: true },
+        { id: 531, name: "شوكلاطة كليك", price: 7.00, sub: "s3", brand: "كليك", img: "./w113.png", available: true },
+        { id: 532, name: "شوكلاطة كليك", price: 7.00, sub: "s3", brand: "كليك", img: "./w114.png", available: true },
+        { id: 533, name: "شوكلاطة كليك", price: 7.00, sub: "s3", brand: "كليك", img: "./w115.png", available: true },
+        { id: 534, name: "عود كليك", price: 5.00, sub: "s3", brand: "كليك", img: "./w116.png", available: true },
+        { id: 535, name: "بفله", price: 5.00, sub: "s3", brand: "", img: "./w117.png", available: true },
+        { id: 536, name: "كعك بالتوت", price: 10.00, sub: "s3", brand: "", img: "./w118.png", available: true },
+        { id: 537, name: "حلاوة", price: 10.00, sub: "s2", brand: "", img: "./w152.png", available: true },
+        { id: 538, name: "بسكويت كبير بيتي بار", price: 20.00, sub: "s3", brand: "بيتي بير", img: "./w162.jpg", available: true },
+        { id: 539, name: "كعك", price: 10.00, sub: "s3", brand: "", img: "./w166.jpg", available: true },
+        { id: 540, name: "كعك", price: 15.00, sub: "s3", brand: "", img: "./w189.jpg", available: true },
+        { id: 541, name: "بون بون", price: 20.00, sub: "s2", brand: "", img: "./w208.jpg", available: true },
+        { id: 542, name: "كعك", price: 15.00, sub: "s3", brand: "", img: "./w209.jpg", available: true },
+        { id: 543, name: "كعك", price: 15.00, sub: "s3", brand: "", img: "./w210.jpg", available: true },
+        { id: 544, name: "كعك", price: 15.00, sub: "s3", brand: "", img: "./w211.jpg", available: true },
+        { id: 545, name: "كعك", price: 15.00, sub: "s3", brand: "", img: "./w212.jpg", available: true },
+        { id: 546, name: "كعك", price: 15.00, sub: "s3", brand: "", img: "./w213.jpg", available: true },
+        { id: 547, name: "كعك", price: 15.00, sub: "s3", brand: "", img: "./w214.jpg", available: true },
+        { id: 548, name: "كعك", price: 5.00, sub: "s3", brand: "", img: "./w215.jpg", available: true },
+        { id: 549, name: "كعك", price: 5.00, sub: "s3", brand: "", img: "./w216.jpg", available: true },
+        { id: 550, name: "كعك", price: 5.00, sub: "s3", brand: "", img: "./w217.jpg", available: true },
+        { id: 551, name: "بسكويت بشرطتين", price: 12.00, sub: "s3", brand: "", img: "./w228.jpg", available: true },
+        { id: 552, name: "بفله", price: 5.00, sub: "s3", brand: "", img: "./w230.jpg", available: true },
+        { id: 553, name: "بفله", price: 10.00, sub: "s2", brand: "", img: "./w232.jpg", available: true },
+        { id: 554, name: "w234", price: 15.00, sub: "s1", brand: "", img: "./w234.jpg", available: true },
+        { id: 555, name: "w264", price: 20.00, sub: "s3", brand: "", img: "./w264.jpg", available: true },
+        { id: 556, name: "w265", price: 20.00, sub: "s2", brand: "", img: "./w265.jpg", available: true },
+        { id: 557, name: "w267", price: 20.00, sub: "s2", brand: "", img: "./w267.jpg", available: true },
+        { id: 558, name: "w268", price: 20.00, sub: "s2", brand: "", img: "./w268.jpg", available: true },
+        { id: 559, name: "w273", price: 10.00, sub: "s1", brand: "", img: "./w273.webp", available: true },
+        { id: 560, name: "w274", price: 10.00, sub: "s3", brand: "", img: "./w274.jpg", available: true }
     ],
 
     // هذا قسم الأطفال
     kids: [
-        { id: 601, name: "غسول لملابس الاطفال", price: 20.00, sub: "w3", img: "./h1.jpg", available: true },
-        { id: 602, name: "معطر للملابس", price: 17.00, sub: "w3", img: "./z1.jpg", available: true },
-        { id: 603, name: "مدهن", price: 10.00, sub: "w3", img: "./w156.jpg", available: true },
-        { id: 604, name: "شامبو", price: 15.00, sub: "w3", img: "./w176.webp", available: true },
-        { id: 605, name: "مجبونييم ثلاث قطع", price: 15.00, sub: "w2", img: "./w199.jpg", available: true },
-        { id: 606, name: "شامبو", price: 15.00, sub: "w3", img: "./w205.jpg", available: true },
-        { id: 607, name: "w223", price: 7.00, sub: "w3", img: "./w223.jpg", available: true },
-        { id: 608, name: "هايجز", price: 30.00, sub: "w2", img: "./w253.jpg", available: true },
-        { id: 609, name: "z1", price: 20.00, sub: "w3", img: "./z1.jpg", available: true },
-        { id: 610, name: "z2", price: 20.00, sub: "w3", img: "./z2.jpg", available: true },
-        { id: 611, name: "غسول لملابس الاطفال", price: 17.00, sub: "w3", img: "./z2.jpg", available: true }
+        { id: 601, name: "غسول لملابس الاطفال", price: 20.00, sub: "w3", brand: "", img: "./h1.jpg", available: true },
+        { id: 602, name: "معطر للملابس", price: 17.00, sub: "w3", brand: "", img: "./z1.jpg", available: true },
+        { id: 603, name: "مدهن", price: 10.00, sub: "w3", brand: "", img: "./w156.jpg", available: true },
+        { id: 604, name: "شامبو", price: 15.00, sub: "w3", brand: "", img: "./w176.webp", available: true },
+        { id: 605, name: "مجبونييم ثلاث قطع", price: 15.00, sub: "w2", brand: "هاجيز", img: "./w199.jpg", available: true },
+        { id: 606, name: "شامبو", price: 15.00, sub: "w3", brand: "", img: "./w205.jpg", available: true },
+        { id: 607, name: "w223", price: 7.00, sub: "w3", brand: "", img: "./w223.jpg", available: true },
+        { id: 608, name: "هايجز", price: 30.00, sub: "w2", brand: "هاجيز", img: "./w253.jpg", available: true },
+        { id: 609, name: "z1", price: 20.00, sub: "w3", brand: "", img: "./z1.jpg", available: true },
+        { id: 610, name: "z2", price: 20.00, sub: "w3", brand: "", img: "./z2.jpg", available: true },
+        { id: 611, name: "غسول لملابس الاطفال", price: 17.00, sub: "w3", brand: "", img: "./z2.jpg", available: true }
     ],
 
     // هذا قسم أدوات التنظيف
     homecare: [
-        { id: 701, name: "ورق سوفت", price: 20.00, sub: "z3", img: "./h2.jpg", available: true },
-        { id: 702, name: "كففوت حجم وسط", price: 20.00, sub: "z3", img: "./h3.jpg", available: true },
-        { id: 703, name: "اكياس", price: 20.00, sub: "z3", img: "./h4.jpg", available: true },
-        { id: 704, name: "منظف للارضيات", price: 20.00, sub: "z2", img: "./h5.jpg", available: true },
-        { id: 705, name: "كلور ومعقم", price: 20.00, sub: "z2", img: "./h6.jpg", available: true },
-        { id: 706, name: "كلور معقم برائحة الليمون", price: 20.00, sub: "z2", img: "./h7.jpg", available: true },
-        { id: 707, name: "معطر للارضيات", price: 20.00, sub: "z2", img: "./h8.jpg", available: true },
-        { id: 708, name: "معطر للارضيات بالافندر", price: 20.00, sub: "z2", img: "./h9.jpg", available: true },
-        { id: 709, name: "ملمع لشابيك", price: 20.00, sub: "z2", img: "./h10.jpg", available: true },
-        { id: 710, name: "كلور جيل ومعطر", price: 20.00, sub: "z2", img: "./w119.png", available: true },
-        { id: 711, name: "كلور معقم بالليمون", price: 20.00, sub: "z2", img: "./w120.png", available: true },
-        { id: 712, name: "مجبونييم لتنظيف العام", price: 25.00, sub: "z2", img: "./w121.png", available: true },
-        { id: 713, name: "رغوة اكونوميكا برائحة الليمون", price: 15.00, sub: "z2", img: "./w122.png", available: true },
-        { id: 714, name: "رغوة بتركيز عالي لتنظيف الغاز", price: 15.00, sub: "z2", img: "./w123.png", available: true },
-        { id: 715, name: "معطر للارضيات", price: 20.00, sub: "z2", img: "./w124.png", available: true },
-        { id: 716, name: "مركخ/مطري للملابس", price: 17.00, sub: "z2", img: "./w125.png", available: true },
-        { id: 717, name: "متعدد الاستعمالات لازالة البقع الدهون", price: 20.00, sub: "z2", img: "./w126.png", available: true },
-        { id: 718, name: "جيل ومعطر ללאסלות", price: 15.00, sub: "z2", img: "./w127.png", available: true },
-        { id: 719, name: "جيل باللافندر", price: 15.00, sub: "z2", img: "./w128.png", available: true },
-        { id: 720, name: "جيل باللافندر للارضيات", price: 15.00, sub: "z2", img: "./w129.png", available: true },
-        { id: 721, name: "جيل للتنظيف", price: 15.00, sub: "z2", img: "./w130.png", available: true },
-        { id: 722, name: "سرف تايد 3 كيلو", price: 45.00, sub: "z2", img: "./w131.png", available: true },
-        { id: 723, name: "سرف سائل تايد 2.21 لتر", price: 45.00, sub: "z2", img: "./w132.png", available: true },
-        { id: 724, name: "محارم", price: 45.00, sub: "z3", img: "./w133.png", available: true },
-        { id: 725, name: "محارم", price: 20.00, sub: "z3", img: "./w134.png", available: true },
-        { id: 726, name: "محارم", price: 20.00, sub: "z3", img: "./w135.png", available: true },
-        { id: 727, name: "مبيد حشرات", price: 20.00, sub: "z2", img: "./w136.png", available: true },
-        { id: 728, name: "مبيد حشرات", price: 15.00, sub: "z2", img: "./w142.webp", available: true },
-        { id: 729, name: "w160", price: 5.00, sub: "z1", img: "./w160.jpg", available: true },
-        { id: 730, name: "معطر للملابس", price: 15.00, sub: "z1", img: "./w161.jpg", available: true },
-        { id: 731, name: "سرف اريل", price: 40.00, sub: "z1", img: "./w167.jpg", available: true },
-        { id: 732, name: "جيل", price: 15.00, sub: "z2", img: "./w173.jpg", available: true },
-        { id: 733, name: "ملمع", price: 10.00, sub: "z2", img: "./w185.png", available: true },
-        { id: 734, name: "فيري", price: 15.00, sub: "z2", img: "./w188.webp", available: true },
-        { id: 735, name: "اكياس للقمامة", price: 10.00, sub: "z3", img: "./w220.jpg", available: true },
-        { id: 736, name: "سائل لتنظيف الارضيات", price: 20.00, sub: "z2", img: "./w226.jpg", available: true },
-        { id: 737, name: "w227", price: 20.00, sub: "z2", img: "./w227.jpg", available: true },
-        { id: 738, name: "w233", price: 15.00, sub: "z1", img: "./w233.jpg", available: true },
-        { id: 739, name: "w235", price: 15.00, sub: "z2", img: "./w235.jpg", available: true },
-        { id: 740, name: "معطر جو", price: 15.00, sub: "z2", img: "./w240.jpg", available: true },
-        { id: 741, name: "حبل غسيل", price: 15.00, sub: "z1", img: "./w241.jpg", available: true },
-        { id: 742, name: "w242", price: 15.00, sub: "z1", img: "./w242.jpg", available: true },
-        { id: 743, name: "w243", price: 15.00, sub: "z1", img: "./w243.jpg", available: true },
-        { id: 744, name: "w244", price: 15.00, sub: "z1", img: "./w244.jpg", available: true },
-        { id: 745, name: "w245", price: 15.00, sub: "z1", img: "./w245.jpg", available: true },
-        { id: 746, name: "w246", price: 15.00, sub: "z1", img: "./w246.jpg", available: true },
-        { id: 747, name: "w250", price: 15.00, sub: "z2", img: "./w250.jpg", available: true },
-        { id: 748, name: "z", price: 20.00, sub: "z1", img: "./z.jpg", available: true },
-        { id: 749, name: "غسول للجلي", price: 20.00, sub: "z2", img: "./h11.jpg", available: true }
+        { id: 701, name: "ورق سوفت", price: 20.00, sub: "z3", brand: "ليلي", img: "./h2.jpg", available: true },
+        { id: 702, name: "كففوت حجم وسط", price: 20.00, sub: "z3", brand: "نيكول", img: "./h3.jpg", available: true },
+        { id: 703, name: "اكياس", price: 20.00, sub: "z3", brand: "نيكول", img: "./h4.jpg", available: true },
+        { id: 704, name: "منظف للارضيات", price: 20.00, sub: "z2", brand: "سانو", img: "./h5.jpg", available: true },
+        { id: 705, name: "كلور ومعقم", price: 20.00, sub: "z2", brand: "سانو", img: "./h6.jpg", available: true },
+        { id: 706, name: "كلور معقم برائحة الليمون", price: 20.00, sub: "z2", brand: "سانو", img: "./h7.jpg", available: true },
+        { id: 707, name: "معطر للارضيات", price: 20.00, sub: "z2", brand: "سانو", img: "./h8.jpg", available: true },
+        { id: 708, name: "معطر للارضيات بالافندر", price: 20.00, sub: "z2", brand: "سانو", img: "./h9.jpg", available: true },
+        { id: 709, name: "ملمع لشابيك", price: 20.00, sub: "z2", brand: "سانو", img: "./h10.jpg", available: true },
+        { id: 710, name: "كلور جيل ومعطر", price: 20.00, sub: "z2", brand: "سانو", img: "./w119.png", available: true },
+        { id: 711, name: "كلور معقم بالليمون", price: 20.00, sub: "z2", brand: "سانو", img: "./w120.png", available: true },
+        { id: 712, name: "مجبونييم لتنظيف العام", price: 25.00, sub: "z2", brand: "سانو", img: "./w121.png", available: true },
+        { id: 713, name: "رغوة اكونوميكا برائحة الليمون", price: 15.00, sub: "z2", brand: "سانو", img: "./w122.png", available: true },
+        { id: 714, name: "رغوة بتركيز عالي لتنظيف الغاز", price: 15.00, sub: "z2", brand: "سانو", img: "./w123.png", available: true },
+        { id: 715, name: "معطر للارضيات", price: 20.00, sub: "z2", brand: "سانو", img: "./w124.png", available: true },
+        { id: 716, name: "مركخ/مطري للملابس", price: 17.00, sub: "z2", brand: "بيدين", img: "./w125.png", available: true },
+        { id: 717, name: "متعدد الاستعمالات لازالة البقع الدهون", price: 20.00, sub: "z2", brand: "سانو", img: "./w126.png", available: true },
+        { id: 718, name: "جيل ومعطر ללאסלות", price: 15.00, sub: "z2", brand: "سانو", img: "./w127.png", available: true },
+        { id: 719, name: "جيل باللافندر", price: 15.00, sub: "z2", brand: "سانو", img: "./w128.png", available: true },
+        { id: 720, name: "جيل باللافندر للارضيات", price: 15.00, sub: "z2", brand: "سانو", img: "./w129.png", available: true },
+        { id: 721, name: "جيل للتنظيف", price: 15.00, sub: "z2", brand: "سانو", img: "./w130.png", available: true },
+        { id: 722, name: "سرف تايد 3 كيلو", price: 45.00, sub: "z2", brand: "تايد", img: "./w131.png", available: true },
+        { id: 723, name: "سرف سائل تايد 2.21 لتر", price: 45.00, sub: "z2", brand: "تايد", img: "./w132.png", available: true },
+        { id: 724, name: "محارم", price: 45.00, sub: "z3", brand: "ليلي", img: "./w133.png", available: true },
+        { id: 725, name: "محارم", price: 20.00, sub: "z3", brand: "ليلي", img: "./w134.png", available: true },
+        { id: 726, name: "محارم", price: 20.00, sub: "z3", brand: "ليلي", img: "./w135.png", available: true },
+        { id: 727, name: "مبيد حشرات", price: 20.00, sub: "z2", brand: "ريد", img: "./w136.png", available: true },
+        { id: 728, name: "مبيد حشرات", price: 15.00, sub: "z2", brand: "K300", img: "./w142.webp", available: true },
+        { id: 729, name: "w160", price: 5.00, sub: "z1", brand: "", img: "./w160.jpg", available: true },
+        { id: 730, name: "معطر للملابس", price: 15.00, sub: "z1", brand: "بيدين", img: "./w161.jpg", available: true },
+        { id: 731, name: "سرف اريل", price: 40.00, sub: "z1", brand: "اريال", img: "./w167.jpg", available: true },
+        { id: 732, name: "جيل", price: 15.00, sub: "z2", brand: "سانو", img: "./w173.jpg", available: true },
+        { id: 733, name: "ملمع", price: 10.00, sub: "z2", brand: "سانو", img: "./w185.png", available: true },
+        { id: 734, name: "فيري", price: 15.00, sub: "z2", brand: "فيري", img: "./w188.webp", available: true },
+        { id: 735, name: "اكياس للقمامة", price: 10.00, sub: "z3", brand: "نيكول", img: "./w220.jpg", available: true },
+        { id: 736, name: "سائل لتنظيف الارضيات", price: 20.00, sub: "z2", brand: "سانو", img: "./w226.jpg", available: true },
+        { id: 737, name: "w227", price: 20.00, sub: "z2", brand: "", img: "./w227.jpg", available: true },
+        { id: 738, name: "w233", price: 15.00, sub: "z1", brand: "", img: "./w233.jpg", available: true },
+        { id: 739, name: "w235", price: 15.00, sub: "z2", brand: "", img: "./w235.jpg", available: true },
+        { id: 740, name: "معطر جو", price: 15.00, sub: "z2", brand: "سانو", img: "./w240.jpg", available: true },
+        { id: 741, name: "حبل غسيل", price: 15.00, sub: "z1", brand: "", img: "./w241.jpg", available: true },
+        { id: 742, name: "w242", price: 15.00, sub: "z1", brand: "", img: "./w242.jpg", available: true },
+        { id: 743, name: "w243", price: 15.00, sub: "z1", brand: "", img: "./w243.jpg", available: true },
+        { id: 744, name: "w244", price: 15.00, sub: "z1", brand: "", img: "./w244.jpg", available: true },
+        { id: 745, name: "w245", price: 15.00, sub: "z1", brand: "", img: "./w245.jpg", available: true },
+        { id: 746, name: "w246", price: 15.00, sub: "z1", brand: "", img: "./w246.jpg", available: true },
+        { id: 747, name: "w250", price: 15.00, sub: "z2", brand: "", img: "./w250.jpg", available: true },
+        { id: 748, name: "z", price: 20.00, sub: "z1", brand: "", img: "./z.jpg", available: true },
+        { id: 749, name: "غسول للجلي", price: 20.00, sub: "z2", brand: "فيري", img: "./h11.jpg", available: true }
     ],
 
     // هذا قسم المجمدات (تم حذف الفاصلة المزدوجة المسببة للعطل)
     frozen: [
-        { id: 801, name: "اصابع شنيستيل", price: 30.00, sub: "1", img: "./fr.jpg", available: true },
-        { id: 802, name: "شنيستيل", price: 30.00, sub: "1", img: "./fr1.jpg", available: true },
-        { id: 803, name: "شنيستيل دجاج", price: 30.00, sub: "1", img: "./fr2.jpg", available: true },
-        { id: 804, name: "باميا", price: 15.00, sub: "2", img: "./w158.jpg", available: true },
-        { id: 805, name: "فلافل", price: 15.00, sub: "3", img: "./w174.jpg", available: true },
-        { id: 806, name: "كباب", price: 15.00, sub: "3", img: "./w175.jpg", available: true },
-        { id: 807, name: "بطاطا للقلي", price: 20.00, sub: "1", img: "./w177.jpg", available: true },
-        { id: 808, name: "بازيلاء", price: 15.00, sub: "2", img: "./w179.jpg", available: true },
-        { id: 809, name: "اصابع شنيستيل", price: 20.00, sub: "1", img: "./w180.png", available: true },
-        { id: 810, name: "w261", price: 20.00, sub: "1", img: "./w261.jpg", available: true },
-        { id: 811, name: "w262", price: 20.00, sub: "1", img: "./w262.jpg", available: true }
+        { id: 801, name: "اصابع شنيستيل", price: 30.00, sub: "1", brand: "عوف طوف", img: "./fr.jpg", available: true },
+        { id: 802, name: "شنيستيل", price: 30.00, sub: "1", brand: "عوف طوف", img: "./fr1.jpg", available: true },
+        { id: 803, name: "شنيستيل دجاج", price: 30.00, sub: "1", brand: "عوف طوف", img: "./fr2.jpg", available: true },
+        { id: 804, name: "باميا", price: 15.00, sub: "2", brand: "سنفروست", img: "./w158.jpg", available: true },
+        { id: 805, name: "فلافل", price: 15.00, sub: "3", brand: "", img: "./w174.jpg", available: true },
+        { id: 806, name: "كباب", price: 15.00, sub: "3", brand: "زوغلوبيك", img: "./w175.jpg", available: true },
+        { id: 807, name: "بطاطا للقلي", price: 20.00, sub: "1", brand: "تبوغين", img: "./w177.jpg", available: true },
+        { id: 808, name: "بازيلاء", price: 15.00, sub: "2", brand: "سنفروست", img: "./w179.jpg", available: true },
+        { id: 809, name: "اصابع شنيستيل", price: 20.00, sub: "1", brand: "عوف طوف", img: "./w180.png", available: true },
+        { id: 810, name: "w261", price: 20.00, sub: "1", brand: "", img: "./w261.jpg", available: true },
+        { id: 811, name: "w262", price: 20.00, sub: "1", brand: "", img: "./w262.jpg", available: true }
     ],
 
     // هذا قسم العناية الشخصية
     personal_care: [
-        { id: 901, name: "شامبو", price: 12.00, sub: "q5", img: "./sc.jpg", available: true },
-        { id: 902, name: "صابون للايدي", price: 20.00, sub: "q1", img: "./w202.jpg", available: true },
-        { id: 903, name: "هاندشوردز", price: 15.00, sub: "q1", img: "./w203.jpg", available: true },
-        { id: 904, name: "شامبو", price: 15.00, sub: "q1", img: "./w204.jpg", available: true },
-        { id: 905, name: "صابون دوف للووجه", price: 5.00, sub: "q1", img: "./w218.jpg", available: true },
-        { id: 906, name: "w252", price: 15.00, sub: "q1", img: "./w252.jpg", available: true },
-        { id: 907, name: "صابون لايدي", price: 7.00, sub: "q5", img: "./sc1.jpg", available: true }
+        { id: 901, name: "شامبو", price: 12.00, sub: "q5", brand: "بانتين", img: "./sc.jpg", available: true },
+        { id: 902, name: "صابون للايدي", price: 20.00, sub: "q1", brand: "دوف", img: "./w202.jpg", available: true },
+        { id: 903, name: "هاندشوردز", price: 15.00, sub: "q1", brand: "هيد آند شولدرز", img: "./w203.jpg", available: true },
+        { id: 904, name: "شامبو", price: 15.00, sub: "q1", brand: "بانتين", img: "./w204.jpg", available: true },
+        { id: 905, name: "صابون دوف للووجه", price: 5.00, sub: "q1", brand: "دوف", img: "./w218.jpg", available: true },
+        { id: 906, name: "w252", price: 15.00, sub: "q1", brand: "", img: "./w252.jpg", available: true },
+        { id: 907, name: "صابون لايدي", price: 7.00, sub: "q5", brand: "دوف", img: "./sc1.jpg", available: true }
     ],
 
     // قسم المشاوي
     bbq: [
-        { id: 1001, name: "مشعل الفحم", price: 7.00, sub: "f3", img: "./w225.png", available: true }
+        { id: 1001, name: "مشعل الفحم", price: 7.00, sub: "f3", brand: "", img: "./w225.png", available: true }
     ]
 };
        const storeNotificationsFeed = [
@@ -6828,5 +6845,987 @@ const storeProductsDatabase = {
 });
 
     </script>
+
+
+<style>
+/* ========================================================
+   كبسولة الفلتر + الغيمة الفرعية الطافية الهادئة بجانبه
+   ======================================================== */
+.filter-btn.has-brands {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 7px !important;
+    padding-left: 5px !important;
+}
+
+.filter-main-text {
+    display: inline-block;
+    padding: 1px 0;
+}
+
+/* الغيمة الفرعية الطافية بجانب اسم الفلتر */
+.filter-sub-cloud {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 800;
+    line-height: 1.25;
+    background: rgba(15, 118, 110, 0.08);
+    color: #0f766e;
+    border: 1px solid rgba(15, 118, 110, 0.16);
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+    transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1),
+                background-color 0.2s ease,
+                color 0.2s ease,
+                box-shadow 0.2s ease,
+                border-color 0.2s ease;
+    cursor: pointer;
+}
+
+/* حركة الغيمة عند لمسها أو التمرير عليها */
+.filter-sub-cloud:hover,
+.filter-sub-cloud:active,
+.filter-btn.is-dropdown-open .filter-sub-cloud {
+    transform: translateY(-2px) scale(1.05);
+    background: rgba(15, 118, 110, 0.14);
+    border-color: rgba(15, 118, 110, 0.32);
+    box-shadow: 0 5px 12px rgba(15, 118, 110, 0.15);
+}
+
+/* شكل الغيمة عندما يكون زر الفلتر نشطاً (الأخضر الزمردي) */
+.filter-btn.active .filter-sub-cloud {
+    background: rgba(255, 255, 255, 0.18);
+    color: #ffffff;
+    border-color: rgba(255, 255, 255, 0.28);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+}
+
+.filter-btn.active .filter-sub-cloud:hover,
+.filter-btn.active .filter-sub-cloud:active,
+.filter-btn.active.is-dropdown-open .filter-sub-cloud {
+    background: rgba(255, 255, 255, 0.28);
+    transform: translateY(-2px) scale(1.05);
+}
+
+.filter-dropdown-caret {
+    font-size: 10.5px;
+    font-weight: 900;
+    display: inline-block;
+    line-height: 1;
+    opacity: 0.88;
+    transition: transform 0.25s var(--ease-apple);
+}
+
+.filter-btn.is-dropdown-open .filter-dropdown-caret {
+    transform: rotate(180deg);
+}
+
+/* القائمة المنسدلة الزجاجية البيضاء الهادئة */
+.tanqar-brand-popover {
+    position: fixed;
+    z-index: 9600;
+    min-width: 205px;
+    max-width: 265px;
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(24px) saturate(180%);
+    -webkit-backdrop-filter: blur(24px) saturate(180%);
+    border: 1px solid rgba(15, 23, 42, 0.09);
+    border-radius: 20px;
+    padding: 7px;
+    box-shadow:
+        0 20px 44px rgba(15, 23, 42, 0.14),
+        0 4px 12px rgba(15, 23, 42, 0.05);
+    opacity: 0;
+    transform: translateY(-8px) scale(0.96);
+    transform-origin: top center;
+    pointer-events: none;
+    transition: opacity 0.2s var(--ease-apple), transform 0.24s var(--ease-spring);
+}
+
+.tanqar-brand-popover.is-open {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    pointer-events: auto;
+}
+
+.brand-popover-header {
+    font-size: 11px;
+    font-weight: 800;
+    color: #64748b;
+    padding: 4px 10px 7px;
+    border-bottom: 1px solid #f1f5f9;
+    margin-bottom: 5px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.brand-popover-header span:last-child {
+    font-size: 10.5px;
+    color: #0f766e;
+    font-weight: 700;
+}
+
+.brand-popover-list {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    max-height: 240px;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+.brand-popover-item {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 8.5px 12px;
+    border: none;
+    border-radius: 13px;
+    background: transparent;
+    color: #1e293b;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    text-align: right;
+    transition: background-color 0.15s ease, color 0.15s ease, transform 0.12s ease;
+    touch-action: manipulation;
+}
+
+.brand-popover-item:active {
+    transform: scale(0.97);
+}
+
+.brand-popover-item:hover {
+    background: #f1f5f9;
+    color: #0f172a;
+}
+
+.brand-popover-item.is-selected {
+    background: linear-gradient(135deg, #0f766e 0%, #0d5c56 100%);
+    color: #ffffff;
+    font-weight: 800;
+    box-shadow: 0 4px 12px rgba(15, 118, 110, 0.22);
+}
+
+.brand-popover-badge {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 1.5px 8px;
+    border-radius: 999px;
+    background: #f1f5f9;
+    color: #64748b;
+    font-variant-numeric: tabular-nums;
+}
+
+.brand-popover-item.is-selected .brand-popover-badge {
+    background: rgba(255, 255, 255, 0.2);
+    color: #ffffff;
+}
+</style>
+
+<script>
+/* =========================================================================
+   1. قائمة الماركات الأساسية (تُدمج تلقائياً مع أي براند تكتبه في Google Sheet)
+   ========================================================================= */
+const MANUAL_FILTER_BRANDS = {
+    // 1. المشروبات الباردة والمثلجات
+    cold_drinks: {
+        aaa: ['كوكا كولا', 'شويبس', 'بيبسي'],
+        a:   ['XL', 'BLU', 'ريد بول'],
+        bbb: ['פריגת', 'تابوزينا', 'سبرينج', 'نيستي'],
+        ccc: ['نفيعوت', 'مي عدن', 'عين جدي'],
+        ddd: ['نستله', 'شتراوس']
+    },
+
+    // 2. الألبان والأجبان
+    dairy: {
+        a:  ['تنوفا', 'تاره', 'يوتفاتا'],
+        b:  ['دانون', 'مولر', 'أكتيفيا'],
+        zq: ['تنوفا', 'تاره', 'لورباك'],
+        t:  ['تنوفا', 'جت', 'طرة'],
+        e:  ['ميلكي', 'داني', 'كارلو', 'يوتفاتا'],
+        fa: ['تسافار', 'احلا', 'شتراوس']
+    },
+
+    // 3. قسم المجمدات (شامل السمك)
+    frozen: {
+        '1': ['عوف طوف', 'ماما عوف', 'طيفعول'],
+        '2': ['تبوغين', 'سنفروست'],
+        '3': ['معادنوت', 'زوغلوبيك'],
+        '4': ['ديلفينا', 'عوف طوف', 'تيرا', 'سي ماستر']
+    },
+
+    // 4. مواد التموين (شامل المعلبات)
+    grocery: {
+        r0:  [],
+        r1:  ['سوقط', 'أوسم', 'باريلا'],
+        r2:  ['ستاركيست', 'ريو ماري', 'ياخين', 'بيت هشيطا', 'هاينز'],
+        r3:  ['علّيت', 'نخلة', 'نسكافيه'],
+        r4:  ['عيتس هزايت'],
+        r5:  [],
+        r11: [],
+        r6:  ['نيكول', 'ساني']
+    },
+
+    // 5. حلويات ومسليات
+    sweets: {
+        s1:  ['تبوتشيبس', 'دوريتوس', 'برينجلز'],
+        s0:  ['بمبا', 'بيسلي'],
+        s2:  ['كليك', 'كندر', 'ميلكا'],
+        s3:  ['اوريو', 'لوتس', 'بيتي بير'],
+        s4:  [],
+        s11: ['هاريبو']
+    },
+
+    // 6. قسم الأطفال
+    kids: {
+        w1: ['مترنا', 'سيميلاك', 'نوتريلون'],
+        w2: ['هاجيز', 'بامبرز'],
+        w3: [],
+        w4: []
+    },
+
+    // 7. العناية والمنظفات
+    homecare: {
+        z1:   ['اريال', 'تايد', 'بيرسيل', 'كولون', 'ماكسيما'],
+        z11:  ['بيدين', 'لينور', 'سود', 'ماكسيما'],
+        z2:   ['سانو', 'أجاكس'],
+        z22:  ['فيري', 'بريل', 'سانو'],
+        z222: ['فانيش', 'سانو'],
+        z3:   ['ليلي', 'موليت', 'نيكول'],
+        z0:   [],
+        z33:  ['ريد', 'K300'],
+        z333: []
+    },
+
+    // 8. الشامبو والمعطرات
+    personal_care: {
+        q1:  ['هيد آند شولدرز', 'بانتين', 'دوف', 'إلفيف', 'هواي'],
+        q11: ['دوف', 'كيف', 'نيكا 7'],
+        q2:  ['كولجيت', 'أورال بي', 'سنسوداين'],
+        q3:  ['نيڤيا', 'ريكسونا', 'أكس', 'ليدي سبيد'],
+        q4:  ['جيليت'],
+        q5:  ['بانتين', 'دوف', 'إلفيف']
+    },
+
+    // 9. مستلزمات الشواء
+    bbq: {
+        f1: [],
+        f2: [],
+        f3: [],
+        f4: ['هينز', 'أوسم']
+    }
+};
+
+/* =========================================================================
+   2. ربط اسم الماركة بالمرادفات (عربي / عبري)
+   ========================================================================= */
+const BRAND_SEARCH_ALIASES = {
+    'פריגת': ['פריגת', 'פרגית', 'بريجات', 'برجيت', 'פרי גת'],
+    'بريجات': ['פריגת', 'פרגית', 'بريجات', 'برجيت', 'פרי גת'],
+    'كوكا كولا': ['كوكا كولا', 'كوكولا', 'كولا', 'קולה', 'فانتا', 'سبرايت'],
+    'كوتج': ['كوتج', 'קוטג'],
+    'تنوفا': ['تنوفا', 'تنوفه', 'תנובה'],
+    'شتراوس': ['شتراوس', 'שטראוס'],
+    'جت': ['جت', 'גת'],
+    'طرة': ['طرة', 'טרה'],
+    'تسافار': ['تسافار', 'צבר'],
+    'احلا': ['احلا', 'أحلا', 'אחלה'],
+    'ميلكي': ['ميلكي', 'מילקי'],
+    'داني': ['داني', 'דני'],
+    'كارلو': ['كارلو', 'קרלו'],
+    'يوتفاتا': ['يوتفاتا', 'יטבתה'],
+    'مولر': ['مولر', 'מולר'],
+    'دانون': ['دانون', 'דנונה'],
+    'أكتيفيا': ['اكتيفيا', 'أكتيفيا', 'אקטיביה'],
+    'شويبس': ['شويبس', 'שוופס'],
+    'بيبسي': ['بيبسي', 'פפסי', 'سفن اب'],
+    'XL': ['xl', 'اكس ال', 'إكس إل', 'אקס אל'],
+    'BLU': ['blu', 'بلو', 'בלו'],
+    'ريد بول': ['ريد بول', 'ريدبول', 'red bull'],
+    'تابوزينا': ['تابوزينا', 'תפוזינה'],
+    'سبرينج': ['سبرينج', 'ספרינג'],
+    'نيستي': ['نيستي', 'نس تي', 'nestea', 'נסטי'],
+    'نفيعوت': ['نفيعوت', 'נביעות'],
+    'مي عدن': ['مي عدن', 'מי עדן'],
+    'اريال': ['اريال', 'اريل', 'אריאל'],
+    'تايد': ['تايد', 'טייד'],
+    'بيرسيل': ['بيرسيل', 'פרסיל'],
+    'كولون': ['كولون', 'קולון'],
+    'ماكسيما': ['ماكسيما', 'מקסימה'],
+    'فيري': ['فيري', 'פיירי'],
+    'فانيش': ['فانيش', 'וניש'],
+    'سانو': ['سانو', 'סנו'],
+    'هيد آند شولدرز': ['هاندشوردز', 'هد اند شولدرز', 'هيد اند شولدرز', 'הד אנד שולדרס'],
+    'بانتين': ['بانتين', 'פנטן'],
+    'دوف': ['دوف', 'דאב'],
+    'إلفيف': ['الفيف', 'إلفيف', 'لوريال', 'אלביב'],
+    'كليك': ['كليك', 'جليك', 'קליק'],
+    'بمبا': ['بمبا', 'במבה'],
+    'بيسلي': ['بيسلي', 'ביסלי'],
+    'هاجيز': ['هايجز', 'هاجيز', 'האגיס'],
+    // مرادفات ماركات السمك
+    'ديلفينا': ['ديلفينا', 'دلفينا', 'דלפינה'],
+    'عوف طوف': ['عوف طوف', 'עוף טוב'],
+    'تيرا': ['تيرا', 'טירה'],
+    'سي ماستر': ['سي ماستر', 'סי מאסטר'],
+    // مرادفات ماركات المعلبات
+    'ستاركيست': ['ستاركيست', 'ستاركست', 'סטארקיסט'],
+    'ريو ماري': ['ريو ماري', 'ريوماري', 'ריו מרה'],
+    'ياخين': ['ياخين', 'يخين', 'יכין'],
+    'بيت هشيطا': ['بيت هشيطا', 'بيت هشيتا', 'בית השיטה'],
+    'هاينز': ['هاينز', 'هينز', 'היינץ']
+};
+
+/* =========================================================================
+   3. المحرك البرمجي + القراءة التلقائية من Google Sheet
+   ========================================================================= */
+const activeBrandFilters = {
+    dairy: 'all', cold_drinks: 'all', grocery: 'all', bakery: 'all',
+    sweets: 'all', kids: 'all', homecare: 'all', frozen: 'all',
+    personal_care: 'all', bbq: 'all'
+};
+
+const sheetProductBrandsMap = {};
+const dynamicSheetBrandsByFilter = {};
+
+(function hookGoogleSheetBrandColumn() {
+    const origFetch = window.fetch;
+    if (!origFetch) return;
+
+    window.fetch = async function(...args) {
+        const response = await origFetch.apply(this, args);
+        try {
+            const url = String(args[0] || '');
+            if (url.includes('docs.google.com/spreadsheets') || url.includes('gviz/tq')) {
+                const cloned = response.clone();
+                const text = await cloned.text();
+                const jsonMatch = text.match(/google\.visualization\.Query\.setResponse\(([\s\S]*?)\);/);
+                if (jsonMatch && jsonMatch[1]) {
+                    const data = JSON.parse(jsonMatch[1]);
+                    const rows = (data.table && data.table.rows) || [];
+
+                    rows.forEach(r => {
+                        const cells = r.c || [];
+                        const idVal    = cells[0]  && cells[0].v  != null ? String(cells[0].v).trim()  : '';
+                        const catVal   = cells[1]  && cells[1].v  != null ? String(cells[1].v).trim()  : '';
+                        const subVal   = cells[2]  && cells[2].v  != null ? String(cells[2].v).trim()  : '';
+                        const brandVal = cells[10] && cells[10].v != null ? String(cells[10].v).trim() : '';
+
+                        if (idVal && brandVal) {
+                            sheetProductBrandsMap[idVal] = brandVal;
+                        }
+                        if (catVal && subVal && brandVal && subVal !== 'all') {
+                            if (!dynamicSheetBrandsByFilter[catVal]) dynamicSheetBrandsByFilter[catVal] = {};
+                            if (!dynamicSheetBrandsByFilter[catVal][subVal]) dynamicSheetBrandsByFilter[catVal][subVal] = [];
+                            const list = dynamicSheetBrandsByFilter[catVal][subVal];
+                            const existingIdx = list.findIndex(b => b.toLowerCase() === brandVal.toLowerCase());
+                            if (existingIdx !== -1) list.splice(existingIdx, 1);
+                            list.unshift(brandVal);
+                        }
+                    });
+
+                    setTimeout(() => {
+                        Object.values(storeProductsDatabase || {}).forEach(list => {
+                            if (Array.isArray(list)) {
+                                list.forEach(p => {
+                                    if (sheetProductBrandsMap[String(p.id)]) {
+                                        p.brand = sheetProductBrandsMap[String(p.id)];
+                                    }
+                                });
+                            }
+                        });
+                        enhanceCategoryFilterButtons();
+                    }, 150);
+                }
+            }
+        } catch (err) {}
+        return response;
+    };
+})();
+
+function getMergedBrandsForFilter(catKey, subKey) {
+    const sheetBrands = (dynamicSheetBrandsByFilter[catKey] && dynamicSheetBrandsByFilter[catKey][subKey]) || [];
+    const manualBrands = (MANUAL_FILTER_BRANDS[catKey] && MANUAL_FILTER_BRANDS[catKey][subKey]) || [];
+
+    const merged = [];
+    const seen = new Set();
+
+    [...sheetBrands, ...manualBrands].forEach(b => {
+        const clean = String(b || '').trim();
+        if (!clean) return;
+        const key = clean.toLowerCase();
+        if (!seen.has(key)) {
+            seen.add(key);
+            merged.push(clean);
+        }
+    });
+
+    return merged;
+}
+
+function matchesSelectedBrand(prod, selectedBrand) {
+    if (!selectedBrand || selectedBrand === 'all') return true;
+
+    const cleanTarget = selectedBrand.trim().toLowerCase();
+    const mappedBrand = sheetProductBrandsMap[String(prod.id)] || prod.brand || '';
+    const prodBrand = String(mappedBrand).trim().toLowerCase();
+    const prodName = String(prod.name || '').trim().toLowerCase();
+
+    if (prodBrand && (prodBrand === cleanTarget || prodBrand.includes(cleanTarget))) {
+        return true;
+    }
+
+    const aliases = BRAND_SEARCH_ALIASES[selectedBrand] || [selectedBrand];
+    return aliases.some(kw => {
+        const cleanKw = kw.trim().toLowerCase();
+        return prodName.includes(cleanKw) || (prodBrand && prodBrand.includes(cleanKw));
+    });
+}
+
+let activePopoverBtn = null;
+let brandPopoverEl = document.getElementById('tanqar-brand-popover');
+if (!brandPopoverEl) {
+    brandPopoverEl = document.createElement('div');
+    brandPopoverEl.id = 'tanqar-brand-popover';
+    brandPopoverEl.className = 'tanqar-brand-popover';
+    brandPopoverEl.setAttribute('role', 'menu');
+    document.body.appendChild(brandPopoverEl);
+}
+
+function closeBrandPopover() {
+    brandPopoverEl.classList.remove('is-open');
+    if (activePopoverBtn) {
+        activePopoverBtn.classList.remove('is-dropdown-open');
+        activePopoverBtn = null;
+    }
+}
+
+function enhanceCategoryFilterButtons() {
+    document.querySelectorAll('.core-category-section').forEach(section => {
+        const catKey = section.dataset.catKey;
+        if (!catKey) return;
+
+        section.querySelectorAll('.subcategory-filters .filter-btn').forEach(btn => {
+            if (!btn.dataset.baseLabel) {
+                btn.dataset.baseLabel = btn.textContent.trim();
+            }
+            const onclickAttr = btn.getAttribute('onclick') || '';
+            const match = onclickAttr.match(/filterCategoryProducts\s*\(\s*this\s*,\s*'([^']+)'\s*,\s*'([^']+)'\s*\)/);
+            if (!match) return;
+
+            const subKey = match[2];
+            btn.dataset.catKey = catKey;
+            btn.dataset.subKey = subKey;
+
+            const brandList = getMergedBrandsForFilter(catKey, subKey);
+
+            if (subKey === 'all' || brandList.length === 0) {
+                btn.classList.remove('has-brands');
+                btn.textContent = btn.dataset.baseLabel;
+            } else {
+                btn.classList.add('has-brands');
+                btn.dataset.firstBrand = brandList[0];
+                const currentSel = (activeSubFilters[catKey] === subKey) ? (activeBrandFilters[catKey] || 'all') : 'all';
+                updateFilterButtonLabel(btn, currentSel);
+            }
+        });
+    });
+}
+
+function updateFilterButtonLabel(btn, selectedBrand) {
+    const baseLabel = btn.dataset.baseLabel || btn.textContent.trim();
+    const firstBrand = btn.dataset.firstBrand || '';
+
+    if (!btn.classList.contains('has-brands') || !firstBrand) {
+        btn.textContent = baseLabel;
+        return;
+    }
+
+    const hasCustomSelection = Boolean(selectedBrand && selectedBrand !== 'all');
+    const cloudBrandName = hasCustomSelection ? selectedBrand : firstBrand;
+
+    btn.innerHTML = `
+        <span class="filter-main-text">${baseLabel}</span>
+        <span class="filter-sub-cloud" role="button" aria-label="اختر الماركة">
+            <span>${cloudBrandName}</span>
+            <span class="filter-dropdown-caret">▾</span>
+        </span>
+    `;
+}
+
+function openBrandPopoverForButton(btnElement, catKey, subKey) {
+    const brandList = getMergedBrandsForFilter(catKey, subKey);
+    if (subKey === 'all' || brandList.length === 0) {
+        closeBrandPopover();
+        return;
+    }
+
+    const rawProducts = storeProductsDatabase[catKey] || [];
+    const subProducts = rawProducts.filter(item => item.sub === subKey);
+    const currentBrand = activeBrandFilters[catKey] || 'all';
+
+    const itemsHTML = brandList.map(brand => {
+        const isSel = currentBrand === brand;
+        const safeBrand = escapeJsString(brand);
+        const count = subProducts.filter(p => matchesSelectedBrand(p, brand)).length;
+        return `
+            <button type="button" class="brand-popover-item ${isSel ? 'is-selected' : ''}"
+                    onclick="applyBrandFromPopover('${catKey}', '${subKey}', '${safeBrand}')">
+                <span>${brand}</span>
+                <span class="brand-popover-badge">${count}</span>
+            </button>
+        `;
+    }).join('');
+
+    brandPopoverEl.innerHTML = `
+        <div class="brand-popover-header">
+            <span>اختر الماركة</span>
+            <span>${btnElement.dataset.baseLabel}</span>
+        </div>
+        <div class="brand-popover-list">
+            <button type="button" class="brand-popover-item ${currentBrand === 'all' ? 'is-selected' : ''}"
+                    onclick="applyBrandFromPopover('${catKey}', '${subKey}', 'all')">
+                <span>كل الماركات</span>
+                <span class="brand-popover-badge">${subProducts.length}</span>
+            </button>
+            ${itemsHTML}
+        </div>
+    `;
+
+    const rect = btnElement.getBoundingClientRect();
+    brandPopoverEl.style.top = `${rect.bottom + 8}px`;
+    brandPopoverEl.style.left = '0px';
+    brandPopoverEl.classList.add('is-open');
+
+    const popWidth = brandPopoverEl.offsetWidth || 220;
+    let leftPos = rect.left + (rect.width / 2) - (popWidth / 2);
+    leftPos = Math.max(12, Math.min(window.innerWidth - popWidth - 12, leftPos));
+    brandPopoverEl.style.left = `${leftPos}px`;
+
+    if (activePopoverBtn && activePopoverBtn !== btnElement) {
+        activePopoverBtn.classList.remove('is-dropdown-open');
+    }
+    activePopoverBtn = btnElement;
+    btnElement.classList.add('is-dropdown-open');
+}
+
+function applyBrandFromPopover(catKey, subKey, brandName) {
+    activeBrandFilters[catKey] = brandName;
+    showcaseLimitsState[catKey] = INITIAL_SHOWCASE_LIMIT;
+
+    const section = document.getElementById(`${catKey.replace(/_/g, '-')}-anchor`);
+    if (section) {
+        section.querySelectorAll('.filter-btn').forEach(b => {
+            if (b.dataset.subKey === subKey) {
+                updateFilterButtonLabel(b, brandName);
+            }
+        });
+    }
+
+    closeBrandPopover();
+    renderShowcaseCategory(catKey, subKey);
+}
+
+document.addEventListener('click', (e) => {
+    if (!brandPopoverEl.contains(e.target) && !e.target.closest('.filter-btn.has-brands')) {
+        closeBrandPopover();
+    }
+});
+window.addEventListener('scroll', closeBrandPopover, { passive: true });
+
+renderShowcaseCategory = function(catKey, subFilter) {
+    const container = document.getElementById(`container-${catKey}`);
+    if (!container) return;
+
+    activeSubFilters[catKey] = subFilter;
+    const rawProducts = storeProductsDatabase[catKey] || [];
+    const subFiltered = rawProducts.filter(item => subFilter === 'all' || item.sub === subFilter);
+
+    const selectedBrand = activeBrandFilters[catKey] || 'all';
+    const finalFiltered = (subFilter === 'all' || selectedBrand === 'all')
+        ? subFiltered
+        : subFiltered.filter(item => matchesSelectedBrand(item, selectedBrand));
+
+    const currentLimit = Number.isInteger(showcaseLimitsState[catKey])
+        ? showcaseLimitsState[catKey]
+        : INITIAL_SHOWCASE_LIMIT;
+    const visibleCount = Math.min(currentLimit, finalFiltered.length);
+    const productsToRender = finalFiltered.slice(0, visibleCount);
+
+    container.innerHTML = '';
+
+    productsToRender.forEach((prod, idx) => {
+        const imgSrc = prod.img || FALLBACK_IMG;
+        const isAvailable = prod.available !== false;
+        const loadStrategy = idx < 4 ? 'eager' : 'lazy';
+        const staggerDelay = Math.min(idx * 35, 180);
+
+        const offerRibbonHTML = (isAvailable && prod.offerLabel)
+            ? `<span class="product-offer-ribbon">${prod.offerLabel}</span>` : '';
+        const unavailableOverlayHTML = !isAvailable
+            ? `<div class="product-unavailable-overlay"><span class="product-unavailable-badge">غير متوفر</span></div>` : '';
+
+        const cardHTML = `
+            <article class="premium-product-card island-visible ${isAvailable ? '' : 'is-unavailable'}" data-product-id="${prod.id}" style="animation-delay: ${staggerDelay}ms;">
+                <div class="product-img-frame">
+                    ${offerRibbonHTML}
+                    ${unavailableOverlayHTML}
+                    <img src="${imgSrc}" alt="${prod.name || 'منتج'}" loading="${loadStrategy}" decoding="async"
+                         onload="handleSmoothProductImgLoad(this)"
+                         onerror="handleImgError(this)">
+                </div>
+                <h4>${prod.name || 'منتج طازج'}</h4>
+                <div class="card-footer">
+                    <span class="price-tag ${isAvailable ? '' : 'unavailable-price'}">${(prod.price || 0).toFixed(2)} ₪</span>
+                    ${getCardActionHTML(prod)}
+                </div>
+            </article>
+        `;
+        container.insertAdjacentHTML('beforeend', cardHTML);
+    });
+
+    container.querySelectorAll('.product-img-frame img').forEach(img => {
+        if (img.complete && img.naturalWidth > 0) handleSmoothProductImgLoad(img);
+    });
+
+    manageShowMoreButton(catKey, finalFiltered.length, visibleCount);
+};
+
+filterCategoryProducts = function(btnElement, catKey, subKey) {
+    const wasAlreadyActive = btnElement.classList.contains('active');
+    const isAlreadyPopoverOpen = btnElement.classList.contains('is-dropdown-open');
+    const clickedSubCloud = Boolean(window.event && window.event.target && window.event.target.closest('.filter-sub-cloud'));
+
+    const parent = btnElement.parentElement;
+    if (parent) {
+        parent.querySelectorAll('.filter-btn').forEach(b => {
+            if (b !== btnElement) {
+                b.classList.remove('active', 'is-dropdown-open');
+                updateFilterButtonLabel(b, 'all');
+            }
+        });
+    }
+
+    if (!wasAlreadyActive) {
+        activeBrandFilters[catKey] = 'all';
+        updateFilterButtonLabel(btnElement, 'all');
+        showcaseLimitsState[catKey] = INITIAL_SHOWCASE_LIMIT;
+        btnElement.classList.add('active');
+        renderShowcaseCategory(catKey, subKey);
+    }
+
+    if (typeof btnElement.scrollIntoView === 'function') {
+        btnElement.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+    }
+
+    if (subKey !== 'all' && btnElement.classList.contains('has-brands')) {
+        if (clickedSubCloud) {
+            if (isAlreadyPopoverOpen) {
+                closeBrandPopover();
+            } else {
+                setTimeout(() => openBrandPopoverForButton(btnElement, catKey, subKey), 120);
+            }
+        } else {
+            if (wasAlreadyActive && !isAlreadyPopoverOpen) {
+                activeBrandFilters[catKey] = 'all';
+                updateFilterButtonLabel(btnElement, 'all');
+                renderShowcaseCategory(catKey, subKey);
+            }
+            setTimeout(() => openBrandPopoverForButton(btnElement, catKey, subKey), 120);
+        }
+    } else {
+        closeBrandPopover();
+    }
+};
+
+enhanceCategoryFilterButtons();
+document.addEventListener('DOMContentLoaded', enhanceCategoryFilterButtons);
+</script>
+</script>
+<style>
+#bdi-search-box-wrap {
+    display: none;
+    flex-direction: column;
+    gap: 8px;
+    width: 100%;
+    margin-bottom: 8px;
+    background: linear-gradient(145deg, rgba(6, 44, 41, 0.96) 0%, rgba(3, 24, 22, 0.98) 100%);
+    border: 1px solid rgba(254, 240, 138, 0.35);
+    border-radius: 22px;
+    padding: 11px 13px;
+    color: #ffffff;
+    box-shadow: 0 20px 45px rgba(2, 6, 23, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+    backdrop-filter: blur(26px) saturate(190%);
+    -webkit-backdrop-filter: blur(26px) saturate(190%);
+    pointer-events: auto;
+    animation: bdiSearchSlideUp 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+#bdi-search-box-wrap.is-open {
+    display: flex;
+}
+
+@keyframes bdiSearchSlideUp {
+    from { opacity: 0; transform: translateY(10px) scale(0.96); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.bdi-s-field {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(4, 47, 46, 0.8);
+    border: 1px solid rgba(254, 240, 138, 0.35);
+    border-radius: 14px;
+    padding: 7px 11px;
+}
+
+.bdi-s-field:focus-within {
+    border-color: #fde047;
+    box-shadow: 0 0 14px rgba(254, 240, 138, 0.22);
+}
+
+#bdiSInput {
+    flex: 1;
+    min-width: 0;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: #ffffff;
+    font-size: 16px;
+    font-weight: 800;
+}
+
+#bdiSInput::placeholder {
+    color: rgba(226, 232, 240, 0.65);
+    font-size: 12.5px;
+    font-weight: 600;
+}
+
+.bdi-s-results {
+    max-height: 36vh;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.bdi-s-results:empty {
+    display: none;
+}
+
+.bdi-s-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 6px 9px;
+    border-radius: 13px;
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    cursor: pointer;
+}
+
+.bdi-s-row-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+}
+
+.bdi-s-row-img {
+    width: 34px;
+    height: 34px;
+    border-radius: 9px;
+    object-fit: cover;
+    background: #ffffff;
+    flex-shrink: 0;
+}
+
+.bdi-s-row-name {
+    font-size: 12px;
+    font-weight: 800;
+    color: #f8fafc;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.bdi-s-row-price {
+    font-size: 11px;
+    font-weight: 900;
+    color: #042f2e;
+    background: linear-gradient(135deg, #fde047 0%, #d4af37 100%);
+    padding: 3px 9px;
+    border-radius: 999px;
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+.bdi-s-row-price.is-out {
+    color: #fecaca;
+    background: rgba(239, 68, 68, 0.25);
+}
+</style>
+
+<script>
+(function () {
+    const island = document.getElementById('tanqar-bottom-dynamic-island');
+    if (!island) return;
+
+    const shell = island.querySelector('.bdi-island-shell');
+    const searchBtn = island.querySelector('[data-bdi-tab="search"]');
+
+    // إنشاء بطاقة البحث فوق الكبسولة مباشرة داخل نفس الحاوية السفلية
+    let box = document.getElementById('bdi-search-box-wrap');
+    if (!box) {
+        box = document.createElement('div');
+        box.id = 'bdi-search-box-wrap';
+        box.innerHTML = `
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+                <div style="display:flex;align-items:center;gap:8px;">
+                    <div style="width:30px;height:30px;border-radius:10px;background:rgba(212,175,55,0.22);border:1px solid rgba(254,240,138,0.38);color:#fef08a;display:flex;align-items:center;justify-content:center;">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="11" cy="11" r="7.5"></circle>
+                            <line x1="20.5" y1="20.5" x2="16.35" y2="16.35"></line>
+                        </svg>
+                    </div>
+                    <div>
+                        <div style="font-size:13px;font-weight:900;color:#fff;line-height:1.2;">البحث في الدكانة</div>
+                        <div style="font-size:10.5px;font-weight:700;color:rgba(226,232,240,0.75);">اكتب اسم المنتج للوصول الفوري</div>
+                    </div>
+                </div>
+                <button type="button" id="bdiSClose" style="width:26px;height:26px;border-radius:50%;border:1px solid rgba(255,255,255,0.2);background:rgba(255,255,255,0.08);color:#e2e8f0;font-size:11px;font-weight:800;cursor:pointer;">✕</button>
+            </div>
+            <div id="bdiSResults" class="bdi-s-results"></div>
+            <div class="bdi-s-field">
+                <input type="text" id="bdiSInput" placeholder="ابحث عن منتج..." autocomplete="off" spellcheck="false">
+                <button type="button" id="bdiSClear" style="display:none;width:24px;height:24px;border-radius:50%;border:1px solid rgba(255,255,255,0.2);background:rgba(255,255,255,0.1);color:#fff;font-size:11px;cursor:pointer;">⌫</button>
+            </div>
+        `;
+        island.insertBefore(box, shell || island.firstChild);
+    }
+
+    const input = document.getElementById('bdiSInput');
+    const clearBtn = document.getElementById('bdiSClear');
+    const closeBtn = document.getElementById('bdiSClose');
+    const resultsBox = document.getElementById('bdiSResults');
+
+    function closeSearchBox() {
+        box.classList.remove('is-open');
+        if (searchBtn) searchBtn.classList.remove('is-active');
+        input.blur();
+    }
+
+    function toggleSearchBox() {
+        const y = window.scrollY;
+        if (box.classList.contains('is-open')) {
+            closeSearchBox();
+            return;
+        }
+        // إغلاق أي بطاقة أخرى مفتوحة
+        if (typeof window.toggleBottomIslandPanel === 'function') {
+            window.toggleBottomIslandPanel(null);
+        }
+        box.classList.add('is-open');
+        if (searchBtn) searchBtn.classList.add('is-active');
+
+        setTimeout(() => {
+            input.focus({ preventScroll: true });
+            if (window.scrollY !== y) window.scrollTo({ top: y, behavior: 'instant' });
+        }, 80);
+    }
+
+    // ربط الدالة والزر مباشرة
+    window.activateBottomSearchFocus = toggleSearchBox;
+    if (searchBtn) {
+        searchBtn.onclick = function (e) {
+            e.preventDefault();
+            e.stopPropagation();
+            toggleSearchBox();
+        };
+    }
+
+    closeBtn.onclick = function (e) {
+        e.stopPropagation();
+        closeSearchBox();
+    };
+
+    // إغلاق البحث عند الضغط على أي أيقونة أخرى في الشريط السفلي
+    island.querySelectorAll('.bdi-icon-only-btn:not([data-bdi-tab="search"])').forEach(btn => {
+        btn.addEventListener('click', closeSearchBox);
+    });
+
+    function normAr(s) {
+        return String(s || '').toLowerCase()
+            .replace(/[\u064B-\u065F]/g, '')
+            .replace(/[أإآ]/g, 'ا')
+            .replace(/ة/g, 'ه')
+            .replace(/ى/g, 'ي')
+            .trim();
+    }
+
+    input.addEventListener('input', () => {
+        const raw = input.value.trim();
+        clearBtn.style.display = raw ? 'inline-block' : 'none';
+        resultsBox.innerHTML = '';
+
+        const q = normAr(raw);
+        if (!q || typeof storeProductsDatabase !== 'object') return;
+
+        const terms = q.split(/\s+/);
+        const matches = [];
+
+        for (const [catKey, items] of Object.entries(storeProductsDatabase)) {
+            if (!Array.isArray(items)) continue;
+            items.forEach(p => {
+                if (terms.every(t => normAr(p.name).includes(t))) {
+                    matches.push({ p, catKey });
+                }
+            });
+        }
+
+        if (!matches.length) {
+            resultsBox.innerHTML = `<div style="text-align:center;padding:10px;font-size:11.5px;font-weight:700;color:#cbd5e1;">لا توجد نتائج لـ "${raw}"</div>`;
+            return;
+        }
+
+        matches.slice(0, 14).forEach(({ p, catKey }) => {
+            const avail = p.available !== false;
+            const img = p.img || (typeof FALLBACK_IMG !== 'undefined' ? FALLBACK_IMG : '');
+            const row = document.createElement('div');
+            row.className = 'bdi-s-row';
+            row.innerHTML = `
+                <div class="bdi-s-row-right">
+                    <img class="bdi-s-row-img" src="${img}" alt="${p.name}" onerror="if(typeof handleImgError==='function') handleImgError(this)">
+                    <div class="bdi-s-row-name">${p.name}</div>
+                </div>
+                <div class="bdi-s-row-price ${avail ? '' : 'is-out'}">${avail ? Number(p.price || 0).toFixed(2) + ' ₪' : 'نفذ'}</div>
+            `;
+            row.addEventListener('click', () => {
+                closeSearchBox();
+                if (catKey === 'bbq' && typeof applyBbqSectionVisibility === 'function') applyBbqSectionVisibility(true);
+                if (typeof goToProductInCategory === 'function') goToProductInCategory(catKey, p.id);
+            });
+            resultsBox.appendChild(row);
+        });
+    });
+
+    clearBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        input.value = '';
+        clearBtn.style.display = 'none';
+        resultsBox.innerHTML = '';
+        input.focus({ preventScroll: true });
+    });
+})();
+</script>
 </body>
 </html>
