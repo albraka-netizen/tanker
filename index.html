@@ -3708,8 +3708,8 @@
                     <div class="subcategory-filters">
                         <button type="button" class="filter-btn active" onclick="filterCategoryProducts(this, 'personal_care', 'all')">الكل</button>
                         <button type="button" class="filter-btn" onclick="filterCategoryProducts(this, 'personal_care', 'q1')">الشامبو </button>
-                           <button type="button" class="filter-btn" onclick="filterCategoryProducts(this, 'personal_care', 'q5')">المركيخ</button>
-                        <button type="button" class="filter-btn" onclick="filterCategoryProducts(this, 'personal_care', 'q1')">صابون للايدي </button>
+                           <button type="button" class="filter-btn" onclick="filterCategoryProducts(this, 'personal_care', 'q')">المركخ</button>
+                        <button type="button" class="filter-btn" onclick="filterCategoryProducts(this, 'personal_care', 'q11')">صابون للايدي </button>
                         <button type="button" class="filter-btn" onclick="filterCategoryProducts(this, 'personal_care', 'q2')" >   معجون وفرشاة </button>
                         <button type="button" class="filter-btn" onclick="filterCategoryProducts(this, 'personal_care', 'q3')">مزيل ومعطرات </button>
                         <button type="button" class="filter-btn" onclick="filterCategoryProducts(this, 'personal_care', 'q4')">الحلاقة</button>
@@ -3771,7 +3771,7 @@
                             </span>
                             <div>
                                 <div class="bdi-panel-title">دكانة طنقر • اللقية</div>
-                                <div class="bdi-panel-sub">  نصل  Waze عبر ال</div>
+                                <div class="bdi-panel-sub">الوصول السريع عبر Waze</div>
                             </div>
                         </div>
                         <button type="button" class="bdi-close-pill" aria-label="إغلاق" onclick="toggleBottomIslandPanel(null)">✕</button>
@@ -3994,7 +3994,7 @@ async function appendProductsFromGoogleSheet() {
 
         lines.forEach(line => {
             if (!line.trim()) return;
-            const [id, category, sub, name, price, img, available, offerLabel, featured, oldPrice] = parseCSVLine(line);
+            const [id, category, sub, name, price, img, available, offerLabel, featured, oldPrice, brand] = parseCSVLine(line);
 
             const cleanCategory = (category || '').toLowerCase().trim();
             if (!storeProductsDatabase[cleanCategory] || !name) return;
@@ -4009,8 +4009,20 @@ async function appendProductsFromGoogleSheet() {
                 available: (available || 'TRUE').toUpperCase() !== 'FALSE',
                 offerLabel: offerLabel || '',
                 featured: (featured || 'FALSE').toUpperCase() === 'TRUE',
-                oldPrice: oldPrice ? parseFloat(oldPrice) : null
+                oldPrice: oldPrice ? parseFloat(oldPrice) : null,
+                brand: (brand || '').trim()
             };
+            if (productObj.brand) {
+                sheetProductBrandsMap[String(numericId)] = productObj.brand;
+                if (productObj.sub && productObj.sub !== 'all') {
+                    if (!dynamicSheetBrandsByFilter[cleanCategory]) dynamicSheetBrandsByFilter[cleanCategory] = {};
+                    if (!dynamicSheetBrandsByFilter[cleanCategory][productObj.sub]) dynamicSheetBrandsByFilter[cleanCategory][productObj.sub] = [];
+                    const bList = dynamicSheetBrandsByFilter[cleanCategory][productObj.sub];
+                    if (!bList.some(b => b.toLowerCase() === productObj.brand.toLowerCase())) {
+                        bList.unshift(productObj.brand);
+                    }
+                }
+            }
 
             // إذا كان نفس رقم الـ id موجوداً مسبقاً يتم تحديثه، وإلا يتم إضافته للقسم
             const existingIndex = storeProductsDatabase[cleanCategory].findIndex(p => p.id === numericId);
@@ -4026,6 +4038,9 @@ async function appendProductsFromGoogleSheet() {
         refreshCartInterface();
         if (typeof window.refreshSmartHeroSlider === 'function') {
             window.refreshSmartHeroSlider();
+        }
+        if (typeof enhanceCategoryFilterButtons === 'function') {
+            enhanceCategoryFilterButtons();
         }
     } catch (error) {
         console.warn("تعذر جلب المنتجات الإضافية من الجدول:", error);
@@ -4229,7 +4244,7 @@ const storeProductsDatabase = {
         { id: 511, name: "تشيبس", price: 5.00, sub: "s1", brand: "تبوتشيبس", img: "./w93.png", available: true },
         { id: 512, name: "دوريتس", price: 5.00, sub: "s1", brand: "دوريتوس", img: "./w94.png", available: true },
         { id: 513, name: "بيجله", price: 10.00, sub: "s1", brand: "أوسم", img: "./w95.png", available: true },
-        { id: 514, name: "بيجله", price: 10.00, sub: "./w96.png", sub: "s1", brand: "أوسم", available: true },
+        { id: 514, name: "بيجله", price: 10.00, sub: "s1", brand: "أوسم", img: "./w96.png", available: true },
         { id: 515, name: "مكسرات البجيله بطعم", price: 10.00, sub: "s1", brand: "أوسم", img: "./w97.png", available: true },
         { id: 516, name: "كعك", price: 10.00, sub: "s1", brand: "", img: "./w98.png", available: true },
         { id: 517, name: "بيجله", price: 10.00, sub: "s1", brand: "أوسم", img: "./w99.png", available: true },
@@ -4368,7 +4383,7 @@ const storeProductsDatabase = {
  {"id":1002,"name":"شامبو للشعر فينوك","price":12,"sub":"q1","img":"./fe1.webp","available":true},
  {"id":1003,"name":"شامبو فينوك","price":12,"sub":"q1","img":"./fe3.webp","available":true},
  {"id":1005,"name":"شامبو للشعر كييف","price":12,"sub":"q1","img":"./امبو للشعر كييف.jpg","available":true},
- {"id":1006,"name":"مركخ الكيراتين للشعرهاواي","price":12,"sub":"q2","img":"./بلسم الكيراتين المركب للشعر الخفيف أو الضعيف من هاواي.jpg","available":true},
+ {"id":1006,"name":"مركخ الكيراتين للشعرهاواي","price":12,"sub":"","img":"./بلسم الكيراتين المركب للشعر الخفيف أو الضعيف من هاواي.jpg","available":true},
  {"id":1007,"name":"شامبو الشعر الكلاسيكي بانتين.","price":12,"sub":"q1","img":"./شامبو الشعر الكلاسيكي بانتين.png","available":true},
  {"id":1008,"name":"شامبو بالخل لإضفاء اللمعان كييف","price":12,"sub":"q1","img":"./شامبو بالخل لإضفاء اللمعان كييف.png","available":true},
  {"id":1009,"name":"شامبو كيف - زيت الورد والكاكاو","price":12,"sub":"q1","img":"./شامبو كيف - زيت الورد والكاكاو.webp","available":true},
@@ -4778,6 +4793,7 @@ const storeProductsDatabase = {
 
         function goToProductInCategory(catKey, productId) {
             if (!catKey || !storeProductsDatabase[catKey]) return;
+            if (catKey === 'bbq') applyBbqSectionVisibility(true);
             const anchorId = `${catKey.replace(/_/g, '-')}-anchor`;
             const catList = storeProductsDatabase[catKey] || [];
             const prodIdx = catList.findIndex(item => item.id === productId);
@@ -4813,20 +4829,7 @@ const storeProductsDatabase = {
             else smoothScrollTo(action);
         }
 
-        function focusAndFilterAnchor(anchorId, catKey) {
-            toggleAlbarakaMenu(false);
-            if (catKey && showcaseLimitsState[catKey] !== undefined) {
-                showcaseLimitsState[catKey] = INITIAL_SHOWCASE_LIMIT;
-                activeSubFilters[catKey] = 'all';
-                const section = document.getElementById(anchorId);
-                if (section) {
-                    section.querySelectorAll('.filter-btn').forEach((btn, idx) => btn.classList.toggle('active', idx === 0));
-                }
-                renderShowcaseCategory(catKey, 'all');
-            }
-            setActiveTopSliderChip(anchorId);
-            smoothScrollTo(anchorId);
-        }
+
 
         function initializeAllShowcases() {
             Object.keys(storeProductsDatabase).forEach(catKey => {
@@ -6332,6 +6335,11 @@ const storeProductsDatabase = {
 
             let slides = buildSmartSlidesList();
             let currentIndex = 0;
+            window.refreshSmartHeroSlider = function() {
+                slides = buildSmartSlidesList();
+                currentIndex = 0;
+                renderCurrentSlide(true);
+            };
 
             const textContainer = document.getElementById('magic-text-container');
             const badgeEl = document.getElementById('slider-badge-pill');
@@ -6819,8 +6827,14 @@ const storeProductsDatabase = {
 
         document.addEventListener('click', (e) => {
             const bottomNav = document.getElementById('tanqar-bottom-dynamic-island');
-            if (bottomNav && activeBottomIslandTab && !bottomNav.contains(e.target)) {
-                toggleBottomIslandPanel(null);
+            if (bottomNav && !bottomNav.contains(e.target)) {
+                if (activeBottomIslandTab) toggleBottomIslandPanel(null);
+                const sBox = document.getElementById('bdi-search-box-wrap');
+                const sBtn = bottomNav.querySelector('[data-bdi-tab="search"]');
+                if (sBox && sBox.classList.contains('is-open')) {
+                    sBox.classList.remove('is-open');
+                    if (sBtn) sBtn.classList.remove('is-active');
+                }
             }
         });
 
@@ -7127,9 +7141,9 @@ const MANUAL_FILTER_BRANDS = {
         q1:  ['هيد آند شولدرز', 'بانتين', 'دوف', 'פינוק', 'هواي','كيف'],
         q11: [ 'פינוק','دوف' ,'كيف', 'نيكا 7'],
         q2:  ['كولجيت', 'أورال بي', 'سنسوداين'],
-        q3:  [''],
-        q4:  [''],
-        q5:  ['بانتين', 'دوف', 'פינוק','كيف',, 'هواي']
+        q3:  [],
+        q4:  [],
+        q5:  ['بانتين', 'دوف', 'פינוק', 'كيف', 'هواي']
     },
 
     // 9. مستلزمات الشواء
@@ -7565,7 +7579,6 @@ filterCategoryProducts = function(btnElement, catKey, subKey) {
 
 enhanceCategoryFilterButtons();
 document.addEventListener('DOMContentLoaded', enhanceCategoryFilterButtons);
-</script>
 </script>
 <style>
 #bdi-search-box-wrap {
