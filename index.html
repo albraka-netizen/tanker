@@ -1,3 +1,5 @@
+index-pro_2-updated.html
+100‎%‎
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -4386,7 +4388,7 @@ const storeProductsDatabase = {
  {"id":1002,"name":"شامبو للشعر فينوك","price":12,"sub":"q1","img":"./fe1.webp","available":true},
  {"id":1003,"name":"شامبو فينوك","price":12,"sub":"q1","img":"./fe3.webp","available":true},
  {"id":1005,"name":"شامبو للشعر كييف","price":12,"sub":"q1","img":"./امبو للشعر كييف.jpg","available":true},
- {"id":1006,"name":"مركخ الكيراتين للشعرهاواي","price":12,"sub":"","img":"./بلسم الكيراتين المركب للشعر الخفيف أو الضعيف من هاواي.jpg","available":true},
+ {"id":1006,"name":"مركخ الكيراتين للشعرهاواي","price":12,"sub":"q","img":"./بلسم الكيراتين المركب للشعر الخفيف أو الضعيف من هاواي.jpg","available":true},
  {"id":1007,"name":"شامبو الشعر الكلاسيكي بانتين.","price":12,"sub":"q1","img":"./شامبو الشعر الكلاسيكي بانتين.png","available":true},
  {"id":1008,"name":"شامبو بالخل لإضفاء اللمعان كييف","price":12,"sub":"q1","img":"./شامبو بالخل لإضفاء اللمعان كييف.png","available":true},
  {"id":1009,"name":"شامبو كيف - زيت الورد والكاكاو","price":12,"sub":"q1","img":"./شامبو كيف - زيت الورد والكاكاو.webp","available":true},
@@ -7865,5 +7867,271 @@ document.addEventListener('DOMContentLoaded', enhanceCategoryFilterButtons);
     });
 })();
 </script>
+
+<!-- =================================================================
+     ترقية الأداء الفائق وتجربة جزيرة أبل الديناميكية (iOS Pro Layer)
+     دكانة طنقر • اللقية
+     ================================================================= -->
+<style>
+    /* 1. تسريع التمرير والرسوميات (120Hz ProMotion Optimization) */
+    .core-category-section {
+        content-visibility: auto;
+        contain-intrinsic-size: 1px 650px;
+    }
+
+    .premium-product-card {
+        will-change: transform;
+        transform: translateZ(0);
+    }
+
+    /* تخفيف ضغط المعالج على الهواتف الضعيفة/البطارية مع الحفاظ على الفخامة */
+    @media (max-width: 768px) {
+        header.custom-premium-header,
+        .top-categories-marquee-bar,
+        .bdi-island-shell {
+            backdrop-filter: blur(16px) saturate(160%) !important;
+            -webkit-backdrop-filter: blur(16px) saturate(160%) !important;
+        }
+    }
+
+    /* 2. الجزيرة الديناميكية الحية (Live Activity Toast) مدمجة مع السلة */
+    #tanqar-live-activity-pill {
+        position: fixed;
+        bottom: calc(82px + var(--safe-bottom));
+        left: 50%;
+        transform: translate3d(-50%, 16px, 0) scale(0.86);
+        min-width: 240px;
+        max-width: min(360px, calc(100vw - 28px));
+        background: rgba(5, 28, 26, 0.94);
+        backdrop-filter: blur(22px) saturate(180%);
+        -webkit-backdrop-filter: blur(22px) saturate(180%);
+        border: 1px solid rgba(254, 240, 138, 0.38);
+        border-radius: 999px;
+        padding: 7px 10px 7px 14px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        box-shadow: 0 18px 42px rgba(2, 6, 23, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+        z-index: 9500;
+        opacity: 0;
+        pointer-events: none;
+        transition:
+            transform 0.46s cubic-bezier(0.32, 1.38, 0.52, 1),
+            opacity 0.28s ease;
+    }
+
+    #tanqar-live-activity-pill.is-live {
+        opacity: 1;
+        transform: translate3d(-50%, 0, 0) scale(1);
+        pointer-events: auto;
+    }
+
+    .la-right-info {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        min-width: 0;
+    }
+
+    .la-thumb {
+        width: 34px;
+        height: 34px;
+        border-radius: 50%;
+        background: #ffffff;
+        padding: 2px;
+        object-fit: contain;
+        border: 1.5px solid rgba(254, 240, 138, 0.65);
+        flex-shrink: 0;
+    }
+
+    .la-text-col {
+        display: flex;
+        flex-direction: column;
+        min-width: 0;
+    }
+
+    .la-title {
+        font-size: 11.5px;
+        font-weight: 800;
+        color: #ffffff;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .la-sub {
+        font-size: 10px;
+        font-weight: 700;
+        color: #fef08a;
+    }
+
+    .la-total-badge {
+        background: linear-gradient(135deg, #fde047, #d4af37);
+        color: #042f2e;
+        font-size: 11px;
+        font-weight: 900;
+        padding: 4px 10px;
+        border-radius: 999px;
+        white-space: nowrap;
+        font-variant-numeric: tabular-nums;
+        box-shadow: 0 4px 12px rgba(212, 175, 55, 0.3);
+    }
+
+    /* 3. انكماش ذكي للجزيرة السفلية أثناء التمرير لإعطاء مساحة رؤية */
+    #tanqar-bottom-dynamic-island {
+        transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.32s ease;
+    }
+
+    #tanqar-bottom-dynamic-island.is-scroll-compact {
+        transform: translate3d(-50%, 6px, 0) scale(0.92);
+        opacity: 0.92;
+    }
+
+    /* 4. تأثير إضاءة ناعم (Sheen) على أزرار الفئات */
+    .top-cat-slide-chip.is-active {
+        box-shadow: 0 6px 16px rgba(212, 175, 55, 0.35);
+    }
+
+    /* 5. تحسين شريط التقدم العلوي للقراءة والتسوق */
+    #tanqar-scroll-progress {
+        position: fixed;
+        top: calc(var(--header-height) + var(--safe-top) - 2px);
+        right: 0;
+        height: 2px;
+        width: 0%;
+        background: linear-gradient(90deg, #14b8a6, #fde047);
+        z-index: 9010;
+        transition: width 0.08s linear;
+        pointer-events: none;
+    }
+</style>
+
+<!-- شريط تقدم التمرير فائق النحافة -->
+<div id="tanqar-scroll-progress" aria-hidden="true"></div>
+
+<!-- كبسولة النشاط الحي (Apple Live Activity) -->
+<div id="tanqar-live-activity-pill" role="status" aria-live="polite" onclick="toggleCartMenu(true)">
+    <div class="la-right-info">
+        <img id="la-img" class="la-thumb" src="" alt="">
+        <div class="la-text-col">
+            <span id="la-title" class="la-title">تمت الإضافة للسلة</span>
+            <span id="la-sub" class="la-sub">اضغط لعرض مشترياتك</span>
+        </div>
+    </div>
+    <span id="la-total" class="la-total-badge">0.00 ₪</span>
+</div>
+
+<script>
+(function initTanqarProExperience() {
+    // 1. دالة الاهتزاز الحسي (Haptic Feedback) تحاكي نظام iOS
+    function triggerHaptic(type = 'light') {
+        if (!('vibrate' in navigator)) return;
+        try {
+            if (type === 'light') navigator.vibrate(12);
+            else if (type === 'success') navigator.vibrate([14, 30, 18]);
+            else if (type === 'medium') navigator.vibrate(20);
+        } catch (e) {}
+    }
+
+    // 2. تشغيل النشاط الحي (Live Activity) عند الإضافة للسلة
+    const laPill = document.getElementById('tanqar-live-activity-pill');
+    const laImg = document.getElementById('la-img');
+    const laTitle = document.getElementById('la-title');
+    const laSub = document.getElementById('la-sub');
+    const laTotal = document.getElementById('la-total');
+    let laTimer = null;
+
+    const originalAnimateAdd = window.animateAndAddProduct;
+    if (typeof originalAnimateAdd === 'function') {
+        window.animateAndAddProduct = function(event, id, name, price) {
+            triggerHaptic('success');
+            originalAnimateAdd.apply(this, arguments);
+
+            const total = userCartList.reduce((sum, item) => sum + (item.price * item.qty), 0);
+            const count = userCartList.reduce((sum, item) => sum + item.qty, 0);
+            const prod = typeof findProductById === 'function' ? findProductById(id) : null;
+
+
+        };
+    }
+
+    // 3. تفعيل الاهتزاز عند الضغط على أزرار الكمية والفلاتر
+    document.addEventListener('click', (e) => {
+        if (e.target.closest('.cart-qty-btn, .card-qty-step-btn, .filter-btn, .top-cat-slide-chip, .bdi-icon-only-btn')) {
+            triggerHaptic('light');
+        }
+    }, { passive: true });
+
+    // 4. التمرير الذكي للجزيرة السفلية + شريط التقدم العلوي
+    const bottomIsland = document.getElementById('tanqar-bottom-dynamic-island');
+    const progressBar = document.getElementById('tanqar-scroll-progress');
+    let lastScrollY = window.scrollY;
+    let scrollTimeout = null;
+
+    window.addEventListener('scroll', () => {
+        const currentY = window.scrollY;
+        const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+
+        if (progressBar) {
+            progressBar.style.width = `${Math.min(100, (currentY / maxScroll) * 100)}%`;
+        }
+
+        if (bottomIsland && !document.getElementById('bdi-island-shell')?.classList.contains('is-expanded')) {
+            if (currentY > lastScrollY + 12 && currentY > 180) {
+                bottomIsland.classList.add('is-scroll-compact');
+            } else if (currentY < lastScrollY - 12) {
+                bottomIsland.classList.remove('is-scroll-compact');
+            }
+        }
+
+        lastScrollY = currentY;
+
+        clearTimeout(scrollTimeout);
+        scrollTimeout = setTimeout(() => {
+            if (bottomIsland) bottomIsland.classList.remove('is-scroll-compact');
+        }, 420);
+    }, { passive: true });
+
+    // 5. دعم سحب السلة الجانبية بالإصبع للإغلاق (Swipe-to-Dismiss)
+    const sidebarCart = document.getElementById('sidebarCart');
+    if (sidebarCart) {
+        let startX = 0;
+        let currentX = 0;
+        let isDragging = false;
+
+        sidebarCart.addEventListener('touchstart', (e) => {
+            if (!sidebarCart.classList.contains('open')) return;
+            startX = e.touches[0].clientX;
+            currentX = startX;
+            isDragging = true;
+            sidebarCart.style.transition = 'none';
+        }, { passive: true });
+
+        sidebarCart.addEventListener('touchmove', (e) => {
+            if (!isDragging) return;
+            currentX = e.touches[0].clientX;
+            const deltaX = currentX - startX;
+            if (deltaX < 0) {
+                sidebarCart.style.transform = `translateX(${deltaX}px)`;
+            }
+        }, { passive: true });
+
+        sidebarCart.addEventListener('touchend', () => {
+            if (!isDragging) return;
+            isDragging = false;
+            sidebarCart.style.transition = '';
+            const deltaX = currentX - startX;
+            if (deltaX < -90) {
+                sidebarCart.style.transform = '';
+                toggleCartMenu(false);
+            } else {
+                sidebarCart.style.transform = '';
+            }
+        }, { passive: true });
+    }
+})();
+</script>
+
 </body>
 </html>
